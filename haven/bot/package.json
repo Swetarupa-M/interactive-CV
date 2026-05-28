@@ -1,0 +1,29 @@
+{
+  "name": "haven-bot",
+  "version": "1.0.0",
+  "description": "Haven — gentle focus companion bot for Microsoft Teams",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "adaptive-expressions": "^4.23.1",
+    "better-sqlite3": "^9.6.0",
+    "botbuilder": "^4.23.1",
+    "botframework-connector": "^4.23.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.10",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.0",
+    "@types/node-cron": "^3.0.11",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.4.5"
+  }
+}
