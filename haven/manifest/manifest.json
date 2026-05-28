@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "REPLACE_WITH_YOUR_BOT_AAD_APP_ID",
+  "packageName": "com.haven.focuscompanion",
+  "developer": {
+    "name": "Swetarupa Mishra",
+    "websiteUrl": "https://REPLACE_WITH_YOUR_DOMAIN",
+    "privacyUrl": "https://REPLACE_WITH_YOUR_DOMAIN/privacy",
+    "termsOfUseUrl": "https://REPLACE_WITH_YOUR_DOMAIN/terms"
+  },
+  "name": {
+    "short": "Haven",
+    "full": "Haven — Gentle Focus Companion"
+  },
+  "description": {
+    "short": "A cozy focus companion for neurodivergent minds.",
+    "full": "Haven is a shame-free procrastination companion designed for neurodivergent people. It offers gentle check-ins, flexible focus sessions, a cozy cat companion, and adapts to your unique brain over time. No streaks. No grades. Just you, showing up."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#6B7B45",
+  "bots": [
+    {
+      "botId": "REPLACE_WITH_YOUR_BOT_AAD_APP_ID",
+      "scopes": ["personal"],
+      "supportsFiles": false,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal"],
+          "commands": [
+            {
+              "title": "start",
+              "description": "Begin a gentle focus session"
+            },
+            {
+              "title": "done",
+              "description": "Close your session — you showed up"
+            },
+            {
+              "title": "stuck",
+              "description": "Get unstuck gently, one step at a time"
+            },
+            {
+              "title": "pile",
+              "description": "Work through your backlog, one thing at a time"
+            },
+            {
+              "title": "feedback",
+              "description": "Tell Haven how to grow"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "staticTabs": [
+    {
+      "entityId": "havenTab",
+      "name": "Haven",
+      "contentUrl": "https://REPLACE_WITH_YOUR_TAB_HOST/index.html",
+      "websiteUrl": "https://REPLACE_WITH_YOUR_TAB_HOST",
+      "scopes": ["personal"]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": [
+    "REPLACE_WITH_YOUR_TAB_HOST",
+    "REPLACE_WITH_YOUR_BOT_HOST"
+  ]
+}

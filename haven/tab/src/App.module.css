@@ -1,0 +1,88 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--haven-bg);
+  color: var(--haven-text);
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--haven-border);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--haven-accent);
+  letter-spacing: -0.02em;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.sessionView {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.idleView {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.welcomeText {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--haven-text);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--haven-text-subtle);
+  max-width: 280px;
+  line-height: 1.6;
+}
+
+.subtitle code {
+  background: var(--haven-bg-surface);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.9em;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--haven-text-subtle);
+  text-align: center;
+}
+
+.hint code {
+  background: var(--haven-bg-surface);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.9em;
+}
+
+.footer {
+  padding: 16px 0 24px;
+  border-top: 1px solid var(--haven-border);
+}
