@@ -17,7 +17,9 @@ def put(bed, sound, when, gain=1.0, pan=0.5):
     for side, g in ((0, 1 - pan), (1, pan)):
         bed[side, i:i + n] += (sound[:n] if sound.ndim == 1 else sound[side, :n]) * gain * g * 2
 def smooth(x, secs):
-    w = int(secs * SR); return np.convolve(np.pad(x, w, mode="edge"), np.ones(w) / w, "same")[w:-w]
+    """A running average, from running totals so long windows cost nothing extra."""
+    w = max(1, int(secs * SR)); c = np.cumsum(np.concatenate([[0.0], np.pad(x, (w // 2, w - w // 2), mode="edge")]))
+    return ((c[w:] - c[:-w]) / w)[:len(x)]
 rms = lambda x: float(np.sqrt(np.mean(x ** 2)))
 db = lambda x: round(20 * np.log10(x + 1e-9), 1)
 
