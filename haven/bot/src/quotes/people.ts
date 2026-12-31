@@ -94,4 +94,29 @@ export const builtinQuotes: PersonQuote[] = [
     text: "Where you stumble, there lies your treasure.",
     attribution: "Joseph Campbell, mythologist and writer (A Joseph Campbell Companion, 1991)",
   },
+  {
+    category: "overwhelm",
+    text: "Because we're doing the best we can, we really are.",
+    attribution: "Fredrik Backman, author (Anxious People)",
+  },
+  {
+    category: "neurodivergent-affirming",
+    text: "My brain and I, we are not friends.",
+    attribution: "Fredrik Backman, author (Simon & Schuster centenary speech, 2024)",
+  },
+  {
+    category: "gentle-start",
+    text: "Each time I work on a novel, I endure the questions, I live inside them.",
+    attribution: "Han Kang, author, on books that take her one to seven years (Nobel lecture, 2024)",
+  },
+  {
+    category: "overwhelm",
+    text: "Just keep going. No feeling is final.",
+    attribution: "Rainer Maria Rilke, poet (Book of Hours, tr. Anita Barrows and Joanna Macy)",
+  },
+  {
+    category: "gentle-start",
+    text: "…be patient toward all that is unsolved in your heart and … try to love the questions themselves…",
+    attribution: "Rainer Maria Rilke, poet (Letters to a Young Poet, 1903, tr. M. D. Herter Norton)",
+  },
 ];
