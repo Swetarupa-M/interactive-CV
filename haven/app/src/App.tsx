@@ -26,9 +26,8 @@ function useView(): View {
 }
 
 function Home() {
-  const { settings, session, begin, pile, learned } = useHaven();
+  const { settings, session, begin, pile, learned, wish: task, setWish: setTask } = useHaven();
   const known = facts(learned, settings.universe).length;
-  const [task, setTask] = useState("");
   const [minutes, setMinutes] = useState(settings.minutes);
   const { play } = useSound();
   const say = useVoice();
@@ -260,6 +259,7 @@ function SessionView() {
 
   return (
     <Page title={session.task} back={false}>
+      {session.how && <p className="idea">{session.how}</p>}
       <Vine progress={total ? Math.min(1, spent / total) : 1 - Math.exp(-spent / 1_500_000)} />
       <p className="lead center" role="status">{status}</p>
       <div className="row">
@@ -517,6 +517,7 @@ function SettingsView() {
 
 export function App() {
   const view = useView();
+  const [walks, setWalks] = useState(0);
   const { theme, motion, volume, lettering } = useHaven((s) => s.settings);
   const deviceStill = useSyncExternalStore(
     (fn) => {
@@ -543,7 +544,8 @@ export function App() {
       <Flow id="page" className="contours" />
       <aside>
         <header>
-          <button className="logo" onClick={() => go("home")}>Haven</button>
+          <Flow key={walks} id="kitty" className="kitty" rest={view === "session"} />
+          <button className="logo" onClick={() => { setWalks(walks + 1); go("home"); }}>Haven</button>
           {view !== "yours" && <button className="link" onClick={() => go("yours")}>How would your app look?</button>}
         </header>
         <Scene id={SCENES[view]} view={view} />

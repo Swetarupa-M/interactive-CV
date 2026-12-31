@@ -54,6 +54,8 @@ export interface Session {
   task: string;
   /** The idea being tested, if this came from working something out together. */
   idea?: string;
+  /** What to do about the task, if Haven suggested it. */
+  how?: string;
   /** What was planned at the start, kept if someone carries on. */
   planned?: number;
   /** 0 means open-ended. */
@@ -88,6 +90,8 @@ const initial = {
   pile: [] as string[],
   seen: {} as Record<string, number>,
   learned: blank,
+  /** What was typed on the first page, kept while someone gets help starting it. */
+  wish: "",
   /** An idea that was tried and not yet asked about. */
   tried: null as string | null,
 };
@@ -105,10 +109,12 @@ interface Haven {
   seen: Record<string, number>;
   learned: Learned;
   tried: string | null;
+  wish: string;
+  setWish: (wish: string) => void;
   learn: (change: (l: Learned) => Learned) => void;
   setTried: (idea: string | null) => void;
   set: (s: Partial<Settings>) => void;
-  begin: (task: string, minutes: number, idea?: string) => void;
+  begin: (task: string, minutes: number, idea?: string, how?: string) => void;
   pause: () => void;
   resume: () => void;
   keepGoing: () => void;
@@ -129,7 +135,8 @@ export const useHaven = create<Haven>()(
       set: (s) => set((st) => ({ settings: { ...st.settings, ...s } })),
       learn: (change) => set((st) => ({ learned: change(st.learned) })),
       setTried: (tried) => set({ tried }),
-      begin: (task, minutes, idea) => set({ session: { task, minutes, planned: minutes, idea, banked: 0, since: Date.now() } }),
+      setWish: (wish) => set({ wish }),
+      begin: (task, minutes, idea, how) => set({ wish: "", session: { task, minutes, planned: minutes, idea, how, banked: 0, since: Date.now() } }),
       pause: () => set((st) => ({ session: st.session && { ...st.session, banked: elapsed(st.session), since: null } })),
       resume: () => set((st) => ({ session: st.session && { ...st.session, since: Date.now() } })),
       keepGoing: () => set((st) => ({ session: st.session && { ...st.session, minutes: 0 } })),

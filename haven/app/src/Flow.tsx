@@ -1,13 +1,14 @@
 import { useEffect, useRef } from "react";
+import { LEAFY, kitty } from "./kitty";
 import { DRAWN, branch, house, lake, rain, taps, wool } from "./moments";
 
 type Rgb = string;
-export type FlowId = "marble" | "relief" | "rays" | "moon" | "steam" | "page" | "knot" | "lake" | "rain" | "house" | "wool" | "branch";
+export type FlowId = "marble" | "relief" | "rays" | "moon" | "steam" | "page" | "knot" | "lake" | "rain" | "house" | "wool" | "branch" | "kitty";
 
 /** Pictures with water in them, where a touch falls like a drop. */
 export const WATER: readonly FlowId[] = ["lake", "rain"];
 /** The moment to show when movement is off. */
-const STILL: Partial<Record<FlowId, number>> = { lake: 3.4, rain: 6, house: 14, wool: 1.6, branch: 9 };
+const STILL: Partial<Record<FlowId, number>> = { lake: 3.4, rain: 6, house: 14, wool: 1.6, branch: 9, kitty: LEAFY };
 
 /** Where the finger or pointer is, and how strongly it is pressing (0 to 1). Shared so the art and the cat react together. */
 export const touch = { x: 0.5, y: 0.5, press: 0, held: false };
@@ -181,9 +182,10 @@ export const painters: Record<FlowId, (f: Frame) => void> = {
     g.globalAlpha = 1;
   },
   /** A tangled thread that loosens as things become clearer. */
+  kitty,
   knot(f) {
     const { g, w, h, t, css } = f;
-    knot.now = still() ? knot.to : knot.now + (knot.to - knot.now) * 0.025;
+    knot.now = deviceStill() ? knot.to : knot.now + (knot.to - knot.now) * 0.025;
     const k = knot.now, turns = 10, R = h * 0.36;
     g.strokeStyle = css("--accent");
     g.lineWidth = 2;
@@ -214,12 +216,13 @@ export const painters: Record<FlowId, (f: Frame) => void> = {
   },
 };
 
-const still = () => document.documentElement.dataset.motion === "still";
+const deviceStill = () => document.documentElement.dataset.motion === "still";
 
-export function Flow({ id, className }: { id: FlowId; className?: string }) {
+/** `rest` shows the finished picture and leaves it be. */
+export function Flow({ id, className, rest = false }: { id: FlowId; className?: string; rest?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const canvas = ref.current!;
+    const canvas = ref.current!, still = () => rest || deviceStill();
     const g = canvas.getContext("2d")!;
     let styles = getComputedStyle(canvas);
     const cache = new Map<string, string>();
@@ -232,7 +235,7 @@ export function Flow({ id, className }: { id: FlowId; className?: string }) {
 
     const draw = (now: number) => {
       if (!w) return;
-      if (id !== "page" && id !== "knot") touch.press += ((touch.held ? 1 : 0) - touch.press) * 0.07;
+      if (id !== "page" && id !== "knot" && id !== "kitty") touch.press += ((touch.held ? 1 : 0) - touch.press) * 0.07;
       g.clearRect(0, 0, w, h);
       while (taps.length && now / 1000 + 20 - taps[0].at > 4) taps.shift();
       painters[id]({ g, w, h, t: now / 1000 + 20, s: still() ? STILL[id] ?? 0 : (now - born) / 1000, css });
@@ -240,7 +243,7 @@ export function Flow({ id, className }: { id: FlowId; className?: string }) {
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
       // The page behind the words only needs half the frames.
-      if (!seen || (id === "page" && now - last < 30)) return;
+      if (!seen || ((id === "page" || id === "kitty") && now - last < (id === "page" ? 30 : 14))) return;
       last = now;
       draw(now);
     };
@@ -278,6 +281,6 @@ export function Flow({ id, className }: { id: FlowId; className?: string }) {
       view.disconnect();
       look.disconnect();
     };
-  }, [id]);
+  }, [id, rest]);
   return <canvas ref={ref} className={className ?? "flow"} aria-hidden="true" />;
 }

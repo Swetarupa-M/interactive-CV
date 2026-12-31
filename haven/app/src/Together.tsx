@@ -9,7 +9,7 @@ type Step = "again" | "notice" | "whatif" | "guess" | "own" | "list" | "idea";
 
 /** Haven notices, guesses and checks. The person only has to say how close it is. */
 export function Together({ track }: { track: Track }) {
-  const { learned, learn, settings, begin, setTried } = useHaven();
+  const { learned, learn, settings, begin, wish, setTried } = useHaven();
   const { play } = useSound();
   const say = useVoice();
   const { noticing, causes: all } = tracks[track];
@@ -138,7 +138,8 @@ export function Together({ track }: { track: Track }) {
         go(idea.opens);
         return;
       }
-      begin(idea.task, idea.minutes, idea.id);
+      const task = track === "stuck" ? wish.trim() : "";
+      begin(task || idea.task, idea.minutes, idea.id, task ? idea.text : undefined);
       play(settings.sound);
       go("session");
     };
