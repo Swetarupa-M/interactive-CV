@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Scene, Vine, type SceneId } from "./Scene";
+import { Contours, Scene, Vine, type SceneId } from "./Scene";
+import { useHold } from "./hold";
 import { pickQuote, type Quote } from "./quotes";
 import { chime, playSound, setVolume, sounds, type SoundId } from "./sound";
 import { elapsed, startingPoints, useHaven, type Theme } from "./store";
@@ -294,14 +295,24 @@ function Pile() {
 
 function Breathe() {
   const [out, setOut] = useState(false);
+  const holdBass = useHaven((s) => s.settings.holdBass);
+  const { spot, handlers } = useHold();
   useEffect(() => {
     const t = setTimeout(() => setOut(!out), out ? 6000 : 4000);
     return () => clearTimeout(t);
   }, [out]);
   return (
     <Page title="Breathe with me">
-      <div className={`breath ${out ? "out" : "in"}`}><span>{out ? "Out" : "In"}</span></div>
+      <div className={`breath ${out ? "out" : "in"}${spot ? " held" : ""}`}>
+        <svg viewBox="-100 -100 200 200" aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <ellipse key={i} cx="0" cy="-58" rx="27" ry="40" transform={`rotate(${i * 45})`} />)}
+          <circle r="54" />
+        </svg>
+        <span>{out ? "Out" : "In"}</span>
+        {holdBass && <button className="hold" aria-label="Press and hold for a deep, soft hum" {...handlers} />}
+      </div>
       <p className="lead center">In for four, out for six. Stop whenever you like.</p>
+      {holdBass && <p className="center">Press and hold the flower for a low hum.</p>}
     </Page>
   );
 }
@@ -356,12 +367,15 @@ function SettingsView() {
         <h2>Look and movement</h2>
         <Choices<Theme> legend="Theme" value={settings.theme} onChange={(theme) => set({ theme })}
           options={[{ value: "cozy", label: "Cozy" }, { value: "minimal", label: "Minimal" }, { value: "warmDark", label: "Warm dark" }]} />
+        <Choices legend="Lettering" value={settings.lettering} onChange={(lettering) => set({ lettering })}
+          options={[{ value: "drawn", label: "Hand-drawn" }, { value: "simple", label: "Simple" }]} />
         <Choices legend="Movement" value={settings.motion} onChange={(motion) => set({ motion })}
           options={[{ value: "device", label: "Match my device" }, { value: "gentle", label: "Gentle" }, { value: "still", label: "Still" }]} />
       </section>
       <section>
         <h2>Sound</h2>
         <SoundPicker />
+        <Toggle label="Press and hold bass" about="Hold the picture for a deep, soft note. Slide sideways to change it." on={settings.holdBass} onChange={(holdBass) => set({ holdBass })} />
         <Toggle label="Start and finish chimes" on={settings.chimes} onChange={(chimes) => { set({ chimes }); if (chimes) chime("begin"); }} />
       </section>
       <section>
@@ -389,7 +403,7 @@ function SettingsView() {
 
 export function App() {
   const view = useView();
-  const { theme, motion, volume } = useHaven((s) => s.settings);
+  const { theme, motion, volume, lettering } = useHaven((s) => s.settings);
   const deviceStill = useSyncExternalStore(
     (fn) => {
       const q = matchMedia("(prefers-reduced-motion: reduce)");
@@ -402,7 +416,8 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.look = theme;
     document.documentElement.dataset.motion = motion === "still" || (motion === "device" && deviceStill) ? "still" : "gentle";
-  }, [theme, motion, deviceStill]);
+    document.documentElement.dataset.lettering = lettering;
+  }, [theme, motion, deviceStill, lettering]);
   useEffect(() => setVolume(volume), [volume]);
   // A sound tried out in settings shouldn't follow you around.
   useEffect(() => {
@@ -411,6 +426,7 @@ export function App() {
 
   return (
     <div className="app">
+      <Contours />
       <aside>
         <header>
           <button className="logo" onClick={() => go("home")}>Haven</button>

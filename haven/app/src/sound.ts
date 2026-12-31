@@ -196,3 +196,47 @@ export function chime(kind: "begin" | "finish"): void {
   const notes = kind === "begin" ? [SCALE[0], SCALE[3]] : [SCALE[3], SCALE[2], SCALE[0]];
   notes.forEach((f, i) => note(ac, master, f, 0.2, 3.5, i * 0.45));
 }
+
+const BASS = [65.41, 73.42, 82.41, 98, 110]; // the same scale, two octaves down
+let bass: { voices: Array<{ osc: OscillatorNode; ratio: number }>; out: GainNode; began: number } | null = null;
+
+const bassNote = (x: number) => BASS[Math.min(BASS.length - 1, Math.max(0, Math.floor(x * BASS.length)))];
+
+/** `x` runs from 0 (left, deepest) to 1 (right). */
+export function bassStart(x: number): void {
+  bassStop();
+  const ac = audio();
+  const out = ac.createGain();
+  const tone = filter(ac, "lowpass", 160);
+  const at = ac.currentTime;
+  out.gain.setValueAtTime(0, at);
+  out.gain.setTargetAtTime(0.55, at, 0.22);
+  tone.frequency.setTargetAtTime(520, at, 1.6); // warms up the longer you hold
+  tone.connect(out).connect(master);
+  // Small speakers can't play the lowest tone, so the quieter upper ones carry it.
+  const voices = [[1, 0.6], [2, 0.3], [3.003, 0.12]].map(([ratio, level]) => {
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.frequency.value = bassNote(x) * ratio;
+    gain.gain.value = level;
+    osc.connect(gain).connect(tone);
+    osc.start(at);
+    return { osc, ratio };
+  });
+  bass = { voices, out, began: at };
+}
+
+export function bassMove(x: number): void {
+  if (!ctx || !bass) return;
+  for (const { osc, ratio } of bass.voices) osc.frequency.setTargetAtTime(bassNote(x) * ratio, ctx.currentTime, 0.12);
+}
+
+/** Phones only unlock sound when a finger lifts, so a first quick tap still gives a short note here. */
+export function bassStop(): void {
+  if (!bass) return;
+  const ac = audio();
+  const at = Math.max(ac.currentTime, bass.began + 0.4);
+  bass.out.gain.setTargetAtTime(0, at, 0.35);
+  bass.voices.forEach(({ osc }) => osc.stop(at + 2.5));
+  bass = null;
+}

@@ -16,6 +16,10 @@ export interface Settings {
   bodyCheckIn: boolean;
   minutes: number;
   universe: string[];
+  lettering: "drawn" | "simple";
+  holdBass: boolean;
+  /** Hides the "press and hold" hint once it has been tried. */
+  foundBass: boolean;
 }
 
 export interface Session {
@@ -41,6 +45,9 @@ const initial = {
     bodyCheckIn: false,
     minutes: 25,
     universe: [],
+    lettering: "drawn",
+    holdBass: true,
+    foundBass: false,
   } as Settings,
   session: null as Session | null,
   pile: [] as string[],
@@ -48,8 +55,8 @@ const initial = {
 };
 
 export const startingPoints: Array<{ label: string; about: string; settings: Partial<Settings> }> = [
-  { label: "ADHD", about: "25 minutes, sound and movement on", settings: { minutes: 25, motion: "gentle", sound: "chimes", showTime: true, bodyCheckIn: false } },
-  { label: "Autism", about: "45 minutes, still and quiet, plain words", settings: { minutes: 45, motion: "still", sound: "none", chimes: false, plainWords: true } },
+  { label: "ADHD", about: "25 minutes, sound and movement on", settings: { minutes: 25, motion: "gentle", sound: "chimes", showTime: true, bodyCheckIn: false, holdBass: true } },
+  { label: "Autism", about: "45 minutes, still and quiet, plain words", settings: { minutes: 45, motion: "still", sound: "none", chimes: false, plainWords: true, lettering: "simple", holdBass: false } },
   { label: "Anxiety", about: "15 minutes, no clock, a breath first", settings: { minutes: 15, showTime: false, bodyCheckIn: true, sound: "waves" } },
 ];
 

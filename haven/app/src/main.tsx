@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "@fontsource/atkinson-hyperlegible/latin-400.css";
 import "@fontsource/atkinson-hyperlegible/latin-700.css";
 import "@fontsource/atkinson-hyperlegible/latin-400-italic.css";
+import "@fontsource-variable/shantell-sans/full.css";
 import "./styles.css";
 import { App } from "./App";
 
