@@ -1,21 +1,17 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Flow } from "./Flow";
+import { go, Page, QuoteBlock, useSound, useVoice, VIEWS, type View } from "./parts";
 import { Scene, Vine, type SceneId } from "./Scene";
 import { useHold } from "./hold";
 import { pickQuote, type Quote } from "./quotes";
 import { chime, playSound, setVolume, sleepAfter, sounds, type SoundId } from "./sound";
-import { elapsed, startingPoints, useHaven, type Theme } from "./store";
-import { blockers, feelings, reasons, type Reply } from "./words";
+import { count, elapsed, startingPoints, useHaven, type Theme } from "./store";
+import { facts, ideaById, offer, questions, type Offer } from "./reasons";
+import { Together } from "./Together";
+import { feelings, type Reply } from "./words";
 
-type View = "home" | "session" | "finish" | "stuck" | "slipped" | "pile" | "breathe" | "rest" | "yours";
-
-const VIEWS: View[] = ["home", "session", "finish", "stuck", "slipped", "pile", "breathe", "rest", "yours"];
 const SCENES: Record<View, SceneId> = {
-  home: "rest", session: "focus", finish: "happy", stuck: "comfort", slipped: "comfort", pile: "coffee", breathe: "rest", rest: "sleep", yours: "coffee",
-};
-
-const go = (view: View) => {
-  location.hash = view === "home" ? "" : view;
+  home: "rest", session: "focus", finish: "happy", stuck: "comfort", slipped: "comfort", pile: "coffee", breathe: "rest", rest: "sleep", yours: "coffee", learned: "happy",
 };
 
 function useView(): View {
@@ -29,47 +25,9 @@ function useView(): View {
   return VIEWS.find((v) => v === hash) ?? "home";
 }
 
-function useVoice() {
-  const plain = useHaven((s) => s.settings.plainWords);
-  return (rich: string, plainText: string) => (plain ? plainText : rich);
-}
-
-function useSound() {
-  const [problem, setProblem] = useState(false);
-  const play = (id: SoundId) => {
-    setProblem(false);
-    playSound(id).catch(() => setProblem(true));
-  };
-  return { play, problem };
-}
-
-function Page({ title, children, back = true }: { title: string; children: ReactNode; back?: boolean }) {
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    heading.current?.focus({ preventScroll: true });
-    scrollTo(0, 0);
-  }, []);
-  return (
-    <main className="page">
-      {back && <button className="link back" onClick={() => go("home")}>Back home</button>}
-      <h1 ref={heading} tabIndex={-1}>{title}</h1>
-      {children}
-    </main>
-  );
-}
-
-function QuoteBlock({ quote }: { quote: Quote | null }) {
-  if (!quote) return null;
-  return (
-    <figure className="quote">
-      <blockquote>{quote.text}</blockquote>
-      {quote.attribution && <figcaption>{quote.attribution}</figcaption>}
-    </figure>
-  );
-}
-
 function Home() {
-  const { settings, session, begin, pile } = useHaven();
+  const { settings, session, begin, pile, learned } = useHaven();
+  const known = facts(learned, settings.universe).length;
   const [task, setTask] = useState("");
   const [minutes, setMinutes] = useState(settings.minutes);
   const { play } = useSound();
@@ -114,13 +72,109 @@ function Home() {
         />
         <button className="primary">{minutes ? `Start ${minutes} minutes` : "Start with no time limit"}</button>
       </form>
+      <GettingToKnow />
       <nav className="doors" aria-label="Other ways Haven can help">
-        <button onClick={() => go("stuck")}>I can't get started</button>
+        <button onClick={() => go("stuck")}>Help me get started</button>
         <button onClick={() => go("slipped")}>I missed a plan</button>
         <button onClick={() => go("pile")}>{pile.length ? `My list (${pile.length})` : "I have too much to do"}</button>
         <button onClick={() => go("breathe")}>Help me breathe slowly</button>
         <button className="wide" onClick={() => go("rest")}>Play sounds to help me sleep</button>
+        <button className="wide" onClick={() => go("learned")}>What Haven has learned about me{known > 0 && ` (${known})`}</button>
       </nav>
+    </Page>
+  );
+}
+
+/** Did the idea help? The answer decides how soon it is suggested again. */
+function DidItHelp() {
+  const { tried, setTried, learn } = useHaven();
+  const [idea, setIdea] = useState(() => (tried ? ideaById(tried) : undefined));
+  const [answer, setAnswer] = useState<string | null>(null);
+  if (!idea) return null;
+  if (answer) return <p className="note" role="status">{answer}</p>;
+  const tell = (yes: boolean, reply: string) => {
+    learn((l) => ({ ...l, ideas: count(l.ideas, idea.id, yes) }));
+    setTried(null);
+    setAnswer(reply);
+  };
+  return (
+    <div className="note card">
+      <p><strong>Did “{idea.task}” help?</strong></p>
+      <div className="row">
+        <button onClick={() => tell(true, "Good to know. I'll suggest that sooner next time.")}>Yes</button>
+        <button onClick={() => tell(false, "Thanks. I'll try something else first next time.")}>Not really</button>
+        <button onClick={() => { setTried(null); setIdea(undefined); }}>Can't tell</button>
+      </div>
+    </div>
+  );
+}
+
+/** At most one thing at a time: a check on the last idea, a suggestion, or a single question. */
+function GettingToKnow() {
+  const { tried, learned, learn, settings, set } = useHaven();
+  const [first] = useState(tried);
+  const [suggestion] = useState<Offer | null>(() => offer());
+  const [question] = useState(() => questions.find((q) =>
+    learned.sessions > 0 && !learned.declined.includes(q.id) && (q.id === "energy" ? !learned.answers.energy : settings.universe.length === 0)));
+  const [done, setDone] = useState<string | null>(null);
+  const [text, setText] = useState("");
+  const decline = (id: string) => {
+    learn((l) => ({ ...l, declined: [...l.declined, id] }));
+    setDone("Okay. I won't ask that again.");
+  };
+
+  if (first) return <DidItHelp />;
+  if (done) return <p className="note" role="status">{done}</p>;
+  if (suggestion) {
+    return (
+      <div className="note card">
+        <p><strong>I've noticed something.</strong> {suggestion.text}</p>
+        <div className="row">
+          <button onClick={() => { suggestion.apply(); setDone("Done. You can change it back in the settings."); }}>{suggestion.yes}</button>
+          <button onClick={() => decline(suggestion.id)}>No thanks</button>
+        </div>
+      </div>
+    );
+  }
+  if (!question) return null;
+  const answered = () => setDone("Thank you. I'll remember that.");
+  return (
+    <div className="note card">
+      <p><strong>{question.ask}</strong> {question.why}</p>
+      {question.answers ? (
+        <div className="row">
+          {question.answers.map((a) => (
+            <button key={a} onClick={() => { learn((l) => ({ ...l, answers: { ...l.answers, energy: a } })); answered(); }}>{a[0].toUpperCase() + a.slice(1)}</button>
+          ))}
+        </div>
+      ) : (
+        <form className="row" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { set({ universe: [text.trim()] }); answered(); } }}>
+          <input aria-label={question.ask} value={text} maxLength={60} onChange={(e) => setText(e.target.value)} placeholder="Miyazaki" />
+          <button>Save</button>
+        </form>
+      )}
+      <button className="link" onClick={() => decline(question.id)}>Don't ask me this</button>
+    </div>
+  );
+}
+
+function LearnedView() {
+  const { learned, learn, settings, set } = useHaven();
+  const list = facts(learned, settings.universe);
+  return (
+    <Page title="What I've learned about you">
+      <p className="lead">I only know what you tell me and what you do here. It never leaves this device. If something is wrong, remove it.</p>
+      <Vine progress={Math.min(1, list.length * 0.142)} />
+      <p className="center">{list.length ? "Each leaf is something I've learned from you." : "Nothing yet. A leaf grows each time I learn something."}</p>
+      <ul className="facts">
+        {list.map((f) => (
+          <li key={f.id}>
+            <span>{f.text}</span>
+            <button aria-label={`Remove: ${f.text}`} onClick={() => { learn(f.forget); if (f.id === "loves") set({ universe: [] }); }}>Remove</button>
+          </li>
+        ))}
+      </ul>
+      <button className="primary" onClick={() => go("stuck")}>Work something out together</button>
     </Page>
   );
 }
@@ -495,16 +549,11 @@ export function App() {
       {view === "session" && <SessionView />}
       {view === "finish" && (
         <Ask key="finish" title="How did that go?" lead="There's no wrong answer." options={feelings}
-          after={<button className="primary" onClick={() => go("home")}>Back to the start</button>} />
+          after={<><DidItHelp /><button className="primary" onClick={() => go("home")}>Back to the start</button></>} />
       )}
-      {view === "stuck" && (
-        <Ask key="stuck" title="What's stopping you?" lead="Pick the closest one. You'll get one small step to try." options={blockers}
-          after={<button className="primary" onClick={() => go("home")}>Choose a small task</button>} />
-      )}
-      {view === "slipped" && (
-        <Ask key="slipped" title="What happened?" lead="Missing a plan is okay. Pick the closest one, and we'll make the next plan easier." options={reasons}
-          after={<div className="row"><button onClick={() => go("breathe")}>Breathe first</button><button className="primary" onClick={() => go("home")}>Plan something smaller</button></div>} />
-      )}
+      {view === "stuck" && <Together key="stuck" track="stuck" />}
+      {view === "slipped" && <Together key="slipped" track="slipped" />}
+      {view === "learned" && <LearnedView />}
       {view === "pile" && <Pile />}
       {view === "breathe" && <Breathe />}
       {view === "rest" && <Rest />}

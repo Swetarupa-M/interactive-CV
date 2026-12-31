@@ -1,0 +1,898 @@
+[
+ {
+  "cut": [
+   0.03,
+   6.98
+  ],
+  "sentences": [
+   [
+    {
+     "text": "You",
+     "at": 0.12
+    },
+    {
+     "text": "know",
+     "at": 0.21
+    },
+    {
+     "text": "that",
+     "at": 0.41
+    },
+    {
+     "text": "thing",
+     "at": 0.61
+    },
+    {
+     "text": "you've",
+     "at": 0.97
+    },
+    {
+     "text": "been",
+     "at": 1.17
+    },
+    {
+     "text": "meaning",
+     "at": 1.41
+    },
+    {
+     "text": "to",
+     "at": 1.77
+    },
+    {
+     "text": "do?",
+     "at": 1.89
+    }
+   ],
+   [
+    {
+     "text": "Yes.",
+     "at": 3.01
+    }
+   ],
+   [
+    {
+     "text": "That",
+     "at": 3.81
+    },
+    {
+     "text": "one.",
+     "at": 4.05
+    }
+   ],
+   [
+    {
+     "text": "It's",
+     "at": 4.69
+    },
+    {
+     "text": "been",
+     "at": 4.97
+    },
+    {
+     "text": "sitting",
+     "at": 5.17
+    },
+    {
+     "text": "there",
+     "at": 5.41
+    },
+    {
+     "text": "all",
+     "at": 5.65
+    },
+    {
+     "text": "week,",
+     "at": 5.89
+    },
+    {
+     "text": "hasn't",
+     "at": 6.29
+    },
+    {
+     "text": "it?",
+     "at": 6.61
+    }
+   ]
+  ]
+ },
+ {
+  "cut": [
+   7.72,
+   12.98
+  ],
+  "sentences": [
+   [
+    {
+     "text": "This",
+     "at": 0.12
+    },
+    {
+     "text": "is",
+     "at": 0.52
+    },
+    {
+     "text": "Haven.",
+     "at": 0.68
+    }
+   ],
+   [
+    {
+     "text": "It",
+     "at": 1.48
+    },
+    {
+     "text": "helps",
+     "at": 1.68
+    },
+    {
+     "text": "you",
+     "at": 1.907
+    },
+    {
+     "text": "start.",
+     "at": 2.04
+    }
+   ],
+   [
+    {
+     "text": "And",
+     "at": 2.76
+    },
+    {
+     "text": "it",
+     "at": 3.08
+    },
+    {
+     "text": "gets",
+     "at": 3.24
+    },
+    {
+     "text": "to",
+     "at": 3.48
+    },
+    {
+     "text": "know",
+     "at": 3.76
+    },
+    {
+     "text": "you",
+     "at": 4.0
+    },
+    {
+     "text": "as",
+     "at": 4.2
+    },
+    {
+     "text": "you",
+     "at": 4.36
+    },
+    {
+     "text": "go.",
+     "at": 4.52
+    }
+   ]
+  ]
+ },
+ {
+  "cut": [
+   13.446,
+   18.313
+  ],
+  "sentences": [
+   [
+    {
+     "text": "Type",
+     "at": 0.12
+    },
+    {
+     "text": "one",
+     "at": 0.234
+    },
+    {
+     "text": "thing.",
+     "at": 0.474
+    }
+   ],
+   [
+    {
+     "text": "Choose",
+     "at": 1.114
+    },
+    {
+     "text": "how",
+     "at": 1.354
+    },
+    {
+     "text": "long.",
+     "at": 1.794
+    }
+   ],
+   [
+    {
+     "text": "And",
+     "at": 2.154
+    },
+    {
+     "text": "press",
+     "at": 2.434
+    },
+    {
+     "text": "start.",
+     "at": 2.634
+    }
+   ],
+   [
+    {
+     "text": "That's",
+     "at": 3.461
+    },
+    {
+     "text": "it.",
+     "at": 3.674
+    }
+   ],
+   [
+    {
+     "text": "Really.",
+     "at": 4.154
+    }
+   ]
+  ]
+ },
+ {
+  "cut": [
+   18.84,
+   23.5
+  ],
+  "sentences": [
+   [
+    {
+     "text": "While",
+     "at": 0.12
+    },
+    {
+     "text": "you",
+     "at": 0.28
+    },
+    {
+     "text": "work,",
+     "at": 0.64
+    },
+    {
+     "text": "a",
+     "at": 1.2
+    },
+    {
+     "text": "vine",
+     "at": 1.4
+    },
+    {
+     "text": "grows.",
+     "at": 1.8
+    }
+   ],
+   [
+    {
+     "text": "Every",
+     "at": 2.92
+    },
+    {
+     "text": "minute",
+     "at": 3.32
+    },
+    {
+     "text": "adds",
+     "at": 3.72
+    },
+    {
+     "text": "to",
+     "at": 4.08
+    },
+    {
+     "text": "it.",
+     "at": 4.2
+    }
+   ]
+  ]
+ },
+ {
+  "cut": [
+   24.168,
+   32.54
+  ],
+  "sentences": [
+   [
+    {
+     "text": "Stuck?",
+     "at": 0.12
+    }
+   ],
+   [
+    {
+     "text": "Haven",
+     "at": 0.832
+    },
+    {
+     "text": "won't",
+     "at": 1.192
+    },
+    {
+     "text": "ask",
+     "at": 1.472
+    },
+    {
+     "text": "you",
+     "at": 1.632
+    },
+    {
+     "text": "to",
+     "at": 1.752
+    },
+    {
+     "text": "explain",
+     "at": 1.832
+    },
+    {
+     "text": "yourself.",
+     "at": 2.312
+    }
+   ],
+   [
+    {
+     "text": "You",
+     "at": 3.152
+    },
+    {
+     "text": "work",
+     "at": 3.272
+    },
+    {
+     "text": "it",
+     "at": 3.472
+    },
+    {
+     "text": "out",
+     "at": 3.592
+    },
+    {
+     "text": "together.",
+     "at": 3.752
+    }
+   ],
+   [
+    {
+     "text": "It",
+     "at": 4.632
+    },
+    {
+     "text": "makes",
+     "at": 4.832
+    },
+    {
+     "text": "a",
+     "at": 4.992
+    },
+    {
+     "text": "guess…",
+     "at": 5.232
+    },
+    {
+     "text": "you",
+     "at": 5.832
+    },
+    {
+     "text": "say",
+     "at": 5.992
+    },
+    {
+     "text": "if",
+     "at": 6.112
+    },
+    {
+     "text": "it's",
+     "at": 6.232
+    },
+    {
+     "text": "close…",
+     "at": 6.592
+    },
+    {
+     "text": "and",
+     "at": 7.318
+    },
+    {
+     "text": "there",
+     "at": 7.472
+    },
+    {
+     "text": "it",
+     "at": 7.632
+    },
+    {
+     "text": "is.",
+     "at": 7.752
+    }
+   ]
+  ]
+ },
+ {
+  "cut": [
+   33.032,
+   40.46
+  ],
+  "sentences": [
+   [
+    {
+     "text": "Then",
+     "at": 0.12
+    },
+    {
+     "text": "it",
+     "at": 0.248
+    },
+    {
+     "text": "finds",
+     "at": 0.568
+    },
+    {
+     "text": "one",
+     "at": 0.888
+    },
+    {
+     "text": "small",
+     "at": 1.288
+    },
+    {
+     "text": "thing",
+     "at": 1.688
+    },
+    {
+     "text": "to",
+     "at": 1.968
+    },
+    {
+     "text": "try.",
+     "at": 2.088
+    }
+   ],
+   [
+    {
+     "text": "If",
+     "at": 2.888
+    },
+    {
+     "text": "that",
+     "at": 3.048
+    },
+    {
+     "text": "helps,",
+     "at": 3.208
+    },
+    {
+     "text": "it",
+     "at": 3.728
+    },
+    {
+     "text": "remembers.",
+     "at": 3.848
+    }
+   ],
+   [
+    {
+     "text": "If",
+     "at": 4.808
+    },
+    {
+     "text": "it",
+     "at": 4.928
+    },
+    {
+     "text": "doesn't,",
+     "at": 5.048
+    },
+    {
+     "text": "it",
+     "at": 5.688
+    },
+    {
+     "text": "tries",
+     "at": 5.888
+    },
+    {
+     "text": "something",
+     "at": 6.168
+    },
+    {
+     "text": "else",
+     "at": 6.408
+    },
+    {
+     "text": "next",
+     "at": 6.648
+    },
+    {
+     "text": "time.",
+     "at": 7.008
+    }
+   ]
+  ]
+ },
+ {
+  "cut": [
+   40.984,
+   46.16
+  ],
+  "sentences": [
+   [
+    {
+     "text": "Missed",
+     "at": 0.12
+    },
+    {
+     "text": "a",
+     "at": 0.216
+    },
+    {
+     "text": "plan?",
+     "at": 0.296
+    }
+   ],
+   [
+    {
+     "text": "No",
+     "at": 1.016
+    },
+    {
+     "text": "telling",
+     "at": 1.256
+    },
+    {
+     "text": "off.",
+     "at": 1.656
+    }
+   ],
+   [
+    {
+     "text": "You",
+     "at": 2.296
+    },
+    {
+     "text": "look",
+     "at": 2.456
+    },
+    {
+     "text": "at",
+     "at": 2.576
+    },
+    {
+     "text": "it",
+     "at": 2.656
+    },
+    {
+     "text": "together,",
+     "at": 2.776
+    },
+    {
+     "text": "and",
+     "at": 3.456
+    },
+    {
+     "text": "make",
+     "at": 3.576
+    },
+    {
+     "text": "the",
+     "at": 3.816
+    },
+    {
+     "text": "next",
+     "at": 3.976
+    },
+    {
+     "text": "one",
+     "at": 4.216
+    },
+    {
+     "text": "easier.",
+     "at": 4.496
+    }
+   ]
+  ]
+ },
+ {
+  "cut": [
+   47.4,
+   54.22
+  ],
+  "sentences": [
+   [
+    {
+     "text": "Need",
+     "at": 0.12
+    },
+    {
+     "text": "a",
+     "at": 0.32
+    },
+    {
+     "text": "break?",
+     "at": 0.6
+    }
+   ],
+   [
+    {
+     "text": "Breathe",
+     "at": 1.56
+    },
+    {
+     "text": "with",
+     "at": 2.04
+    },
+    {
+     "text": "the",
+     "at": 2.2
+    },
+    {
+     "text": "circle…",
+     "at": 2.36
+    },
+    {
+     "text": "then",
+     "at": 3.52
+    },
+    {
+     "text": "press,",
+     "at": 3.72
+    },
+    {
+     "text": "and",
+     "at": 4.6
+    },
+    {
+     "text": "hold.",
+     "at": 4.84
+    }
+   ],
+   [
+    {
+     "text": "Feel",
+     "at": 5.96
+    },
+    {
+     "text": "that?",
+     "at": 6.2
+    }
+   ]
+  ]
+ },
+ {
+  "cut": [
+   54.668,
+   60.54
+  ],
+  "sentences": [
+   [
+    {
+     "text": "And",
+     "at": 0.12
+    },
+    {
+     "text": "at",
+     "at": 0.212
+    },
+    {
+     "text": "night…",
+     "at": 0.372
+    },
+    {
+     "text": "there",
+     "at": 1.252
+    },
+    {
+     "text": "are",
+     "at": 1.412
+    },
+    {
+     "text": "whales.",
+     "at": 1.572
+    }
+   ],
+   [
+    {
+     "text": "Or",
+     "at": 2.772
+    },
+    {
+     "text": "a",
+     "at": 2.972
+    },
+    {
+     "text": "cat,",
+     "at": 3.092
+    },
+    {
+     "text": "purring,",
+     "at": 3.692
+    },
+    {
+     "text": "until",
+     "at": 4.612
+    },
+    {
+     "text": "you",
+     "at": 4.852
+    },
+    {
+     "text": "fall",
+     "at": 5.012
+    },
+    {
+     "text": "asleep.",
+     "at": 5.172
+    }
+   ]
+  ]
+ },
+ {
+  "cut": [
+   60.92,
+   68.37
+  ],
+  "sentences": [
+   [
+    {
+     "text": "Don't",
+     "at": 0.12
+    },
+    {
+     "text": "like",
+     "at": 0.28
+    },
+    {
+     "text": "the",
+     "at": 0.48
+    },
+    {
+     "text": "colours?",
+     "at": 0.6
+    }
+   ],
+   [
+    {
+     "text": "Change",
+     "at": 1.24
+    },
+    {
+     "text": "them.",
+     "at": 1.68
+    }
+   ],
+   [
+    {
+     "text": "Too",
+     "at": 2.12
+    },
+    {
+     "text": "many",
+     "at": 2.28
+    },
+    {
+     "text": "words?",
+     "at": 2.52
+    }
+   ],
+   [
+    {
+     "text": "Make",
+     "at": 3.16
+    },
+    {
+     "text": "them",
+     "at": 3.4
+    },
+    {
+     "text": "plain.",
+     "at": 3.56
+    }
+   ],
+   [
+    {
+     "text": "Too",
+     "at": 4.28
+    },
+    {
+     "text": "much",
+     "at": 4.44
+    },
+    {
+     "text": "movement?",
+     "at": 4.68
+    }
+   ],
+   [
+    {
+     "text": "Off.",
+     "at": 5.48
+    }
+   ],
+   [
+    {
+     "text": "It's",
+     "at": 6.248
+    },
+    {
+     "text": "your",
+     "at": 6.44
+    },
+    {
+     "text": "app.",
+     "at": 6.84
+    }
+   ]
+  ]
+ },
+ {
+  "cut": [
+   68.6,
+   74.06
+  ],
+  "sentences": [
+   [
+    {
+     "text": "Haven.",
+     "at": 0.12
+    }
+   ],
+   [
+    {
+     "text": "Start",
+     "at": 0.92
+    },
+    {
+     "text": "with",
+     "at": 1.36
+    },
+    {
+     "text": "one",
+     "at": 1.56
+    },
+    {
+     "text": "small",
+     "at": 1.88
+    },
+    {
+     "text": "thing.",
+     "at": 2.28
+    }
+   ],
+   [
+    {
+     "text": "Or",
+     "at": 2.92
+    },
+    {
+     "text": "take",
+     "at": 3.16
+    },
+    {
+     "text": "a",
+     "at": 3.4
+    },
+    {
+     "text": "rest.",
+     "at": 3.48
+    }
+   ],
+   [
+    {
+     "text": "Both",
+     "at": 4.28
+    },
+    {
+     "text": "count.",
+     "at": 4.6
+    }
+   ]
+  ]
+ }
+]

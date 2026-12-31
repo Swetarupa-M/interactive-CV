@@ -139,14 +139,22 @@ export const quotes: Quote[] = [
 ];
 
 /** Least-seen first. About half the time, favours someone the person has named. */
+export type Kind = "cricketer" | "filmmaker" | "writer";
+
+export const kindOf = (q: Quote): Kind | null =>
+  !q.attribution ? null : /cricketer/.test(q.attribution) ? "cricketer" : /filmmaker/.test(q.attribution) ? "filmmaker" : "writer";
+
 export function pickQuote(mood: Mood): Quote | null {
-  const { settings, seen, markSeen } = useHaven.getState();
+  const { settings, seen, markSeen, learned } = useHaven.getState();
   if (!settings.quotes) return null;
-  const pool = quotes.filter((q) => q.category === mood);
+  const taste = (q: Quote) => learned.kinds[kindOf(q) ?? ""] ?? 0;
+  const all = quotes.filter((q) => q.category === mood);
+  const welcome = all.filter((q) => taste(q) >= 0);
+  const pool = welcome.length ? welcome : all;
   const loved = pool.filter((q) =>
-    settings.universe.some((u) => u.length > 2 && q.attribution?.toLowerCase().includes(u.toLowerCase()))
+    taste(q) > 0 || settings.universe.some((u) => u.length > 2 && q.attribution?.toLowerCase().includes(u.toLowerCase()))
   );
-  const from = loved.length > 0 && Math.random() < 0.5 ? loved : pool;
+  const from = loved.length > 0 && Math.random() < 0.6 ? loved : pool;
   const least = Math.min(...from.map((q) => seen[q.text] ?? 0));
   const options = from.filter((q) => (seen[q.text] ?? 0) === least);
   const chosen = options[Math.floor(Math.random() * options.length)];

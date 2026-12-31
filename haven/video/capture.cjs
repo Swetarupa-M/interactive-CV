@@ -8,19 +8,21 @@ const byText = (selector, text) => `[...document.querySelectorAll('${selector}')
 const tap = (at, selector, text) => ({ at, tap: byText(selector, text) });
 const scroll = (at, selector, text, secs = 0.9) => ({ at, scroll: byText(selector, text), secs });
 
+const known = { causes: { big: { yes: 1, no: 0 }, tired: { yes: 1, no: 0 } }, ideas: {}, lengths: { 15: { yes: 3, no: 0 } }, kinds: { filmmaker: 1 }, answers: { energy: "evening" }, own: [], declined: [], sessions: 3 };
 const clips = {
-  begin: { view: "", random: 0.76, secs: 7.6, random2: 0, steps: [
-    ...[..."Write the opening paragraph"].map((c, i) => ({ at: 0.9 + i * 0.055, type: c })), tap(3.4, ".choices span", "15 min"), scroll(4.0, "button", "Start", 0.7), tap(5, "button", "Start")] },
-  vine: { view: "session", random: 0, secs: 6, session: 15, skip: 5600, steps: [] },
-  stuck: { view: "stuck", random: 0, secs: 10.2, steps: [tap(2.9, ".answers button", "focus"), scroll(5.2, ".quote", "", 1.6)] },
-  slipped: { view: "slipped", random: 0.67, secs: 8.6, steps: [tap(4.3, ".answers button", "too much"), scroll(5.8, ".quote", "", 1.4)] },
-  breathe: { view: "breathe", random: 0.76, secs: 8, steps: [scroll(0.4, ".breath", "", 0.8), { at: 4.1, press: "document.querySelector('.breath')" }, { at: 7.3, release: true }] },
-  night: { view: "rest", random: 0.6, secs: 8.2, steps: [scroll(0.5, ".choices", "Whale", 0.7), tap(1.7, ".choices span", "Whale song"), scroll(2.3, "button", "Play", 0.8), tap(3.7, ".page button.primary", "Play")] },
-  yours: { view: "yours", random: 0.76, secs: 11, steps: [scroll(1.7, ".toggle", "Plain words", 1.1), tap(3.4, ".toggle input, .toggle", "Plain words"), scroll(4.0, ".choices", "Same as my device", 0.9), tap(5.4, ".choices span", "Off"), scroll(5.9, ".choices", "No sound", 0.8), tap(7.1, ".choices span", "No sound"), scroll(7.6, ".choices", "Pale", 0.8), tap(8.8, ".choices span", "Dark")] },
+  begin: { view: "", random: 0.76, secs: 7.4, random2: 0, steps: [
+    ...[..."Write the opening paragraph"].map((c, i) => ({ at: 0.45 + i * 0.045, type: c })), tap(2.0, ".choices span", "15 min"), scroll(2.25, "button", "Start", 0.6), tap(3.2, "button", "Start")] },
+  vine: { view: "session", random: 0, secs: 7.2, session: 15, skip: 4500, steps: [] },
+  together: { view: "stuck", random: 0, secs: 15, steps: [tap(2.4, ".answers button", "mountain"), tap(4.5, ".row button", "Yes"), tap(7.7, ".answers button", "that's it"), scroll(9.6, ".idea", "", 1.2)] },
+  remember: { view: "", random: 0.3, secs: 6.4, state: { tried: "slice", learned: known }, steps: [scroll(0, ".card", "", 0.01), tap(1.0, ".card button", "Yes"), scroll(1.9, ".doors button", "learned", 0.8), tap(3.0, ".doors button", "learned"), scroll(3.7, ".vine", "", 1)] },
+  slipped: { view: "slipped", random: 0.67, secs: 7.8, steps: [tap(2.5, ".answers button", "out of time"), tap(4.4, ".row button", "Yes"), tap(6.3, ".answers button", "that's it")] },
+  breathe: { view: "breathe", random: 0.76, secs: 9.8, steps: [scroll(0.4, ".breath", "", 0.8), { at: 4.7, press: "document.querySelector('.breath')" }, { at: 8.3, release: true }] },
+  night: { view: "rest", random: 0.6, secs: 9, sleep: "waves", steps: [scroll(0.3, ".choices", "Whale", 0.7), tap(2.2, ".choices span", "Whale song"), tap(3.8, ".choices span", "Cat purr"), scroll(4.2, "button", "Play", 0.7), tap(5.3, ".page button.primary", "Play")] },
+  yours: { view: "yours", random: 0.76, secs: 9.8, steps: [scroll(0.1, ".choices", "Pale", 1), tap(1.9, ".choices span", "Dark"), tap(3.9, ".toggle input, .toggle", "Plain words"), tap(6.1, ".choices span", "Off")] },
 };
 
 (async () => {
-  await Promise.all(Object.entries(clips).filter(([n]) => !process.argv[4] || n === process.argv[4]).map(async ([name, clip]) => {
+  await Promise.all(Object.entries(clips).filter(([n]) => !process.argv[4] || process.argv[4].split(",").includes(n)).map(async ([name, clip]) => {
     const browser = await chromium.launch(); // one each, so they render side by side
     const dir = `${OUT}/${name}`;
     fs.mkdirSync(dir, { recursive: true });
@@ -35,7 +37,7 @@ const clips = {
       const now = Date.now.bind(Date);
       Date.now = () => now() + window.__skip;
       if (clip.session) localStorage["haven-app"] = JSON.stringify({ state: { settings: { foundBass: true }, session: { task: "Write the opening paragraph", minutes: clip.session, banked: 0, since: Date.now() }, pile: [], seen: {} }, version: 0 });
-      else localStorage["haven-app"] = JSON.stringify({ state: { settings: { foundBass: true, sleepSound: "purr" } }, version: 0 });
+      else localStorage["haven-app"] = JSON.stringify({ state: { settings: { foundBass: true, sleepSound: clip.sleep || "purr" }, ...clip.state }, version: 0 });
       // CSS animation follows our frames instead of the wall clock.
       window.__step = (ms) => document.getAnimations().forEach((a) => {
         if (!a.__held) { a.pause(); a.currentTime = 0; a.__held = true; }

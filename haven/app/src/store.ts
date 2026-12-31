@@ -26,8 +26,36 @@ export interface Settings {
   foundBass: boolean;
 }
 
+export interface Tally { yes: number; no: number }
+
+/** Everything Haven has worked out with this person. It stays on their device. */
+export interface Learned {
+  causes: Record<string, Tally>;
+  ideas: Record<string, Tally>;
+  /** By planned minutes: finished, or stopped early. */
+  lengths: Record<string, Tally>;
+  /** Kinds of people quoted: above 0 means more, below 0 means fewer. */
+  kinds: Record<string, number>;
+  answers: { energy?: string };
+  own: string[];
+  /** Suggestions and questions already turned down. */
+  declined: string[];
+  sessions: number;
+}
+
+const blank: Learned = { causes: {}, ideas: {}, lengths: {}, kinds: {}, answers: {}, own: [], declined: [], sessions: 0 };
+
+export const count = (all: Record<string, Tally>, id: string, yes: boolean): Record<string, Tally> => {
+  const t = all[id] ?? { yes: 0, no: 0 };
+  return { ...all, [id]: yes ? { ...t, yes: t.yes + 1 } : { ...t, no: t.no + 1 } };
+};
+
 export interface Session {
   task: string;
+  /** The idea being tested, if this came from working something out together. */
+  idea?: string;
+  /** What was planned at the start, kept if someone carries on. */
+  planned?: number;
   /** 0 means open-ended. */
   minutes: number;
   /** Time banked before the current run, in ms. */
@@ -59,6 +87,9 @@ const initial = {
   session: null as Session | null,
   pile: [] as string[],
   seen: {} as Record<string, number>,
+  learned: blank,
+  /** An idea that was tried and not yet asked about. */
+  tried: null as string | null,
 };
 
 export const startingPoints: Array<{ label: string; about: string; settings: Partial<Settings> }> = [
@@ -72,8 +103,12 @@ interface Haven {
   session: Session | null;
   pile: string[];
   seen: Record<string, number>;
+  learned: Learned;
+  tried: string | null;
+  learn: (change: (l: Learned) => Learned) => void;
+  setTried: (idea: string | null) => void;
   set: (s: Partial<Settings>) => void;
-  begin: (task: string, minutes: number) => void;
+  begin: (task: string, minutes: number, idea?: string) => void;
   pause: () => void;
   resume: () => void;
   keepGoing: () => void;
@@ -92,11 +127,22 @@ export const useHaven = create<Haven>()(
     (set) => ({
       ...initial,
       set: (s) => set((st) => ({ settings: { ...st.settings, ...s } })),
-      begin: (task, minutes) => set({ session: { task, minutes, banked: 0, since: Date.now() } }),
+      learn: (change) => set((st) => ({ learned: change(st.learned) })),
+      setTried: (tried) => set({ tried }),
+      begin: (task, minutes, idea) => set({ session: { task, minutes, planned: minutes, idea, banked: 0, since: Date.now() } }),
       pause: () => set((st) => ({ session: st.session && { ...st.session, banked: elapsed(st.session), since: null } })),
       resume: () => set((st) => ({ session: st.session && { ...st.session, since: Date.now() } })),
       keepGoing: () => set((st) => ({ session: st.session && { ...st.session, minutes: 0 } })),
-      end: () => set({ session: null }),
+      end: () => set((st) => {
+        const s = st.session;
+        if (!s) return {};
+        const planned = s.planned ?? s.minutes;
+        const spent = elapsed(s);
+        const learned = { ...st.learned, sessions: st.learned.sessions + 1 };
+        // Under a minute is a change of mind, not a sign of what suits someone.
+        if (planned && spent > 60_000) learned.lengths = count(learned.lengths, String(planned), spent >= planned * 48_000);
+        return { session: null, learned, tried: s.idea ?? st.tried };
+      }),
       setPile: (pile) => set({ pile }),
       markSeen: (text) => set((st) => ({ seen: { ...st.seen, [text]: (st.seen[text] ?? 0) + 1 } })),
       forgetEverything: () => set(initial),
@@ -107,7 +153,7 @@ export const useHaven = create<Haven>()(
         const s = (stored ?? {}) as Partial<Haven>;
         const settings = { ...fresh.settings, ...s.settings };
         if (settings.lettering !== "simple") settings.lettering = "display"; // an earlier version saved "drawn"
-        return { ...fresh, ...s, settings };
+        return { ...fresh, ...s, settings, learned: { ...blank, ...s.learned } };
       },
     }
   )

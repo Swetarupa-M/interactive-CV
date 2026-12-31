@@ -1,10 +1,13 @@
 import { useEffect, useRef } from "react";
 
 type Rgb = string;
-export type FlowId = "marble" | "relief" | "rays" | "moon" | "steam" | "page";
+export type FlowId = "marble" | "relief" | "rays" | "moon" | "steam" | "page" | "knot";
 
 /** Where the finger or pointer is, and how strongly it is pressing (0 to 1). Shared so the art and the cat react together. */
 export const touch = { x: 0.5, y: 0.5, press: 0, held: false };
+
+/** How far the knot has loosened, from 0 (tangled) to 1 (one calm line). It eases towards `to`. */
+export const knot = { now: 0, to: 0 };
 
 const TAU = Math.PI * 2;
 /** Smooth, never-repeating drift built from a few slow waves. */
@@ -166,6 +169,26 @@ export const painters: Record<FlowId, (f: Frame) => void> = {
     });
     g.globalAlpha = 1;
   },
+  /** A tangled thread that loosens as things become clearer. */
+  knot(f) {
+    const { g, w, h, t, css } = f;
+    knot.now = still() ? knot.to : knot.now + (knot.to - knot.now) * 0.025;
+    const k = knot.now, turns = 10, R = h * 0.36;
+    g.strokeStyle = css("--accent");
+    g.lineWidth = 2;
+    g.lineJoin = "round";
+    g.beginPath();
+    for (let i = 0; i <= 900; i++) {
+      const u = i / 900, a = u * TAU * turns;
+      const r = R * (0.95 + 0.3 * Math.sin(a * 0.31 + t * 0.4));
+      const kx = w / 2 + Math.cos(a + Math.sin(a * 0.43 + t * 0.3) * 1.6) * r * 1.25;
+      const ky = h / 2 + Math.sin(a * 0.83 + Math.cos(a * 0.29 - t * 0.25) * 1.4) * r;
+      const x = kx + (u * w - kx) * k ** 1.5, y = ky + (h / 2 + Math.sin(u * 7 - t * 1.1) * h * 0.13 - ky) * k ** 0.8;
+      if (i) g.lineTo(x, y);
+      else g.moveTo(x, y);
+    }
+    g.stroke();
+  },
   /** Faint currents behind the page. */
   page(f) {
     const { g, w, h, t, css } = f;
@@ -197,7 +220,7 @@ export function Flow({ id, className }: { id: FlowId; className?: string }) {
 
     const draw = (now: number) => {
       if (!w) return;
-      if (id !== "page") touch.press += ((touch.held ? 1 : 0) - touch.press) * 0.07;
+      if (id !== "page" && id !== "knot") touch.press += ((touch.held ? 1 : 0) - touch.press) * 0.07;
       g.clearRect(0, 0, w, h);
       painters[id]({ g, w, h, t: now / 1000 + 20, css });
     };

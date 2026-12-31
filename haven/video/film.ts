@@ -1,9 +1,9 @@
 // The film, drawn one exact frame at a time: window.show(n) paints frame n.
-import { painters, touch, type FlowId } from "../app/src/Flow";
+import { knot, painters, touch, type FlowId } from "../app/src/Flow";
 
 const FPS = 30, W = 1920, H = 1080, LEAD = 0.7, WAVE = 1.15;
-type Sentence = { text: string; at: number; dur: number };
-type Lines = Array<{ dur: number; sentences: Sentence[] }>;
+type Word = { text: string; at: number };
+type Lines = Array<{ sentences: Word[][] }>;
 type Part = "body" | "head" | "tail";
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -13,18 +13,16 @@ const div = (cls: string, into: HTMLElement) => { const d = document.createEleme
 
 interface Spec {
   secs: number; tone: "dark" | "light"; colour: string; flow?: FlowId; flowW?: number; flowX?: number; fadeLeft?: boolean;
-  words: { x: number; w: number; size: number; big?: number }; phone?: { x: number; clip: string }; from: "up" | "left" | "down";
+  words: { x: number; w: number; size: number; big?: number }; phone?: { x: number; clip: string; offset?: number; then?: { at: number; clip: string } }; from: "up" | "left" | "down";
   cats?: Array<{ id: string; size: number; x: number; y: number; delay?: number; behind?: boolean }>; extra?: (g: CanvasRenderingContext2D, t: number) => void;
 }
 
-const neck: Record<string, [number, number]> = { mug: [50, 50], book: [50, 56], scarf: [50, 50], back: [66, 93], blanket: [50, 60], loaf: [30, 55], glare: [50, 70] };
-const parts: Record<string, Part[]> = { mug: ["body", "head", "body"], book: ["body", "head", "body"], scarf: ["body", "head", "body"], back: ["body", "tail"], blanket: ["body", "head", "body"] };
+const neck: Record<string, [number, number]> = { peek: [50, 98], mug: [50, 50], book: [50, 56], scarf: [50, 50], back: [66, 93], blanket: [50, 60], loaf: [30, 55], glare: [50, 70] };
+const parts: Record<string, Part[]> = { glare: ["body", "head"], peek: ["body", "head"], mug: ["body", "head", "body"], book: ["body", "head", "body"], scarf: ["body", "head", "body"], back: ["body", "tail"], blanket: ["body", "head", "body"] };
 
 /** A thread tied in knots that finally lets go into one calm wave. */
 function thread(g: CanvasRenderingContext2D, t: number) {
-  const drawn = ease(t / 3.4), lift = ease((t - 8.9) / 0.9), loose = ease((t - 9.1) / 1.5);
-  // It slows almost to a stop on "nothing moves", then loosens.
-  const time = Math.min(t, 6.4) + Math.max(0, t - 8.8);
+  const drawn = ease(t / 2.4), lift = 0, loose = 0, time = t * 1.3;
   g.strokeStyle = "#e9d3a3";
   g.lineWidth = 3;
   g.lineJoin = g.lineCap = "round";
@@ -84,25 +82,69 @@ function ledge(g: CanvasRenderingContext2D) {
   g.restore();
 }
 
+/** A whale that swims past the moon, drawn like the cats: flat black with scratched lines. */
+function whale(g: CanvasRenderingContext2D, t: number) {
+  if (t < 1.5) return;
+  const L = 640, swim = t - 1.5, cx = 420 + swim * 235, cy = 175 + Math.sin(swim * 0.9) * 34;
+  const spine = (u: number): [number, number] => [cx + (0.5 - u) * L, cy + Math.sin(u * 3.2 - swim * 2.1) * 34 * u * u + u * 8];
+  const nose = (u: number) => (u < 0.2 ? Math.sqrt(1 - (1 - u / 0.2) ** 2) : 1);
+  const top = (u: number) => nose(u) * (14 + 66 * Math.cos(Math.max(0, u - 0.22) * 1.95) ** 1.4);
+  const low = (u: number) => nose(u) * (12 + 84 * Math.cos(Math.max(0, u - 0.2) * 1.93) ** 2.2);
+  g.fillStyle = "#0d0a09"; g.strokeStyle = "#e9d3a3"; g.lineWidth = 2; g.lineJoin = g.lineCap = "round";
+  g.beginPath();
+  for (let i = 0; i <= 50; i++) { const u = i / 50, [x, y] = spine(u); g.lineTo(x, y - top(u) ); }
+  const [tx, ty] = spine(1), flick = Math.sin(3.2 - swim * 2.1 + 0.8) * 26;
+  g.lineTo(tx - 40, ty - 12 + flick * 0.4); g.quadraticCurveTo(tx - 86, ty - 46 + flick, tx - 128, ty - 40 + flick); g.quadraticCurveTo(tx - 96, ty + flick * 0.7, tx - 84, ty + 4 + flick * 0.6);
+  g.quadraticCurveTo(tx - 98, ty + 22 + flick, tx - 122, ty + 48 + flick); g.quadraticCurveTo(tx - 70, ty + 40 + flick * 0.7, tx - 34, ty + 12 + flick * 0.4);
+  for (let i = 50; i >= 0; i--) { const u = i / 50, [x, y] = spine(u); g.lineTo(x, y + low(u) ); }
+  g.closePath(); g.fill(); g.stroke();
+  for (let k = 0; k < 9; k++) { // throat grooves
+    g.globalAlpha = 0.75; g.beginPath();
+    for (let i = 0; i <= 16; i++) { const u = 0.05 + (i / 16) * (0.4 - k * 0.012), [x, y] = spine(u); g.lineTo(x, y + low(u) * (0.32 + k * 0.075)); }
+    g.stroke();
+  }
+  for (let k = 0; k < 46; k++) { // scratches along the back
+    const u = 0.1 + (k * 0.618 % 1) * 0.75, [x, y] = spine(u), d = top(u) * (0.15 + (k * 0.377 % 1) * 0.7);
+    g.globalAlpha = 0.5; g.beginPath(); g.moveTo(x, y - d); g.lineTo(x - 22, y - d + 4); g.stroke();
+  }
+  g.globalAlpha = 1;
+  const [ex, ey] = spine(0.2); g.fillStyle = "#f4ecda"; g.beginPath(); g.ellipse(ex, ey + 12, 8, 4.5, -0.15, 0, 7); g.fill();
+  const [fx, fy] = spine(0.33), wave = Math.sin(swim * 1.6) * 0.25;
+  g.save(); g.translate(fx, fy + 52); g.rotate(0.5 + wave); g.fillStyle = "#0d0a09"; g.beginPath(); g.moveTo(0, -12); g.quadraticCurveTo(-60, 10, -150, 74); g.quadraticCurveTo(-60, 60, 22, 14); g.closePath(); g.fill(); g.stroke(); g.restore();
+}
+
+/** The same knot as in the app, large, loosening as the guesses get closer. */
+function untangle(g: CanvasRenderingContext2D, t: number) {
+  const k = 0.12 + 0.2 * ease((t - 2.6) / 1) + 0.28 * ease((t - 4.7) / 1) + 0.4 * ease((t - 7.8) / 1.4);
+  knot.now = knot.to = k;
+  g.save(); g.globalAlpha = 0.5; g.translate(0, 90);
+  painters.knot({ g, w: W, h: 900, t: t * 1.6 + 5, css: () => "#d2803f" });
+  g.restore();
+  const clear = g.createLinearGradient(0, 0, W, 0);
+  clear.addColorStop(0.46, "#5b191dff"); clear.addColorStop(0.6, "#5b191d00");
+  g.fillStyle = clear; g.fillRect(0, 0, W, H);
+}
+
 const specs: Spec[] = [
-  { secs: 10.4, tone: "dark", colour: "#5b191d", from: "up", words: { x: 150, w: 780, size: 70 }, extra: thread, cats: [{ id: "back", size: 620, x: 1130, y: 500 }] },
-  { secs: 6, tone: "dark", colour: "#313c17", flow: "marble", from: "up", words: { x: 150, w: 1500, size: 74, big: 190 }, extra: ledge, cats: [{ id: "drape", size: 900, x: 960, y: 339 }] },
-  { secs: 7.5, tone: "light", colour: "#9ca653", flow: "relief", from: "left", words: { x: 150, w: 800, size: 84 }, phone: { x: 1260, clip: "begin" } },
-  { secs: 5.9, tone: "light", colour: "#f4ecda", flow: "page", from: "up", words: { x: 150, w: 840, size: 92 }, phone: { x: 1260, clip: "vine" }, extra: vine },
-  { secs: 10.1, tone: "dark", colour: "#5b191d", flow: "moon", flowW: 2290, from: "down", words: { x: 150, w: 860, size: 72 }, phone: { x: 1260, clip: "stuck" } },
-  { secs: 8.5, tone: "light", colour: "#fdc903", flow: "rays", flowW: 2978, fadeLeft: true, from: "left", words: { x: 150, w: 840, size: 76 }, phone: { x: 1260, clip: "slipped" } },
-  { secs: 7.9, tone: "dark", colour: "#313c17", flow: "marble", from: "up", words: { x: 150, w: 780, size: 86 }, phone: { x: 1260, clip: "breathe" } },
-  { secs: 8.1, tone: "dark", colour: "#3d0f13", flow: "moon", flowW: 2210, from: "down", words: { x: 710, w: 640, size: 68 }, phone: { x: 150, clip: "night" }, cats: [{ id: "back", size: 620, x: 1330, y: 500 }] },
-  { secs: 10.9, tone: "light", colour: "#d2803f", flow: "steam", fadeLeft: true, from: "left", words: { x: 150, w: 860, size: 76 }, phone: { x: 1260, clip: "yours" } },
-  { secs: 9, tone: "light", colour: "#9ca653", flow: "relief", from: "up", words: { x: 150, w: 1620, size: 64, big: 150 },
-    cats: [{ id: "scarf", size: 600, x: -40, y: 560, delay: 0.3 }, { id: "blanket", size: 600, x: 1360, y: 580, delay: 0.9 }, { id: "mug", size: 640, x: 320, y: 540, delay: 0.5 }, { id: "book", size: 640, x: 680, y: 560, delay: 0.7 }, { id: "sit", size: 820, x: 960, y: 560, delay: 0.8 }] },
+  { secs: 8.8, tone: "dark", colour: "#5b191d", from: "up", words: { x: 130, w: 690, size: 78 }, extra: thread, cats: [{ id: "back", size: 620, x: 1130, y: 500 }, { id: "glare", size: 1060, x: 910, y: 110, delay: 2.75 }] },
+  { secs: 7.2, tone: "dark", colour: "#313c17", flow: "marble", from: "up", words: { x: 150, w: 1500, size: 66, big: 190 }, extra: ledge, cats: [{ id: "drape", size: 900, x: 960, y: 339 }] },
+  { secs: 7.4, tone: "light", colour: "#9ca653", flow: "relief", from: "left", words: { x: 150, w: 760, size: 88 }, phone: { x: 1330, clip: "begin" }, cats: [{ id: "peek", size: 700, x: 700, y: 440, delay: 3.5 }] },
+  { secs: 7.2, tone: "light", colour: "#f4ecda", flow: "page", from: "up", words: { x: 150, w: 840, size: 92 }, phone: { x: 1260, clip: "vine" }, extra: vine },
+  { secs: 11, tone: "dark", colour: "#5b191d", from: "down", words: { x: 150, w: 900, size: 76 }, phone: { x: 1260, clip: "together" }, extra: untangle },
+  { secs: 9.6, tone: "light", colour: "#fdc903", flow: "rays", flowW: 3118, fadeLeft: true, from: "left", words: { x: 150, w: 720, size: 74 }, phone: { x: 1330, clip: "together", offset: 11, then: { at: 3.5, clip: "remember" } }, cats: [{ id: "sit", size: 760, x: 740, y: 480, delay: 3.2 }] },
+  { secs: 7.6, tone: "light", colour: "#9ca653", flow: "relief", from: "up", words: { x: 150, w: 740, size: 84 }, phone: { x: 1330, clip: "slipped" }, cats: [{ id: "scarf", size: 640, x: 790, y: 520, delay: 1.2 }] },
+  { secs: 9.8, tone: "dark", colour: "#313c17", flow: "marble", from: "up", words: { x: 150, w: 780, size: 90 }, phone: { x: 1260, clip: "breathe" } },
+  { secs: 9, tone: "dark", colour: "#3d0f13", flow: "moon", flowW: 2210, from: "down", words: { x: 700, w: 600, size: 70 }, phone: { x: 150, clip: "night" }, extra: whale, cats: [{ id: "back", size: 620, x: 1330, y: 500 }] },
+  { secs: 9.6, tone: "light", colour: "#d2803f", flow: "steam", fadeLeft: true, from: "left", words: { x: 150, w: 700, size: 78 }, phone: { x: 1330, clip: "yours" }, cats: [{ id: "mug", size: 640, x: 780, y: 520, delay: 0.4 }] },
+  { secs: 7.4, tone: "light", colour: "#9ca653", flow: "relief", from: "up", words: { x: 150, w: 1620, size: 64, big: 150 },
+    cats: [{ id: "scarf", size: 600, x: -40, y: 560, delay: 0 }, { id: "blanket", size: 600, x: 1360, y: 580, delay: 0.6 }, { id: "mug", size: 640, x: 320, y: 540, delay: 0.2 }, { id: "book", size: 640, x: 680, y: 560, delay: 0.4 }, { id: "sit", size: 820, x: 960, y: 560, delay: 0.5 }] },
 ];
 
 const starts: number[] = [];
 let total = 0;
 for (const s of specs) { starts.push(total); total += s.secs; }
 
-interface Built { root: HTMLElement; band: HTMLElement; bg: CanvasRenderingContext2D; phone?: HTMLElement; screen?: CanvasRenderingContext2D; words: Array<{ el: HTMLElement; at: number }>; cats: Array<{ el: HTMLElement; layers: HTMLElement[]; id: string; delay: number }> }
+interface Built { box: HTMLElement; root: HTMLElement; band: HTMLElement; bg: CanvasRenderingContext2D; phone?: HTMLElement; screen?: CanvasRenderingContext2D; words: Array<{ el: HTMLElement; at: number }>; cats: Array<{ el: HTMLElement; layers: HTMLElement[]; id: string; delay: number }> }
 let built: Built[] = [];
 
 function canvas(into: HTMLElement, cls: string, w: number, h: number) {
@@ -127,18 +169,14 @@ function build(spec: Spec, line: Lines[number]): Built {
   Object.assign(box.style, { left: `${spec.words.x}px`, width: `${spec.words.w}px`, fontSize: `${spec.words.size}px` });
   if (spec.words.big) Object.assign(box.style, { height: "auto", top: spec === specs[1] ? "110px" : "90px", gap: "6px" });
   const words: Built["words"] = [];
-  line.sentences.forEach((s, i) => {
-    const p = document.createElement("p");
-    if (spec.words.big && i === 0) { p.style.fontSize = `${spec.words.big}px`; p.style.fontWeight = "700"; p.style.lineHeight = "1"; }
-    const list = (spec.words.big && i === 0 ? s.text.replace(/^This is /, "").replace(".", "") : s.text).split(" ");
-    const size = list.reduce((n, w) => n + w.length + 2, 0);
-    let done = 0;
-    for (const w of list) {
+  line.sentences.forEach((sentence, i) => {
+    const p = document.createElement("p"), big = spec.words.big && i === 0;
+    if (big) { p.style.fontSize = `${spec.words.big}px`; p.style.fontWeight = "700"; p.style.lineHeight = "1"; }
+    for (const w of sentence.slice(big && sentence.length > 1 ? -1 : 0)) {
       const el = document.createElement("span");
-      el.textContent = w;
+      el.textContent = big ? w.text.replace(".", "") : w.text;
       p.append(el);
-      words.push({ el, at: LEAD + s.at + (done / size) * s.dur - 0.12 });
-      done += w.length + 2;
+      words.push({ el, at: LEAD + w.at - 0.1 });
     }
     box.append(p);
   });
@@ -148,7 +186,7 @@ function build(spec: Spec, line: Lines[number]): Built {
     phone.style.left = `${spec.phone.x}px`;
     screen = canvas(phone, "", 780, 1600);
   }
-  return { root, band, bg, phone, screen, words, cats };
+  return { box, root, band, bg, phone, screen, words, cats };
 }
 
 /** A wavy edge sweeping across the frame. p runs 0 (hidden) to 1 (covering). */
@@ -164,11 +202,24 @@ function wave(p: number, from: Spec["from"], t: number, shift = 0) {
   return `polygon(${[...points, ...far].join(",")})`;
 }
 
-const BANDS = ["#d2803f", "#fdc903", "#5b191d", "#9ca653", "#d2803f", "#5b191d", "#f4ecda", "#d2803f", "#f4ecda", "#5b191d"];
+const BANDS = ["#d2803f", "#fdc903", "#5b191d", "#d2803f", "#fdc903", "#5b191d", "#d2803f", "#f4ecda", "#d2803f", "#f4ecda", "#5b191d"];
 const shots = new Map<string, Promise<HTMLImageElement>>();
 
-async function paint(i: number, t: number, film: number) {
-  const spec = specs[i], b = built[i], g = b.bg;
+/** Movement stops dead on "Off." and starts again on "It's your app." */
+const OFF = 6.1, ON = 7;
+
+async function paint(i: number, real: number, filmTime: number) {
+  const spec = specs[i], b = built[i], g = b.bg, yours = spec.phone?.clip === "yours";
+  const held = yours ? Math.max(0, Math.min(real, ON) - OFF) : 0;
+  const t = real - held, film = filmTime - held;
+  let colour = spec.colour;
+  if (yours) {
+    for (const [at, c] of [[1.9, "#fdc903"], [2.25, "#c9b98f"], [2.6, "#9ca653"]] as const) if (real >= at) colour = c;
+    b.root.style.background = colour;
+    const plain = real >= 3.9;
+    b.box.style.fontFamily = plain ? "Atkinson, sans-serif" : "";
+    b.box.style.fontSize = plain ? "62px" : `${spec.words.size}px`;
+  }
   const p = i ? out(0.02 + t / WAVE) * 0.4 + ease(t / WAVE) * 0.6 : 1;
   b.root.style.display = "block";
   b.root.style.clipPath = wave(p, spec.from, film);
@@ -177,7 +228,7 @@ async function paint(i: number, t: number, film: number) {
   b.band.style.clipPath = wave(clamp(p * 1.0 + 0.0), spec.from, film + 0.5, -0.09);
 
   const breathing = spec.phone?.clip === "breathe";
-  touch.press = breathing ? ease((t - 4.1) / 0.7) * (1 - ease((t - 7.3) / 0.5)) * 2.4 : 0;
+  touch.press = breathing ? ease((t - 4.7) / 0.7) * (1 - ease((t - 8.3) / 0.5)) * 2.4 : 0;
   touch.x = 1489 / W; touch.y = 0.56;
   g.clearRect(0, 0, W, H);
   const styles = getComputedStyle(b.root);
@@ -185,16 +236,16 @@ async function paint(i: number, t: number, film: number) {
   if (spec.flow) painters[spec.flow]({ g, w: spec.flowW ?? W, h: H, t: film * 1.05 + 20, css });
   if (spec.fadeLeft) {
     const fade = g.createLinearGradient(0, 0, W, 0);
-    fade.addColorStop(0.42, `${spec.colour}f2`); fade.addColorStop(0.62, `${spec.colour}00`);
+    fade.addColorStop(0.42, `${colour}f2`); fade.addColorStop(0.62, `${colour}00`);
     g.fillStyle = fade; g.fillRect(0, 0, W, H);
   }
   spec.extra?.(g, t);
   if (breathing) {
     g.strokeStyle = "#f4ecda"; g.lineWidth = 2.5;
     for (let k = 0; k < 9; k++) {
-      const age = t - 4.1 - k * 0.42;
-      if (age < 0 || t > 7.4 + 2 || age > 3) continue;
-      g.globalAlpha = 0.75 * (1 - age / 3) * (1 - ease((t - 7.3) / 0.8));
+      const age = t - 4.7 - k * 0.42;
+      if (age < 0 || t > 10 || age > 3) continue;
+      g.globalAlpha = 0.75 * (1 - age / 3) * (1 - ease((t - 8.3) / 0.8));
       g.beginPath(); g.arc(1489, 600, 120 + age * 430, 0, 7); g.stroke();
     }
     g.globalAlpha = 1;
@@ -202,13 +253,13 @@ async function paint(i: number, t: number, film: number) {
 
   const leave = i < specs.length - 1 ? ease((t - spec.secs) / 0.9) : 0;
   for (const w of b.words) {
-    const q = out((t - w.at) / 0.65);
+    const q = out((real - w.at) / 0.55);
     w.el.style.opacity = String(q);
     w.el.style.transform = `translateY(${(1 - q) * 34 - leave * 50}px) rotate(${(1 - q) * 2.5}deg)`;
   }
   for (const c of b.cats) {
-    const q = out((t - 0.35 - c.delay) / 1.3), s = Math.sin(t * 0.9 + c.delay * 3), low = c.id === "drape";
-    c.el.style.transform = low ? `translateX(${(1 - q) * 500}px)` : `translateY(${(1 - q) * 640}px) scaleY(${1 + Math.sin(t * 1.5 + c.delay * 4) * 0.007})`;
+    const quick = c.id === "glare" ? 0.5 : 1.3, q = out((t - 0.35 - c.delay) / quick), s = Math.sin(t * 1.3 + c.delay * 3), low = c.id === "drape";
+    c.el.style.transform = low ? `translateX(${(1 - q) * 500}px)` : `translateY(${(1 - q) * 1000}px) scaleY(${1 + Math.sin(t * 1.5 + c.delay * 4) * 0.007})`;
     c.el.style.transformOrigin = "50% 100%";
     const [nx, ny] = neck[c.id] ?? [50, 80];
     c.layers.forEach((l, k) => {
@@ -221,10 +272,16 @@ async function paint(i: number, t: number, film: number) {
   if (b.phone && b.screen) {
     const q = out((t - 0.25) / 1.2);
     b.phone.style.transform = `translateY(${(1 - q) * 900 + Math.sin(t * 0.9) * 7}px) rotate(${(1 - q) * 7 + Math.sin(t * 0.6) * 0.7}deg)`;
-    const n = Math.max(0, Math.min(window.counts[spec.phone!.clip] - 1, Math.round(t * FPS)));
-    const src = `${window.clips}/${spec.phone!.clip}/${String(n).padStart(4, "0")}.jpg`;
-    if (!shots.has(src)) shots.set(src, (async () => { const im = new Image(); im.src = src; await im.decode(); return im; })());
-    b.screen.drawImage(await shots.get(src)!, 0, 0);
+    const { clip, offset = 0, then } = spec.phone!;
+    const shot = (name: string, at: number) => {
+      const n = Math.max(0, Math.min(window.counts[name] - 1, Math.round(at * FPS)));
+      const src = `${window.clips}/${name}/${String(n).padStart(4, "0")}.jpg`;
+      if (!shots.has(src)) shots.set(src, (async () => { const im = new Image(); im.src = src; await im.decode(); return im; })());
+      return shots.get(src)!;
+    };
+    const slide = then ? ease((real - then.at) / 0.55) : 0;
+    if (slide < 1) b.screen.drawImage(await shot(clip, real + offset), -slide * 780, 0);
+    if (then && slide > 0) b.screen.drawImage(await shot(then.clip, real - then.at), (1 - slide) * 780, 0);
     if (shots.size > 6) shots.delete(shots.keys().next().value!);
   }
 }
@@ -233,7 +290,7 @@ declare global { interface Window { clips: string; counts: Record<string, number
 
 window.prepare = async (lines) => {
   built = specs.map((s, i) => build(s, lines[i]));
-  await document.fonts.load("600 80px Fraunces");
+  await Promise.all([document.fonts.load("600 80px Fraunces"), document.fonts.load("700 80px Atkinson")]);
   await Promise.all([...document.images].map((im) => im.decode()));
   return { frames: Math.round(total * FPS), starts, lead: LEAD };
 };
