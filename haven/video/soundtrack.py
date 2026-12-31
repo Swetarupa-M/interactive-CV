@@ -160,7 +160,7 @@ for t in (2.7, 3.6, 5.2): tap(at["yours"] + t)
 loud = np.sqrt(smooth(voice[0] ** 2, 0.3)); talk = smooth(np.clip(loud / 0.035, 0, 1), 0.35)
 level = np.ones(N)
 def turn(a, b, v): level[int(a * SR):int(b * SR)] = v
-turn(0, at["haven"], 0.75); turn(at["slipped"], at["touch"], 0.8); turn(at["touch"], at["touch"] + 2.4, 0.6); turn(at["touch"] + 2.4, at["night"], 0.12); turn(at["night"], at["yours"], 0.45)
+turn(0, at["haven"], 0.75); turn(at["slipped"], at["touch"], 0.8); turn(at["touch"], at["touch"] + 2.4, 0.6); turn(at["touch"] + 2.4, at["night"], 0.12); turn(at["night"], at["yours"], 0.45); turn(at["yours"], at["gallery"], 0.55)
 level = smooth(level, 0.9)
 # The music stops dead when movement is switched off, and picks up again for the ending.
 stop = np.ones(N); stop[int((at["yours"] + 5.3) * SR):int((at["yours"] + 6.0) * SR)] = 0; level *= smooth(stop, 0.03)
