@@ -244,11 +244,11 @@ function gallery(g: CanvasRenderingContext2D, t: number) {
     const w = 270, h = 350, x = 70 + (i % 6) * 302, y = 292 + Math.floor(i / 6) * 382, early = i === 1 || i === 6 || i === 8;
     const frame = pop((t - 0.1 - i * 0.05) / 0.8), full = ease((t - (early ? 1.0 + i * 0.12 : 3.3 + i * 0.13)) / 0.45);
     if (t < 0.1 + i * 0.05) return;
-    g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(Math.sin(i * 2.4) * 0.025); g.scale(frame, frame); g.translate(-w / 2, -h / 2);
+    g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(Math.sin(i * 2.4) * 0.025 + Math.sin(t * 1.5 + i * 1.3) * 0.014); g.scale(frame, frame); g.translate(-w / 2, -h / 2);
     g.fillStyle = PAPER; g.fillRect(0, 0, w, h); g.save(); g.beginPath(); g.rect(12, 12, w - 24, h - 24); g.clip();
     g.globalAlpha = full; g.fillStyle = ["#9ca653", "#fdc903", "#d2803f", "#5b191d", "#c9b98f", "#6d7a30"][(i * 5 + Math.floor(i / 6)) % 6]; g.fillRect(0, 0, w, h);
     const px = h * size, top = h - px + dy * px + (1 - full) * 200;
-    (layers ? Array.from({ length: layers }, (_, k) => `${name}-${k}`) : [name]).forEach((n) => { const im = drawing(n), iw = px * (im.naturalWidth / im.naturalHeight); g.drawImage(im, w / 2 - iw / 2, top, iw, px); });
+    (layers ? Array.from({ length: layers }, (_, k) => `${name}-${k}`) : [name]).forEach((n) => { const im = drawing(n), iw = px * (im.naturalWidth / im.naturalHeight); g.drawImage(im, w / 2 - iw / 2 + Math.sin(t * 1.1 + i * 2) * 5, top, iw, px); });
     g.restore(); g.globalAlpha = 1; g.strokeStyle = DARK; g.lineWidth = 7; g.strokeRect(0, 0, w, h);
     if (full < 1) { g.globalAlpha = 0.4 * (1 - full); g.lineWidth = 3; g.setLineDash([12, 10]); g.beginPath(); g.ellipse(w / 2, h * 0.62, 62, 84, 0, 0, 7); g.moveTo(w / 2 - 44, h * 0.42); g.lineTo(w / 2 - 38, h * 0.26); g.lineTo(w / 2 - 6, h * 0.38); g.moveTo(w / 2 + 44, h * 0.42); g.lineTo(w / 2 + 38, h * 0.26); g.lineTo(w / 2 + 6, h * 0.38); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
     g.restore();
@@ -259,7 +259,7 @@ function gallery(g: CanvasRenderingContext2D, t: number) {
 function wording(g: CanvasRenderingContext2D, t: number) {
   ([["A calm place to begin", "An anti-procrastination app"], ["Make it yours", "How would your app look?"]] as const).forEach(([before, after], i) => {
     const x = 1310, y = 190 + i * 330, p = pop((t - 0.4 - i * 0.3) / 0.8), when = 4.6 + i * 0.75; if (t < 0.4 + i * 0.3) return;
-    g.save(); g.translate(x, y + (1 - p) * 500); g.rotate(i ? 0.018 : -0.02);
+    g.save(); g.translate(x, y + (1 - p) * 500); g.rotate((i ? 0.018 : -0.02) + Math.sin(t * 1.4 + i * 2) * 0.007);
     g.fillStyle = PAPER; g.strokeStyle = DARK; g.lineWidth = 7; g.beginPath(); g.moveTo(-500, -130); g.lineTo(496, -136); g.lineTo(502, 130); g.lineTo(-496, 136); g.closePath(); g.fill(); g.stroke();
     const swap = ease((t - when) / 0.5);
     g.globalAlpha = 1 - 0.55 * swap; text(g, before, 0, 20 - 62 * swap, 70 - 18 * swap, DARK, 600); g.globalAlpha = 1;
@@ -275,7 +275,7 @@ function books(g: CanvasRenderingContext2D, t: number) {
   g.fillStyle = "#a35c2c"; g.fillRect(0, 960, W, 120); g.strokeStyle = DARK; g.lineWidth = 7; g.beginPath(); g.moveTo(0, 960); g.lineTo(W, 960); g.stroke();
   ([["Political Science", "#d2803f", 620], ["English", "#fdc903", 540], ["Psychology", "#5b191d", 580]] as const).forEach(([name, colour, w], i) => {
     const p = pop((t - 0.5 - i * 0.35 - (i === 2 ? 1.9 : 0)) / 0.7); if (t < 0.5 + i * 0.35 + (i === 2 ? 1.9 : 0)) return;
-    const y = 960 - (i + 1) * 106 - (1 - p) * 700; g.save(); g.translate(1440 + [0, 18, -14][i], y);
+    const y = 960 - (i + 1) * 106 - (1 - p) * 700; g.save(); g.translate(1440 + [0, 18, -14][i], y); g.rotate(Math.sin(t * 1.2 + i) * 0.002);
     g.fillStyle = colour; g.strokeStyle = DARK; g.lineWidth = 7; g.beginPath(); g.roundRect(-w / 2, 0, w, 106, 9); g.fill(); g.stroke(); g.lineWidth = 4; for (const d of [28, 44]) for (const side of [-1, 1]) { g.beginPath(); g.moveTo(side * (w / 2 - d), 4); g.lineTo(side * (w / 2 - d), 102); g.stroke(); }
     text(g, name, 0, 72, 54, colour === "#fdc903" ? DARK : PAPER); g.restore();
   });

@@ -43,7 +43,7 @@
  },
  {
   "name": "cats",
-  "secs": 7.7,
+  "secs": 8.09,
   "sentences": [
    {
     "text": "That's procrastination.",
@@ -67,37 +67,52 @@
     "text": "Often, it's how the task makes you feel.",
     "at": 4.8,
     "take": 1,
-    "cut": null
+    "cut": [
+     0.12,
+     3.11
+    ]
    }
   ]
  },
  {
   "name": "tools",
-  "secs": 9.0,
+  "secs": 8.7,
   "sentences": [
    {
     "text": "There are timers.",
     "at": 0.8,
     "take": 1,
-    "cut": null
+    "cut": [
+     4.27,
+     5.73
+    ]
    },
    {
     "text": "Blockers.",
     "at": 2.5,
     "take": 1,
-    "cut": null
+    "cut": [
+     6.23,
+     7.05
+    ]
    },
    {
     "text": "To-do lists.",
     "at": 3.9,
     "take": 1,
-    "cut": null
+    "cut": [
+     7.42,
+     8.6
+    ]
    },
    {
     "text": "But what if you don't know why you can't start?",
     "at": 5.6,
     "take": 1,
-    "cut": null
+    "cut": [
+     9.01,
+     11.71
+    ]
    }
   ]
  },
@@ -169,7 +184,7 @@
  },
  {
   "name": "remember",
-  "secs": 9.9,
+  "secs": 9.52,
   "sentences": [
    {
     "text": "Then it gives you one small thing to try.",
@@ -193,7 +208,10 @@
     "text": "You can see what it has learned, and delete any of it.",
     "at": 6.4,
     "take": 1,
-    "cut": null
+    "cut": [
+     13.82,
+     16.64
+    ]
    }
   ]
  },
@@ -256,7 +274,7 @@
  },
  {
   "name": "slipped",
-  "secs": 11.1,
+  "secs": 11.8,
   "sentences": [
    {
     "text": "Missed a deadline?",
@@ -289,43 +307,58 @@
     "text": "And kind words, from writers, filmmakers and cricketers.",
     "at": 7.1,
     "take": 1,
-    "cut": null
+    "cut": [
+     17.69,
+     21.99
+    ]
    }
   ]
  },
  {
   "name": "touch",
-  "secs": 9.7,
+  "secs": 9.79,
   "sentences": [
    {
     "text": "Now, touch the picture.",
     "at": 0.7,
     "take": 1,
-    "cut": null
+    "cut": [
+     23.09,
+     24.73
+    ]
    },
    {
     "text": "Hold it, and it hums.",
     "at": 2.9,
     "take": 1,
-    "cut": null
+    "cut": [
+     25.31,
+     27.46
+    ]
    },
    {
     "text": "Slide your finger, and the note changes.",
     "at": 5.9,
     "take": 1,
-    "cut": null
+    "cut": [
+     28.06,
+     30.75
+    ]
    }
   ]
  },
  {
   "name": "water",
-  "secs": 4.8,
+  "secs": 5.11,
   "sentences": [
    {
     "text": "Tap the water, and it ripples.",
     "at": 0.8,
     "take": 1,
-    "cut": null
+    "cut": [
+     31.5,
+     33.91
+    ]
    }
   ]
  },
@@ -412,79 +445,109 @@
     "text": "No account.",
     "at": 0.8,
     "take": 1,
-    "cut": null
+    "cut": [
+     34.75,
+     35.62
+    ]
    },
    {
     "text": "No adverts.",
     "at": 2.5,
     "take": 1,
-    "cut": null
+    "cut": [
+     36.04,
+     36.91
+    ]
    },
    {
     "text": "What you write stays on your device.",
     "at": 4.2,
     "take": 1,
-    "cut": null
+    "cut": [
+     37.32,
+     39.52
+    ]
    }
   ]
  },
  {
   "name": "gallery",
-  "secs": 6.4,
+  "secs": 6.56,
   "sentences": [
    {
     "text": "It began with a few pictures of cats.",
     "at": 0.7,
     "take": 1,
-    "cut": null
+    "cut": [
+     40.42,
+     42.78
+    ]
    },
    {
     "text": "So we made twelve of our own.",
     "at": 3.6,
     "take": 1,
-    "cut": null
+    "cut": [
+     43.15,
+     45.21
+    ]
    }
   ]
  },
  {
   "name": "mum",
-  "secs": 7.1,
+  "secs": 7.56,
   "sentences": [
    {
     "text": "Then Mum tried it, and asked, “What is it for?”",
     "at": 0.7,
     "take": 1,
-    "cut": null
+    "cut": [
+     45.73,
+     48.75
+    ]
    },
    {
     "text": "So we made every word clearer.",
     "at": 4.5,
     "take": 1,
-    "cut": null
+    "cut": [
+     49.16,
+     51.52
+    ]
    }
   ]
  },
  {
   "name": "founder",
-  "secs": 10.2,
+  "secs": 9.97,
   "sentences": [
    {
     "text": "Haven was created by Swetarupa Mishra,",
     "at": 0.7,
     "take": 1,
-    "cut": null
+    "cut": [
+     52.63,
+     55.23
+    ]
    },
    {
     "text": "who studied psychology,",
     "at": 3.9,
     "take": 1,
-    "cut": null
+    "cut": [
+     55.54,
+     56.83
+    ]
    },
    {
     "text": "and supported students who each learned in their own way.",
     "at": 5.8,
     "take": 1,
-    "cut": null
+    "cut": [
+     57.13,
+     60.3
+    ]
    }
   ]
  },
