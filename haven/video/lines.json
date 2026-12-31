@@ -1,898 +1,416 @@
 [
  {
-  "cut": [
-   0.03,
-   6.98
-  ],
+  "secs": 11.23,
   "sentences": [
-   [
-    {
-     "text": "You",
-     "at": 0.12
-    },
-    {
-     "text": "know",
-     "at": 0.21
-    },
-    {
-     "text": "that",
-     "at": 0.41
-    },
-    {
-     "text": "thing",
-     "at": 0.61
-    },
-    {
-     "text": "you've",
-     "at": 0.97
-    },
-    {
-     "text": "been",
-     "at": 1.17
-    },
-    {
-     "text": "meaning",
-     "at": 1.41
-    },
-    {
-     "text": "to",
-     "at": 1.77
-    },
-    {
-     "text": "do?",
-     "at": 1.89
-    }
-   ],
-   [
-    {
-     "text": "Yes.",
-     "at": 3.01
-    }
-   ],
-   [
-    {
-     "text": "That",
-     "at": 3.81
-    },
-    {
-     "text": "one.",
-     "at": 4.05
-    }
-   ],
-   [
-    {
-     "text": "It's",
-     "at": 4.69
-    },
-    {
-     "text": "been",
-     "at": 4.97
-    },
-    {
-     "text": "sitting",
-     "at": 5.17
-    },
-    {
-     "text": "there",
-     "at": 5.41
-    },
-    {
-     "text": "all",
-     "at": 5.65
-    },
-    {
-     "text": "week,",
-     "at": 5.89
-    },
-    {
-     "text": "hasn't",
-     "at": 6.29
-    },
-    {
-     "text": "it?",
-     "at": 6.61
-    }
-   ]
+   {
+    "text": "You have something important to do.",
+    "at": 1.3,
+    "cut": [
+     0.13,
+     2.2
+    ]
+   },
+   {
+    "text": "But first… a cup of tea.",
+    "at": 4.47,
+    "cut": [
+     2.78,
+     4.61
+    ]
+   },
+   {
+    "text": "Then your phone.",
+    "at": 7.2,
+    "cut": [
+     5.17,
+     6.03
+    ]
+   },
+   {
+    "text": "And suddenly, it's evening.",
+    "at": 8.86,
+    "cut": [
+     6.2,
+     8.32
+    ]
+   }
   ]
  },
  {
-  "cut": [
-   7.72,
-   12.98
-  ],
+  "secs": 7.64,
   "sentences": [
-   [
-    {
-     "text": "This",
-     "at": 0.12
-    },
-    {
-     "text": "is",
-     "at": 0.52
-    },
-    {
-     "text": "Haven.",
-     "at": 0.68
-    }
-   ],
-   [
-    {
-     "text": "It",
-     "at": 1.48
-    },
-    {
-     "text": "helps",
-     "at": 1.68
-    },
-    {
-     "text": "you",
-     "at": 1.907
-    },
-    {
-     "text": "start.",
-     "at": 2.04
-    }
-   ],
-   [
-    {
-     "text": "And",
-     "at": 2.76
-    },
-    {
-     "text": "it",
-     "at": 3.08
-    },
-    {
-     "text": "gets",
-     "at": 3.24
-    },
-    {
-     "text": "to",
-     "at": 3.48
-    },
-    {
-     "text": "know",
-     "at": 3.76
-    },
-    {
-     "text": "you",
-     "at": 4.0
-    },
-    {
-     "text": "as",
-     "at": 4.2
-    },
-    {
-     "text": "you",
-     "at": 4.36
-    },
-    {
-     "text": "go.",
-     "at": 4.52
-    }
-   ]
+   {
+    "text": "The task feels too big.",
+    "at": 0.7,
+    "cut": [
+     9.49,
+     11.79
+    ]
+   },
+   {
+    "text": "Or it's boring.",
+    "at": 3.8,
+    "cut": [
+     12.27,
+     13.32
+    ]
+   },
+   {
+    "text": "Or you don't know where to begin.",
+    "at": 5.65,
+    "cut": [
+     13.84,
+     15.58
+    ]
+   }
   ]
  },
  {
-  "cut": [
-   13.446,
-   18.313
-  ],
+  "secs": 4.97,
   "sentences": [
-   [
-    {
-     "text": "Type",
-     "at": 0.12
-    },
-    {
-     "text": "one",
-     "at": 0.234
-    },
-    {
-     "text": "thing.",
-     "at": 0.474
-    }
-   ],
-   [
-    {
-     "text": "Choose",
-     "at": 1.114
-    },
-    {
-     "text": "how",
-     "at": 1.354
-    },
-    {
-     "text": "long.",
-     "at": 1.794
-    }
-   ],
-   [
-    {
-     "text": "And",
-     "at": 2.154
-    },
-    {
-     "text": "press",
-     "at": 2.434
-    },
-    {
-     "text": "start.",
-     "at": 2.634
-    }
-   ],
-   [
-    {
-     "text": "That's",
-     "at": 3.461
-    },
-    {
-     "text": "it.",
-     "at": 3.674
-    }
-   ],
-   [
-    {
-     "text": "Really.",
-     "at": 4.154
-    }
-   ]
+   {
+    "text": "Then the deadline goes by.",
+    "at": 0.7,
+    "cut": [
+     16.62,
+     18.21
+    ]
+   },
+   {
+    "text": "And you feel awful about it.",
+    "at": 2.99,
+    "cut": [
+     18.67,
+     20.4
+    ]
+   }
   ]
  },
  {
-  "cut": [
-   18.84,
-   23.5
-  ],
+  "secs": 6.36,
   "sentences": [
-   [
-    {
-     "text": "While",
-     "at": 0.12
-    },
-    {
-     "text": "you",
-     "at": 0.28
-    },
-    {
-     "text": "work,",
-     "at": 0.64
-    },
-    {
-     "text": "a",
-     "at": 1.2
-    },
-    {
-     "text": "vine",
-     "at": 1.4
-    },
-    {
-     "text": "grows.",
-     "at": 1.8
-    }
-   ],
-   [
-    {
-     "text": "Every",
-     "at": 2.92
-    },
-    {
-     "text": "minute",
-     "at": 3.32
-    },
-    {
-     "text": "adds",
-     "at": 3.72
-    },
-    {
-     "text": "to",
-     "at": 4.08
-    },
-    {
-     "text": "it.",
-     "at": 4.2
-    }
-   ]
+   {
+    "text": "That's procrastination.",
+    "at": 0.7,
+    "cut": [
+     21.29,
+     22.78
+    ]
+   },
+   {
+    "text": "It isn't laziness.",
+    "at": 2.89,
+    "cut": [
+     23.21,
+     24.47
+    ]
+   },
+   {
+    "text": "And you're not the only one.",
+    "at": 4.65,
+    "cut": [
+     24.72,
+     26.18
+    ]
+   }
   ]
  },
  {
-  "cut": [
-   24.168,
-   32.54
-  ],
+  "secs": 6.85,
   "sentences": [
-   [
-    {
-     "text": "Stuck?",
-     "at": 0.12
-    }
-   ],
-   [
-    {
-     "text": "Haven",
-     "at": 0.832
-    },
-    {
-     "text": "won't",
-     "at": 1.192
-    },
-    {
-     "text": "ask",
-     "at": 1.472
-    },
-    {
-     "text": "you",
-     "at": 1.632
-    },
-    {
-     "text": "to",
-     "at": 1.752
-    },
-    {
-     "text": "explain",
-     "at": 1.832
-    },
-    {
-     "text": "yourself.",
-     "at": 2.312
-    }
-   ],
-   [
-    {
-     "text": "You",
-     "at": 3.152
-    },
-    {
-     "text": "work",
-     "at": 3.272
-    },
-    {
-     "text": "it",
-     "at": 3.472
-    },
-    {
-     "text": "out",
-     "at": 3.592
-    },
-    {
-     "text": "together.",
-     "at": 3.752
-    }
-   ],
-   [
-    {
-     "text": "It",
-     "at": 4.632
-    },
-    {
-     "text": "makes",
-     "at": 4.832
-    },
-    {
-     "text": "a",
-     "at": 4.992
-    },
-    {
-     "text": "guess…",
-     "at": 5.232
-    },
-    {
-     "text": "you",
-     "at": 5.832
-    },
-    {
-     "text": "say",
-     "at": 5.992
-    },
-    {
-     "text": "if",
-     "at": 6.112
-    },
-    {
-     "text": "it's",
-     "at": 6.232
-    },
-    {
-     "text": "close…",
-     "at": 6.592
-    },
-    {
-     "text": "and",
-     "at": 7.318
-    },
-    {
-     "text": "there",
-     "at": 7.472
-    },
-    {
-     "text": "it",
-     "at": 7.632
-    },
-    {
-     "text": "is.",
-     "at": 7.752
-    }
-   ]
+   {
+    "text": "This is Haven.",
+    "at": 0.7,
+    "cut": [
+     26.97,
+     28.14
+    ]
+   },
+   {
+    "text": "It's an anti-procrastination app.",
+    "at": 2.37,
+    "cut": [
+     28.49,
+     30.4
+    ]
+   },
+   {
+    "text": "It helps you stop putting things off.",
+    "at": 4.73,
+    "cut": [
+     30.66,
+     32.58
+    ]
+   }
   ]
  },
  {
-  "cut": [
-   33.032,
-   40.46
-  ],
+  "secs": 7.02,
   "sentences": [
-   [
-    {
-     "text": "Then",
-     "at": 0.12
-    },
-    {
-     "text": "it",
-     "at": 0.248
-    },
-    {
-     "text": "finds",
-     "at": 0.568
-    },
-    {
-     "text": "one",
-     "at": 0.888
-    },
-    {
-     "text": "small",
-     "at": 1.288
-    },
-    {
-     "text": "thing",
-     "at": 1.688
-    },
-    {
-     "text": "to",
-     "at": 1.968
-    },
-    {
-     "text": "try.",
-     "at": 2.088
-    }
-   ],
-   [
-    {
-     "text": "If",
-     "at": 2.888
-    },
-    {
-     "text": "that",
-     "at": 3.048
-    },
-    {
-     "text": "helps,",
-     "at": 3.208
-    },
-    {
-     "text": "it",
-     "at": 3.728
-    },
-    {
-     "text": "remembers.",
-     "at": 3.848
-    }
-   ],
-   [
-    {
-     "text": "If",
-     "at": 4.808
-    },
-    {
-     "text": "it",
-     "at": 4.928
-    },
-    {
-     "text": "doesn't,",
-     "at": 5.048
-    },
-    {
-     "text": "it",
-     "at": 5.688
-    },
-    {
-     "text": "tries",
-     "at": 5.888
-    },
-    {
-     "text": "something",
-     "at": 6.168
-    },
-    {
-     "text": "else",
-     "at": 6.408
-    },
-    {
-     "text": "next",
-     "at": 6.648
-    },
-    {
-     "text": "time.",
-     "at": 7.008
-    }
-   ]
+   {
+    "text": "Can't get started?",
+    "at": 0.7,
+    "cut": [
+     33.19,
+     34.12
+    ]
+   },
+   {
+    "text": "Type one task.",
+    "at": 1.98,
+    "cut": [
+     34.47,
+     35.69
+    ]
+   },
+   {
+    "text": "Choose a short time, like five minutes.",
+    "at": 3.46,
+    "cut": [
+     35.95,
+     38.16
+    ]
+   },
+   {
+    "text": "And press start.",
+    "at": 5.95,
+    "cut": [
+     38.44,
+     39.46
+    ]
+   }
   ]
  },
  {
-  "cut": [
-   40.984,
-   46.16
-  ],
+  "secs": 4.86,
   "sentences": [
-   [
-    {
-     "text": "Missed",
-     "at": 0.12
-    },
-    {
-     "text": "a",
-     "at": 0.216
-    },
-    {
-     "text": "plan?",
-     "at": 0.296
-    }
-   ],
-   [
-    {
-     "text": "No",
-     "at": 1.016
-    },
-    {
-     "text": "telling",
-     "at": 1.256
-    },
-    {
-     "text": "off.",
-     "at": 1.656
-    }
-   ],
-   [
-    {
-     "text": "You",
-     "at": 2.296
-    },
-    {
-     "text": "look",
-     "at": 2.456
-    },
-    {
-     "text": "at",
-     "at": 2.576
-    },
-    {
-     "text": "it",
-     "at": 2.656
-    },
-    {
-     "text": "together,",
-     "at": 2.776
-    },
-    {
-     "text": "and",
-     "at": 3.456
-    },
-    {
-     "text": "make",
-     "at": 3.576
-    },
-    {
-     "text": "the",
-     "at": 3.816
-    },
-    {
-     "text": "next",
-     "at": 3.976
-    },
-    {
-     "text": "one",
-     "at": 4.216
-    },
-    {
-     "text": "easier.",
-     "at": 4.496
-    }
-   ]
+   {
+    "text": "While you work, a vine grows,",
+    "at": 0.7,
+    "cut": [
+     40.1,
+     42.3
+    ]
+   },
+   {
+    "text": "so you can see how far you've come.",
+    "at": 3.09,
+    "cut": [
+     42.49,
+     44.21
+    ]
+   }
   ]
  },
  {
-  "cut": [
-   47.4,
-   54.22
-  ],
+  "secs": 8.11,
   "sentences": [
-   [
-    {
-     "text": "Need",
-     "at": 0.12
-    },
-    {
-     "text": "a",
-     "at": 0.32
-    },
-    {
-     "text": "break?",
-     "at": 0.6
-    }
-   ],
-   [
-    {
-     "text": "Breathe",
-     "at": 1.56
-    },
-    {
-     "text": "with",
-     "at": 2.04
-    },
-    {
-     "text": "the",
-     "at": 2.2
-    },
-    {
-     "text": "circle…",
-     "at": 2.36
-    },
-    {
-     "text": "then",
-     "at": 3.52
-    },
-    {
-     "text": "press,",
-     "at": 3.72
-    },
-    {
-     "text": "and",
-     "at": 4.6
-    },
-    {
-     "text": "hold.",
-     "at": 4.84
-    }
-   ],
-   [
-    {
-     "text": "Feel",
-     "at": 5.96
-    },
-    {
-     "text": "that?",
-     "at": 6.2
-    }
-   ]
+   {
+    "text": "Still stuck?",
+    "at": 0.7,
+    "cut": [
+     45.08,
+     45.86
+    ]
+   },
+   {
+    "text": "Haven helps you work out why.",
+    "at": 1.84,
+    "cut": [
+     46.22,
+     47.91
+    ]
+   },
+   {
+    "text": "It asks an easy question, makes a guess,",
+    "at": 3.86,
+    "cut": [
+     48.24,
+     50.83
+    ]
+   },
+   {
+    "text": "and you say if it's right.",
+    "at": 6.63,
+    "cut": [
+     51.01,
+     52.44
+    ]
+   }
   ]
  },
  {
-  "cut": [
-   54.668,
-   60.54
-  ],
+  "secs": 5.95,
   "sentences": [
-   [
-    {
-     "text": "And",
-     "at": 0.12
-    },
-    {
-     "text": "at",
-     "at": 0.212
-    },
-    {
-     "text": "night…",
-     "at": 0.372
-    },
-    {
-     "text": "there",
-     "at": 1.252
-    },
-    {
-     "text": "are",
-     "at": 1.412
-    },
-    {
-     "text": "whales.",
-     "at": 1.572
-    }
-   ],
-   [
-    {
-     "text": "Or",
-     "at": 2.772
-    },
-    {
-     "text": "a",
-     "at": 2.972
-    },
-    {
-     "text": "cat,",
-     "at": 3.092
-    },
-    {
-     "text": "purring,",
-     "at": 3.692
-    },
-    {
-     "text": "until",
-     "at": 4.612
-    },
-    {
-     "text": "you",
-     "at": 4.852
-    },
-    {
-     "text": "fall",
-     "at": 5.012
-    },
-    {
-     "text": "asleep.",
-     "at": 5.172
-    }
-   ]
+   {
+    "text": "Then it gives you one small thing to try.",
+    "at": 0.7,
+    "cut": [
+     52.86,
+     55.47
+    ]
+   },
+   {
+    "text": "If that helps, it remembers for next time.",
+    "at": 3.72,
+    "cut": [
+     55.88,
+     58.06
+    ]
+   }
   ]
  },
  {
-  "cut": [
-   60.92,
-   68.37
-  ],
+  "secs": 6.5,
   "sentences": [
-   [
-    {
-     "text": "Don't",
-     "at": 0.12
-    },
-    {
-     "text": "like",
-     "at": 0.28
-    },
-    {
-     "text": "the",
-     "at": 0.48
-    },
-    {
-     "text": "colours?",
-     "at": 0.6
-    }
-   ],
-   [
-    {
-     "text": "Change",
-     "at": 1.24
-    },
-    {
-     "text": "them.",
-     "at": 1.68
-    }
-   ],
-   [
-    {
-     "text": "Too",
-     "at": 2.12
-    },
-    {
-     "text": "many",
-     "at": 2.28
-    },
-    {
-     "text": "words?",
-     "at": 2.52
-    }
-   ],
-   [
-    {
-     "text": "Make",
-     "at": 3.16
-    },
-    {
-     "text": "them",
-     "at": 3.4
-    },
-    {
-     "text": "plain.",
-     "at": 3.56
-    }
-   ],
-   [
-    {
-     "text": "Too",
-     "at": 4.28
-    },
-    {
-     "text": "much",
-     "at": 4.44
-    },
-    {
-     "text": "movement?",
-     "at": 4.68
-    }
-   ],
-   [
-    {
-     "text": "Off.",
-     "at": 5.48
-    }
-   ],
-   [
-    {
-     "text": "It's",
-     "at": 6.248
-    },
-    {
-     "text": "your",
-     "at": 6.44
-    },
-    {
-     "text": "app.",
-     "at": 6.84
-    }
-   ]
+   {
+    "text": "Missed a deadline?",
+    "at": 0.7,
+    "cut": [
+     58.7,
+     59.62
+    ]
+   },
+   {
+    "text": "No telling off.",
+    "at": 1.95,
+    "cut": [
+     59.95,
+     60.87
+    ]
+   },
+   {
+    "text": "You look at what happened, together, and make a better plan.",
+    "at": 3.16,
+    "cut": [
+     61.16,
+     64.45
+    ]
+   }
   ]
  },
  {
-  "cut": [
-   68.6,
-   74.06
-  ],
+  "secs": 7.68,
   "sentences": [
-   [
-    {
-     "text": "Haven.",
-     "at": 0.12
-    }
-   ],
-   [
-    {
-     "text": "Start",
-     "at": 0.92
-    },
-    {
-     "text": "with",
-     "at": 1.36
-    },
-    {
-     "text": "one",
-     "at": 1.56
-    },
-    {
-     "text": "small",
-     "at": 1.88
-    },
-    {
-     "text": "thing.",
-     "at": 2.28
-    }
-   ],
-   [
-    {
-     "text": "Or",
-     "at": 2.92
-    },
-    {
-     "text": "take",
-     "at": 3.16
-    },
-    {
-     "text": "a",
-     "at": 3.4
-    },
-    {
-     "text": "rest.",
-     "at": 3.48
-    }
-   ],
-   [
-    {
-     "text": "Both",
-     "at": 4.28
-    },
-    {
-     "text": "count.",
-     "at": 4.6
-    }
-   ]
+   {
+    "text": "Need a break?",
+    "at": 0.7,
+    "cut": [
+     65.31,
+     66.22
+    ]
+   },
+   {
+    "text": "Breathe with the circle.",
+    "at": 2.11,
+    "cut": [
+     66.72,
+     68.06
+    ]
+   },
+   {
+    "text": "Or press and hold, for a deep, calming hum.",
+    "at": 3.86,
+    "cut": [
+     68.47,
+     72.24
+    ]
+   }
+  ]
+ },
+ {
+  "secs": 6.93,
+  "sentences": [
+   {
+    "text": "Can't switch off at night?",
+    "at": 0.7,
+    "cut": [
+     73.12,
+     74.43
+    ]
+   },
+   {
+    "text": "Fall asleep to whales, or rain,",
+    "at": 2.59,
+    "cut": [
+     75.01,
+     77.49
+    ]
+   },
+   {
+    "text": "or a purring cat.",
+    "at": 5.46,
+    "cut": [
+     77.88,
+     79.3
+    ]
+   }
+  ]
+ },
+ {
+  "secs": 6.06,
+  "sentences": [
+   {
+    "text": "And you can change how it looks.",
+    "at": 0.7,
+    "cut": [
+     79.9,
+     81.66
+    ]
+   },
+   {
+    "text": "The colours.",
+    "at": 2.7,
+    "cut": [
+     81.9,
+     82.61
+    ]
+   },
+   {
+    "text": "The words.",
+    "at": 3.59,
+    "cut": [
+     82.79,
+     83.47
+    ]
+   },
+   {
+    "text": "Even how much it moves.",
+    "at": 4.51,
+    "cut": [
+     83.71,
+     85.21
+    ]
+   }
+  ]
+ },
+ {
+  "secs": 8.15,
+  "sentences": [
+   {
+    "text": "Haven.",
+    "at": 0.7,
+    "cut": [
+     85.79,
+     86.32
+    ]
+   },
+   {
+    "text": "The anti-procrastination app.",
+    "at": 1.55,
+    "cut": [
+     86.64,
+     88.47
+    ]
+   },
+   {
+    "text": "Start with one small thing.",
+    "at": 3.88,
+    "cut": [
+     88.73,
+     90.6
+    ]
+   }
   ]
  }
 ]

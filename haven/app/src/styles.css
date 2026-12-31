@@ -195,3 +195,4 @@ summary { min-height: 48px; display: flex; align-items: center; cursor: pointer;
 .page .facts button { min-height: 44px; padding: 8px 14px; font-size: 0.9375rem; }
 .idea { font-size: 1.25rem; line-height: 1.45; padding: 18px 20px; border-left: 4px solid var(--accent); background: var(--tint); border-radius: 0 5px 5px 0; }
 .idea small { display: block; margin-top: 8px; color: var(--soft); font-size: 0.9375rem; }
+

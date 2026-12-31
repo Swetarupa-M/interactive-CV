@@ -51,6 +51,9 @@ function Home() {
 
   return (
     <Page title="What do you want to do first?" back={false}>
+      {learned.sessions === 0 && (
+        <p className="note"><b>Haven is an anti-procrastination app.</b> It helps you start things you keep putting off.</p>
+      )}
       <p className="lead">
         {say("It can be small. Even an incipient plan, one that's only just forming, is a plan.", "Pick one thing. It can be small.")}
       </p>
