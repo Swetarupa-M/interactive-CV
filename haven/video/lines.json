@@ -1,10 +1,12 @@
 [
  {
+  "name": "day",
   "secs": 11.23,
   "sentences": [
    {
     "text": "You have something important to do.",
     "at": 1.3,
+    "take": 0,
     "cut": [
      0.13,
      2.2
@@ -13,6 +15,7 @@
    {
     "text": "But first… a cup of tea.",
     "at": 4.47,
+    "take": 0,
     "cut": [
      2.78,
      4.61
@@ -21,6 +24,7 @@
    {
     "text": "Then your phone.",
     "at": 7.2,
+    "take": 0,
     "cut": [
      5.17,
      6.03
@@ -29,6 +33,7 @@
    {
     "text": "And suddenly, it's evening.",
     "at": 8.86,
+    "take": 0,
     "cut": [
      6.2,
      8.32
@@ -37,61 +42,13 @@
   ]
  },
  {
-  "secs": 7.64,
-  "sentences": [
-   {
-    "text": "The task feels too big.",
-    "at": 0.7,
-    "cut": [
-     9.49,
-     11.79
-    ]
-   },
-   {
-    "text": "Or it's boring.",
-    "at": 3.8,
-    "cut": [
-     12.27,
-     13.32
-    ]
-   },
-   {
-    "text": "Or you don't know where to begin.",
-    "at": 5.65,
-    "cut": [
-     13.84,
-     15.58
-    ]
-   }
-  ]
- },
- {
-  "secs": 4.97,
-  "sentences": [
-   {
-    "text": "Then the deadline goes by.",
-    "at": 0.7,
-    "cut": [
-     16.62,
-     18.21
-    ]
-   },
-   {
-    "text": "And you feel awful about it.",
-    "at": 2.99,
-    "cut": [
-     18.67,
-     20.4
-    ]
-   }
-  ]
- },
- {
-  "secs": 6.36,
+  "name": "cats",
+  "secs": 7.7,
   "sentences": [
    {
     "text": "That's procrastination.",
     "at": 0.7,
+    "take": 0,
     "cut": [
      21.29,
      22.78
@@ -99,28 +56,59 @@
    },
    {
     "text": "It isn't laziness.",
-    "at": 2.89,
+    "at": 2.8,
+    "take": 0,
     "cut": [
      23.21,
      24.47
     ]
    },
    {
-    "text": "And you're not the only one.",
-    "at": 4.65,
-    "cut": [
-     24.72,
-     26.18
-    ]
+    "text": "Often, it's how the task makes you feel.",
+    "at": 4.8,
+    "take": 1,
+    "cut": null
    }
   ]
  },
  {
+  "name": "tools",
+  "secs": 9.0,
+  "sentences": [
+   {
+    "text": "There are timers.",
+    "at": 0.8,
+    "take": 1,
+    "cut": null
+   },
+   {
+    "text": "Blockers.",
+    "at": 2.5,
+    "take": 1,
+    "cut": null
+   },
+   {
+    "text": "To-do lists.",
+    "at": 3.9,
+    "take": 1,
+    "cut": null
+   },
+   {
+    "text": "But what if you don't know why you can't start?",
+    "at": 5.6,
+    "take": 1,
+    "cut": null
+   }
+  ]
+ },
+ {
+  "name": "haven",
   "secs": 6.85,
   "sentences": [
    {
     "text": "This is Haven.",
     "at": 0.7,
+    "take": 0,
     "cut": [
      26.97,
      28.14
@@ -129,6 +117,7 @@
    {
     "text": "It's an anti-procrastination app.",
     "at": 2.37,
+    "take": 0,
     "cut": [
      28.49,
      30.4
@@ -137,6 +126,7 @@
    {
     "text": "It helps you stop putting things off.",
     "at": 4.73,
+    "take": 0,
     "cut": [
      30.66,
      32.58
@@ -145,77 +135,13 @@
   ]
  },
  {
-  "secs": 7.02,
+  "name": "together",
+  "secs": 8.16,
   "sentences": [
-   {
-    "text": "Can't get started?",
-    "at": 0.7,
-    "cut": [
-     33.19,
-     34.12
-    ]
-   },
-   {
-    "text": "Type one task.",
-    "at": 1.98,
-    "cut": [
-     34.47,
-     35.69
-    ]
-   },
-   {
-    "text": "Choose a short time, like five minutes.",
-    "at": 3.46,
-    "cut": [
-     35.95,
-     38.16
-    ]
-   },
-   {
-    "text": "And press start.",
-    "at": 5.95,
-    "cut": [
-     38.44,
-     39.46
-    ]
-   }
-  ]
- },
- {
-  "secs": 4.86,
-  "sentences": [
-   {
-    "text": "While you work, a vine grows,",
-    "at": 0.7,
-    "cut": [
-     40.1,
-     42.3
-    ]
-   },
-   {
-    "text": "so you can see how far you've come.",
-    "at": 3.09,
-    "cut": [
-     42.49,
-     44.21
-    ]
-   }
-  ]
- },
- {
-  "secs": 8.11,
-  "sentences": [
-   {
-    "text": "Still stuck?",
-    "at": 0.7,
-    "cut": [
-     45.08,
-     45.86
-    ]
-   },
    {
     "text": "Haven helps you work out why.",
-    "at": 1.84,
+    "at": 1.2,
+    "take": 0,
     "cut": [
      46.22,
      47.91
@@ -224,6 +150,7 @@
    {
     "text": "It asks an easy question, makes a guess,",
     "at": 3.86,
+    "take": 0,
     "cut": [
      48.24,
      50.83
@@ -232,6 +159,7 @@
    {
     "text": "and you say if it's right.",
     "at": 6.63,
+    "take": 0,
     "cut": [
      51.01,
      52.44
@@ -240,11 +168,13 @@
   ]
  },
  {
-  "secs": 5.95,
+  "name": "remember",
+  "secs": 9.9,
   "sentences": [
    {
     "text": "Then it gives you one small thing to try.",
     "at": 0.7,
+    "take": 0,
     "cut": [
      52.86,
      55.47
@@ -253,19 +183,85 @@
    {
     "text": "If that helps, it remembers for next time.",
     "at": 3.72,
+    "take": 0,
     "cut": [
      55.88,
      58.06
+    ]
+   },
+   {
+    "text": "You can see what it has learned, and delete any of it.",
+    "at": 6.4,
+    "take": 1,
+    "cut": null
+   }
+  ]
+ },
+ {
+  "name": "begin",
+  "secs": 7.07,
+  "sentences": [
+   {
+    "text": "Type one task.",
+    "at": 0.9,
+    "take": 0,
+    "cut": [
+     34.47,
+     35.69
+    ]
+   },
+   {
+    "text": "Choose a short time, like five minutes.",
+    "at": 3.2,
+    "take": 0,
+    "cut": [
+     35.95,
+     38.16
+    ]
+   },
+   {
+    "text": "And press start.",
+    "at": 5.95,
+    "take": 0,
+    "cut": [
+     38.44,
+     39.46
     ]
    }
   ]
  },
  {
-  "secs": 6.5,
+  "name": "vine",
+  "secs": 5.01,
+  "sentences": [
+   {
+    "text": "While you work, a vine grows,",
+    "at": 0.7,
+    "take": 0,
+    "cut": [
+     40.1,
+     42.3
+    ]
+   },
+   {
+    "text": "so you can see how far you've come.",
+    "at": 3.09,
+    "take": 0,
+    "cut": [
+     42.49,
+     44.21
+    ]
+   }
+  ]
+ },
+ {
+  "name": "slipped",
+  "secs": 11.1,
   "sentences": [
    {
     "text": "Missed a deadline?",
     "at": 0.7,
+    "take": 0,
     "cut": [
      58.7,
      59.62
@@ -274,6 +270,7 @@
    {
     "text": "No telling off.",
     "at": 1.95,
+    "take": 0,
     "cut": [
      59.95,
      60.87
@@ -282,48 +279,64 @@
    {
     "text": "You look at what happened, together, and make a better plan.",
     "at": 3.16,
+    "take": 0,
     "cut": [
      61.16,
      64.45
     ]
+   },
+   {
+    "text": "And kind words, from writers, filmmakers and cricketers.",
+    "at": 7.1,
+    "take": 1,
+    "cut": null
    }
   ]
  },
  {
-  "secs": 7.68,
+  "name": "touch",
+  "secs": 9.7,
   "sentences": [
    {
-    "text": "Need a break?",
+    "text": "Now, touch the picture.",
     "at": 0.7,
-    "cut": [
-     65.31,
-     66.22
-    ]
+    "take": 1,
+    "cut": null
    },
    {
-    "text": "Breathe with the circle.",
-    "at": 2.11,
-    "cut": [
-     66.72,
-     68.06
-    ]
+    "text": "Hold it, and it hums.",
+    "at": 2.9,
+    "take": 1,
+    "cut": null
    },
    {
-    "text": "Or press and hold, for a deep, calming hum.",
-    "at": 3.86,
-    "cut": [
-     68.47,
-     72.24
-    ]
+    "text": "Slide your finger, and the note changes.",
+    "at": 5.9,
+    "take": 1,
+    "cut": null
    }
   ]
  },
  {
-  "secs": 6.93,
+  "name": "water",
+  "secs": 4.8,
+  "sentences": [
+   {
+    "text": "Tap the water, and it ripples.",
+    "at": 0.8,
+    "take": 1,
+    "cut": null
+   }
+  ]
+ },
+ {
+  "name": "night",
+  "secs": 6.98,
   "sentences": [
    {
     "text": "Can't switch off at night?",
     "at": 0.7,
+    "take": 0,
     "cut": [
      73.12,
      74.43
@@ -332,6 +345,7 @@
    {
     "text": "Fall asleep to whales, or rain,",
     "at": 2.59,
+    "take": 0,
     "cut": [
      75.01,
      77.49
@@ -340,6 +354,7 @@
    {
     "text": "or a purring cat.",
     "at": 5.46,
+    "take": 0,
     "cut": [
      77.88,
      79.3
@@ -348,11 +363,13 @@
   ]
  },
  {
-  "secs": 6.06,
+  "name": "yours",
+  "secs": 6.11,
   "sentences": [
    {
     "text": "And you can change how it looks.",
     "at": 0.7,
+    "take": 0,
     "cut": [
      79.9,
      81.66
@@ -361,6 +378,7 @@
    {
     "text": "The colours.",
     "at": 2.7,
+    "take": 0,
     "cut": [
      81.9,
      82.61
@@ -369,6 +387,7 @@
    {
     "text": "The words.",
     "at": 3.59,
+    "take": 0,
     "cut": [
      82.79,
      83.47
@@ -377,6 +396,7 @@
    {
     "text": "Even how much it moves.",
     "at": 4.51,
+    "take": 0,
     "cut": [
      83.71,
      85.21
@@ -385,11 +405,97 @@
   ]
  },
  {
-  "secs": 8.15,
+  "name": "private",
+  "secs": 6.8,
+  "sentences": [
+   {
+    "text": "No account.",
+    "at": 0.8,
+    "take": 1,
+    "cut": null
+   },
+   {
+    "text": "No adverts.",
+    "at": 2.5,
+    "take": 1,
+    "cut": null
+   },
+   {
+    "text": "What you write stays on your device.",
+    "at": 4.2,
+    "take": 1,
+    "cut": null
+   }
+  ]
+ },
+ {
+  "name": "gallery",
+  "secs": 6.4,
+  "sentences": [
+   {
+    "text": "It began with a few pictures of cats.",
+    "at": 0.7,
+    "take": 1,
+    "cut": null
+   },
+   {
+    "text": "So we made twelve of our own.",
+    "at": 3.6,
+    "take": 1,
+    "cut": null
+   }
+  ]
+ },
+ {
+  "name": "mum",
+  "secs": 7.1,
+  "sentences": [
+   {
+    "text": "Then Mum tried it, and asked, “What is it for?”",
+    "at": 0.7,
+    "take": 1,
+    "cut": null
+   },
+   {
+    "text": "So we made every word clearer.",
+    "at": 4.5,
+    "take": 1,
+    "cut": null
+   }
+  ]
+ },
+ {
+  "name": "founder",
+  "secs": 10.2,
+  "sentences": [
+   {
+    "text": "Haven was created by Swetarupa Mishra,",
+    "at": 0.7,
+    "take": 1,
+    "cut": null
+   },
+   {
+    "text": "who studied psychology,",
+    "at": 3.9,
+    "take": 1,
+    "cut": null
+   },
+   {
+    "text": "and supported students who each learned in their own way.",
+    "at": 5.8,
+    "take": 1,
+    "cut": null
+   }
+  ]
+ },
+ {
+  "name": "end",
+  "secs": 8.17,
   "sentences": [
    {
     "text": "Haven.",
     "at": 0.7,
+    "take": 0,
     "cut": [
      85.79,
      86.32
@@ -398,6 +504,7 @@
    {
     "text": "The anti-procrastination app.",
     "at": 1.55,
+    "take": 0,
     "cut": [
      86.64,
      88.47
@@ -405,7 +512,8 @@
    },
    {
     "text": "Start with one small thing.",
-    "at": 3.88,
+    "at": 3.9,
+    "take": 0,
     "cut": [
      88.73,
      90.6
