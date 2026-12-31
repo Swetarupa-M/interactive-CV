@@ -17,12 +17,15 @@
     "number": "127"
    },
    "line": {
-    "name": null,
-    "number": "0800 12345"
+    "name": "Linja e Jetës",
+    "number": "0800 12345",
+    "note": "Not open all day"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.therapyroute.com/article/helplines-suicide-hotlines-and-crisis-lines-from-around-the-world"
+   ],
+   "more": "https://findahelpline.com/countries/al"
   },
   {
    "code": "DZ",
@@ -36,7 +39,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/dz"
   },
   {
    "code": "AS",
@@ -45,12 +49,15 @@
     "number": "911"
    },
    "line": {
-    "name": null,
-    "number": "988"
+    "name": "988 Suicide & Crisis Lifeline",
+    "number": "988",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/as"
+   ],
+   "more": "https://findahelpline.com/countries/as"
   },
   {
    "code": "AD",
@@ -59,12 +66,15 @@
     "number": "116"
    },
    "line": {
-    "name": null,
-    "number": "177"
+    "name": "Línia Verda",
+    "number": "177",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ad"
+   ],
+   "more": "https://findahelpline.com/countries/ad"
   },
   {
    "code": "AO",
@@ -107,12 +117,15 @@
     "note": "You can also call 999"
    },
    "line": {
-    "name": null,
-    "number": "(268) 463-5555"
+    "name": "Antigua and Barbuda Support And Referral Centre",
+    "number": "(268) 463-5555",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ag"
+   ],
+   "more": "https://findahelpline.com/countries/ag"
   },
   {
    "code": "AR",
@@ -127,8 +140,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.argentina.gob.ar/node/513585"
-   ]
+    "https://www.argentina.gob.ar/node/513585",
+    "https://findahelpline.com/countries/ar"
+   ],
+   "more": "https://findahelpline.com/countries/ar"
   },
   {
    "code": "AM",
@@ -138,12 +153,14 @@
     "note": "You can also call 911"
    },
    "line": {
-    "name": null,
+    "name": "Հուզական աջակցության թեժ գիծ",
     "number": "0800 00 900"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/am"
+   ],
+   "more": "https://findahelpline.com/countries/am"
   },
   {
    "code": "AW",
@@ -152,12 +169,14 @@
     "number": "911"
    },
    "line": {
-    "name": null,
+    "name": "131 Aruba",
     "number": "131"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/aw"
+   ],
+   "more": "https://findahelpline.com/countries/aw"
   },
   {
    "code": "AC",
@@ -181,14 +200,17 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.healthdirect.gov.au/mental-health-helplines"
-   ]
+    "https://www.healthdirect.gov.au/mental-health-helplines",
+    "https://findahelpline.com/countries/au"
+   ],
+   "more": "https://findahelpline.com/countries/au"
   },
   {
    "code": "AT",
    "name": "Austria",
    "emergency": {
-    "number": "144"
+    "number": "112",
+    "note": "You can also call 144"
    },
    "line": {
     "name": "TelefonSeelsorge",
@@ -197,8 +219,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.gesundheit.gv.at/leben/suizidpraevention/anlaufstellen/notrufnummern.html"
-   ]
+    "https://www.gesundheit.gv.at/leben/suizidpraevention/anlaufstellen/notrufnummern.html",
+    "https://findahelpline.com/countries/at"
+   ],
+   "more": "https://findahelpline.com/countries/at"
   },
   {
    "code": "AZ",
@@ -208,7 +232,8 @@
     "note": "You can also call 103"
    },
    "line": null,
-   "from": []
+   "from": [],
+   "more": "https://findahelpline.com/countries/az"
   },
   {
    "code": "BS",
@@ -218,12 +243,15 @@
     "note": "You can also call 919"
    },
    "line": {
-    "name": null,
-    "number": "(242) 328-0922"
+    "name": "Bahamas Crisis Centre",
+    "number": "(242) 328-0922",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/bs"
+   ],
+   "more": "https://findahelpline.com/countries/bs"
   },
   {
    "code": "BH",
@@ -238,7 +266,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/bh"
   },
   {
    "code": "BD",
@@ -253,8 +282,10 @@
    },
    "from": [
     "https://kaanpeteroi.org/helpline-service/",
-    "https://en.wikipedia.org/wiki/Kaan_Pete_Roi"
-   ]
+    "https://en.wikipedia.org/wiki/Kaan_Pete_Roi",
+    "https://findahelpline.com/countries/bd"
+   ],
+   "more": "https://findahelpline.com/countries/bd"
   },
   {
    "code": "BB",
@@ -268,21 +299,26 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/bb"
   },
   {
    "code": "BY",
    "name": "Belarus",
    "emergency": {
-    "number": "103"
+    "number": "112",
+    "note": "You can also call 103"
    },
    "line": {
-    "name": null,
-    "number": "8 (017) 311-00-99"
+    "number": "8 (017) 311-00-99",
+    "hours": "Open 24 hours",
+    "name": null
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/by"
+   ],
+   "more": "https://findahelpline.com/countries/by"
   },
   {
    "code": "BE",
@@ -293,11 +329,14 @@
    "line": {
     "name": "Zelfmoordlijn (Dutch)",
     "number": "1813",
-    "note": "In French, call 0800 32 123"
+    "note": "In French, call 0800 32 123",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://www.zelfmoord1813.be"
-   ]
+    "https://www.zelfmoord1813.be",
+    "https://findahelpline.com/countries/be"
+   ],
+   "more": "https://findahelpline.com/countries/be"
   },
   {
    "code": "BZ",
@@ -315,12 +354,14 @@
     "number": "112"
    },
    "line": {
-    "name": null,
+    "name": "L'Association Beninoise pour le Marketing Social et la Communication pour la Santé",
     "number": "7344"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/bj"
+   ],
+   "more": "https://findahelpline.com/countries/bj"
   },
   {
    "code": "BM",
@@ -334,7 +375,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/bm"
   },
   {
    "code": "BT",
@@ -343,18 +385,22 @@
     "number": "112"
    },
    "line": {
-    "name": null,
-    "number": "1010"
+    "name": "the PEMA helpline",
+    "number": "1098",
+    "note": "Or call 1010",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://findahelpline.com/countries/bt"
+   ],
+   "more": "https://findahelpline.com/countries/bt"
   },
   {
    "code": "BO",
    "name": "Bolivia",
    "emergency": {
-    "number": "911"
+    "number": "911",
+    "note": "You can also call 168"
    },
    "line": {
     "name": null,
@@ -362,7 +408,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/bo"
   },
   {
    "code": "BA",
@@ -371,12 +418,14 @@
     "number": "124"
    },
    "line": {
-    "name": null,
+    "name": "Plavi Telefon",
     "number": "080 05 03 05"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ba"
+   ],
+   "more": "https://findahelpline.com/countries/ba"
   },
   {
    "code": "BW",
@@ -385,12 +434,15 @@
     "number": "997"
    },
    "line": {
-    "name": null,
-    "number": "75 527 590"
+    "name": "Lifeline - FTMTB Botswana Helpline",
+    "number": "75 527 590",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/bw"
+   ],
+   "more": "https://findahelpline.com/countries/bw"
   },
   {
    "code": "BR",
@@ -405,8 +457,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/suicidio"
-   ]
+    "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/suicidio",
+    "https://findahelpline.com/countries/br"
+   ],
+   "more": "https://findahelpline.com/countries/br"
   },
   {
    "code": "IO",
@@ -435,12 +489,15 @@
     "number": "991"
    },
    "line": {
-    "name": null,
-    "number": "145"
+    "name": "Talian Harapan 145",
+    "number": "145",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/bn"
+   ],
+   "more": "https://findahelpline.com/countries/bn"
   },
   {
    "code": "BG",
@@ -450,35 +507,42 @@
     "note": "You can also call 150"
    },
    "line": {
-    "name": null,
+    "name": "BRC hotline for psychosocial support",
     "number": "0 8001 1466"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/bg"
+   ],
+   "more": "https://findahelpline.com/countries/bg"
   },
   {
    "code": "BF",
    "name": "Burkina Faso",
    "emergency": {
-    "number": "112"
+    "number": "112",
+    "note": "You can also call 15"
    },
    "line": null,
-   "from": []
+   "from": [],
+   "more": "https://findahelpline.com/countries/bf"
   },
   {
    "code": "BI",
    "name": "Burundi",
    "emergency": {
-    "number": "112"
+    "number": "112",
+    "note": "You can also call 109"
    },
    "line": {
-    "name": null,
-    "number": "69 77 63 67"
+    "name": "Human Health Aid Burundi",
+    "number": "72 00 51 54",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://findahelpline.com/countries/bi"
+   ],
+   "more": "https://findahelpline.com/countries/bi"
   },
   {
    "code": "KH",
@@ -487,12 +551,14 @@
     "number": "119"
    },
    "line": {
-    "name": null,
+    "name": "សេវាប្រឹក្សាផ្លូវចិត្ត តាមរយ",
     "number": "017 222 372"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/kh"
+   ],
+   "more": "https://findahelpline.com/countries/kh"
   },
   {
    "code": "CM",
@@ -521,8 +587,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.canada.ca/en/public-health/services/mental-health-services/mental-health-get-help.html"
-   ]
+    "https://www.canada.ca/en/public-health/services/mental-health-services/mental-health-get-help.html",
+    "https://findahelpline.com/countries/ca"
+   ],
+   "more": "https://findahelpline.com/countries/ca"
   },
   {
    "code": "CV",
@@ -531,7 +599,8 @@
     "number": "130"
    },
    "line": null,
-   "from": []
+   "from": [],
+   "more": "https://findahelpline.com/countries/cv"
   },
   {
    "code": "BQ",
@@ -549,12 +618,14 @@
     "number": "911"
    },
    "line": {
-    "name": null,
+    "name": "CayMind - Mental Health Helpline - Cayman Islands",
     "number": "1-800-534-6463"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ky"
+   ],
+   "more": "https://findahelpline.com/countries/ky"
   },
   {
    "code": "CF",
@@ -581,12 +652,15 @@
     "number": "131"
    },
    "line": {
-    "name": null,
-    "number": "*4141"
+    "name": "*4141 Línea de Prevención del Suicidio y Saludablemente",
+    "number": "*4141",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/cl"
+   ],
+   "more": "https://findahelpline.com/countries/cl"
   },
   {
    "code": "CN",
@@ -596,11 +670,14 @@
    },
    "line": {
     "name": "the national mental health line",
-    "number": "12356"
+    "number": "12356",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.nhc.gov.cn/2025-02/14/c_86392.htm"
-   ]
+    "https://en.nhc.gov.cn/2025-02/14/c_86392.htm",
+    "https://findahelpline.com/countries/cn"
+   ],
+   "more": "https://findahelpline.com/countries/cn"
   },
   {
    "code": "CX",
@@ -633,15 +710,19 @@
    "code": "CO",
    "name": "Colombia",
    "emergency": {
-    "number": "125"
+    "number": "123",
+    "note": "You can also call 125"
    },
    "line": {
-    "name": null,
-    "number": "106"
+    "name": "Línea Nacional de Teleorientación en Salud Mental 106",
+    "number": "106",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/co"
+   ],
+   "more": "https://findahelpline.com/countries/co"
   },
   {
    "code": "KM",
@@ -686,12 +767,14 @@
     "number": "911"
    },
    "line": {
-    "name": null,
+    "name": "Línea Aquí Estoy",
     "number": "800 273 7869"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/cr"
+   ],
+   "more": "https://findahelpline.com/countries/cr"
   },
   {
    "code": "HR",
@@ -706,8 +789,10 @@
     "hours": "Open weekdays, 10:00 to 22:00"
    },
    "from": [
-    "https://findahelpline.com/organizations/psiholoski-centar-tesa-the-psychological-center-tesa-helpline"
-   ]
+    "https://findahelpline.com/organizations/psiholoski-centar-tesa-the-psychological-center-tesa-helpline",
+    "https://findahelpline.com/countries/hr"
+   ],
+   "more": "https://findahelpline.com/countries/hr"
   },
   {
    "code": "CU",
@@ -716,12 +801,15 @@
     "number": "104"
    },
    "line": {
-    "name": null,
-    "number": "103"
+    "name": "Línea Confidencial 103",
+    "number": "103",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/cu"
+   ],
+   "more": "https://findahelpline.com/countries/cu"
   },
   {
    "code": "CW",
@@ -731,12 +819,14 @@
     "note": "You can also call 912"
    },
    "line": {
-    "name": null,
+    "name": "Ayudo pa Mucha i Hóben 918",
     "number": "918"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/cw"
+   ],
+   "more": "https://findahelpline.com/countries/cw"
   },
   {
    "code": "CY",
@@ -752,8 +842,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://gayther.care/support/samaritans-cyprus"
-   ]
+    "https://gayther.care/support/samaritans-cyprus",
+    "https://findahelpline.com/countries/cy"
+   ],
+   "more": "https://findahelpline.com/countries/cy"
   },
   {
    "code": "CZ",
@@ -769,8 +861,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.72h.gov.cz/en/important-contacts"
-   ]
+    "https://www.72h.gov.cz/en/important-contacts",
+    "https://findahelpline.com/countries/cz"
+   ],
+   "more": "https://findahelpline.com/countries/cz"
   },
   {
    "code": "CI",
@@ -784,7 +878,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/ci"
   },
   {
    "code": "DK",
@@ -798,8 +893,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.sst.dk/en-af-os/akut-hjaelp"
-   ]
+    "https://www.sst.dk/en-af-os/akut-hjaelp",
+    "https://findahelpline.com/countries/dk"
+   ],
+   "more": "https://findahelpline.com/countries/dk"
   },
   {
    "code": "DJ",
@@ -808,21 +905,25 @@
     "number": "19"
    },
    "line": null,
-   "from": []
+   "from": [],
+   "more": "https://findahelpline.com/countries/dj"
   },
   {
    "code": "DM",
    "name": "Dominica",
    "emergency": {
-    "number": "999"
+    "number": "999",
+    "note": "You can also call 911"
    },
    "line": {
-    "name": null,
+    "name": "Lifeline Dominica Helpline",
     "number": "767-317-3030"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/dm"
+   ],
+   "more": "https://findahelpline.com/countries/dm"
   },
   {
    "code": "DO",
@@ -831,12 +932,15 @@
     "number": "911"
    },
    "line": {
-    "name": null,
-    "number": "809-200-1400"
+    "name": "Centro de Contacto Cuida Tu Salud Mental",
+    "number": "809-200-1400",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/do"
+   ],
+   "more": "https://findahelpline.com/countries/do"
   },
   {
    "code": "EC",
@@ -845,13 +949,15 @@
     "number": "911"
    },
    "line": {
-    "name": null,
+    "name": "Línea de Apoyo Emocional MSP 171 opción 6",
     "number": "171",
     "note": "Then choose option 6"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ec"
+   ],
+   "more": "https://findahelpline.com/countries/ec"
   },
   {
    "code": "EG",
@@ -874,12 +980,14 @@
     "number": "132"
    },
    "line": {
-    "name": null,
+    "name": "126 Te Orienta",
     "number": "126"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/sv"
+   ],
+   "more": "https://findahelpline.com/countries/sv"
   },
   {
    "code": "GQ",
@@ -912,8 +1020,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://kriis.ee/en/covid-sickness-health-vaccinations/coronavirus-and-preventing-its-spread/mental-health"
-   ]
+    "https://kriis.ee/en/covid-sickness-health-vaccinations/coronavirus-and-preventing-its-spread/mental-health",
+    "https://findahelpline.com/countries/ee"
+   ],
+   "more": "https://findahelpline.com/countries/ee"
   },
   {
    "code": "SZ",
@@ -927,7 +1037,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/sz"
   },
   {
    "code": "ET",
@@ -970,7 +1081,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/fo"
   },
   {
    "code": "FJ",
@@ -979,12 +1091,14 @@
     "number": "911"
    },
    "line": {
-    "name": null,
-    "number": "1543"
+    "name": "Lifeline Fiji",
+    "number": "1543",
+    "note": "Or call Empower Pacific on 5626"
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/fj"
   },
   {
    "code": "FI",
@@ -999,8 +1113,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.suomi.fi/services/phoneservice/mieli-crisis-helpline-09-2525-0116-mieli-mental-health-finland/3400a18e-dd54-4dfb-9bc5-654b7c0a8051"
-   ]
+    "https://www.suomi.fi/services/phoneservice/mieli-crisis-helpline-09-2525-0116-mieli-mental-health-finland/3400a18e-dd54-4dfb-9bc5-654b7c0a8051",
+    "https://findahelpline.com/countries/fi"
+   ],
+   "more": "https://findahelpline.com/countries/fi"
   },
   {
    "code": "FR",
@@ -1016,8 +1132,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://3114.fr"
-   ]
+    "https://3114.fr",
+    "https://findahelpline.com/countries/fr"
+   ],
+   "more": "https://findahelpline.com/countries/fr"
   },
   {
    "code": "GF",
@@ -1031,7 +1149,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/gf"
   },
   {
    "code": "PF",
@@ -1051,10 +1170,12 @@
    "code": "GA",
    "name": "Gabon",
    "emergency": {
-    "number": "1300"
+    "number": "1300",
+    "note": "You can also call 1488"
    },
    "line": null,
-   "from": []
+   "from": [],
+   "more": "https://findahelpline.com/countries/ga"
   },
   {
    "code": "GM",
@@ -1063,7 +1184,8 @@
     "number": "116"
    },
    "line": null,
-   "from": []
+   "from": [],
+   "more": "https://findahelpline.com/countries/gm"
   },
   {
    "code": "GE",
@@ -1077,7 +1199,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/ge"
   },
   {
    "code": "DE",
@@ -1093,21 +1216,27 @@
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
     "https://www.telekom.com/en/responsibility/social-responsibility/social-engagement/the-right-help-in-times-of-crisis"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/de"
   },
   {
    "code": "GH",
    "name": "Ghana",
    "emergency": {
-    "number": "112"
+    "number": "112",
+    "note": "You can also call 193"
    },
    "line": {
-    "name": null,
-    "number": "024 447 1279"
+    "name": "the national suicide prevention line",
+    "number": "0800 678 678",
+    "note": "Or call 024 447 1279",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://findahelpline.com/countries/gh",
+    "https://intellect.co/public-mental-health-helplines/"
+   ],
+   "more": "https://findahelpline.com/countries/gh"
   },
   {
    "code": "GI",
@@ -1117,12 +1246,14 @@
     "note": "You can also call 112 or 999"
    },
    "line": {
-    "name": null,
+    "name": "GibSams",
     "number": "116 123"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/gi"
+   ],
+   "more": "https://findahelpline.com/countries/gi"
   },
   {
    "code": "GR",
@@ -1138,8 +1269,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.moh.gov.gr/articles/health/domes-kai-draseis-gia-thn-ygeia/c312-psyxikh-ygeia/thlefwnikes-grammes-yposthrikshs/9759-10306-thlefwnikh-grammh-gia-psyxokoinwnikh-yposthriksh-gia-toy-genikoy-plhthysmoy-kata-th-diarkeia-ths-pandhmias"
-   ]
+    "https://www.moh.gov.gr/articles/health/domes-kai-draseis-gia-thn-ygeia/c312-psyxikh-ygeia/thlefwnikes-grammes-yposthrikshs/9759-10306-thlefwnikh-grammh-gia-psyxokoinwnikh-yposthriksh-gia-toy-genikoy-plhthysmoy-kata-th-diarkeia-ths-pandhmias",
+    "https://findahelpline.com/countries/gr"
+   ],
+   "more": "https://findahelpline.com/countries/gr"
   },
   {
    "code": "GL",
@@ -1148,12 +1281,15 @@
     "number": "112"
    },
    "line": {
-    "name": null,
-    "number": "801180"
+    "name": "Tusaannga Counselling",
+    "number": "801180",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/gl"
+   ],
+   "more": "https://findahelpline.com/countries/gl"
   },
   {
    "code": "GD",
@@ -1167,7 +1303,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/gd"
   },
   {
    "code": "GP",
@@ -1176,12 +1313,15 @@
     "number": "112"
    },
    "line": {
-    "name": null,
-    "number": "3114"
+    "name": "3114 - Numéro national de prévention du suicide",
+    "number": "3114",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/gp"
+   ],
+   "more": "https://findahelpline.com/countries/gp"
   },
   {
    "code": "GU",
@@ -1190,18 +1330,22 @@
     "number": "911"
    },
    "line": {
-    "name": null,
-    "number": "988"
+    "name": "988 Suicide & Crisis Lifeline",
+    "number": "988",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/gu"
+   ],
+   "more": "https://findahelpline.com/countries/gu"
   },
   {
    "code": "GT",
    "name": "Guatemala",
    "emergency": {
-    "number": "122"
+    "number": "122",
+    "note": "You can also call 125"
    },
    "line": {
     "name": null,
@@ -1209,7 +1353,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/gt"
   },
   {
    "code": "GG",
@@ -1219,12 +1364,15 @@
     "note": "You can also call 999"
    },
    "line": {
-    "name": null,
-    "number": "116 123"
+    "name": "Samaritans",
+    "number": "116 123",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/gg"
+   ],
+   "more": "https://findahelpline.com/countries/gg"
   },
   {
    "code": "GN",
@@ -1248,15 +1396,19 @@
    "code": "GY",
    "name": "Guyana",
    "emergency": {
-    "number": "913"
+    "number": "913",
+    "note": "You can also call 912"
    },
    "line": {
-    "name": null,
-    "number": "915"
+    "name": "The toll-free Suicide Prevention Helpline",
+    "number": "915",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/gy"
+   ],
+   "more": "https://findahelpline.com/countries/gy"
   },
   {
    "code": "HT",
@@ -1264,22 +1416,32 @@
    "emergency": {
     "number": "116"
    },
-   "line": null,
-   "from": []
+   "line": {
+    "name": "Asistans Psikolojik an Ijans",
+    "number": "2919 9000",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://findahelpline.com/countries/ht"
+   ],
+   "more": "https://findahelpline.com/countries/ht"
   },
   {
    "code": "HN",
    "name": "Honduras",
    "emergency": {
-    "number": "195"
+    "number": "911",
+    "note": "You can also call 195"
    },
    "line": {
-    "name": null,
+    "name": "Asociación Hondureña del Teléfono de la Esperanza",
     "number": "150"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/hn"
+   ],
+   "more": "https://findahelpline.com/countries/hn"
   },
   {
    "code": "HK",
@@ -1294,8 +1456,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.chp.gov.hk/en/features/48085.html"
-   ]
+    "https://www.chp.gov.hk/en/features/48085.html",
+    "https://findahelpline.com/countries/hk"
+   ],
+   "more": "https://findahelpline.com/countries/hk"
   },
   {
    "code": "HU",
@@ -1311,8 +1475,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://egeszsegvonal.gov.hu/maradj-egeszseges/lelki-egeszseg/lelkisegely/lelkisegely-szolgalatok.html"
-   ]
+    "https://egeszsegvonal.gov.hu/maradj-egeszseges/lelki-egeszseg/lelkisegely/lelkisegely-szolgalatok.html",
+    "https://findahelpline.com/countries/hu"
+   ],
+   "more": "https://findahelpline.com/countries/hu"
   },
   {
    "code": "IS",
@@ -1327,8 +1493,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.112.is/en/resources/heilsuvera"
-   ]
+    "https://www.112.is/en/resources/heilsuvera",
+    "https://findahelpline.com/countries/is"
+   ],
+   "more": "https://findahelpline.com/countries/is"
   },
   {
    "code": "IN",
@@ -1338,18 +1506,22 @@
    },
    "line": {
     "name": "Tele-MANAS",
-    "number": "14416"
+    "number": "14416",
+    "hours": "Open 24 hours"
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://telemanas.mohfw.gov.in/"
-   ]
+    "https://telemanas.mohfw.gov.in/",
+    "https://findahelpline.com/countries/in"
+   ],
+   "more": "https://findahelpline.com/countries/in"
   },
   {
    "code": "ID",
    "name": "Indonesia",
    "emergency": {
-    "number": "112"
+    "number": "112",
+    "note": "You can also call 119"
    },
    "line": {
     "name": "Healing119",
@@ -1359,8 +1531,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://kesprimkom.kemkes.go.id/konten/158/151/0/cegah-bunuh-diri-dukung-kesehatan-jiwa-kenali-layanan-healing119-id"
-   ]
+    "https://kesprimkom.kemkes.go.id/konten/158/151/0/cegah-bunuh-diri-dukung-kesehatan-jiwa-kenali-layanan-healing119-id",
+    "https://findahelpline.com/countries/id"
+   ],
+   "more": "https://findahelpline.com/countries/id"
   },
   {
    "code": "IR",
@@ -1369,12 +1543,14 @@
     "number": "115"
    },
    "line": {
-    "name": null,
+    "name": "خط ملی کمک به اعتیاد",
     "number": "1480"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ir"
+   ],
+   "more": "https://findahelpline.com/countries/ir"
   },
   {
    "code": "IQ",
@@ -1390,7 +1566,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/iq"
   },
   {
    "code": "IE",
@@ -1406,8 +1583,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www2.hse.ie/mental-health/services-support/"
-   ]
+    "https://www2.hse.ie/mental-health/services-support/",
+    "https://findahelpline.com/countries/ie"
+   ],
+   "more": "https://findahelpline.com/countries/ie"
   },
   {
    "code": "IM",
@@ -1417,12 +1596,14 @@
     "note": "You can also call 999"
    },
    "line": {
-    "name": null,
+    "name": "THT Direct Helpline",
     "number": "0808 802 1221"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/im"
+   ],
+   "more": "https://findahelpline.com/countries/im"
   },
   {
    "code": "IL",
@@ -1431,12 +1612,15 @@
     "number": "101"
    },
    "line": {
-    "name": null,
-    "number": "1201"
+    "name": "ער\"ן - עזרה ראשונה נפשית",
+    "number": "1201",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/il"
+   ],
+   "more": "https://findahelpline.com/countries/il"
   },
   {
    "code": "IT",
@@ -1450,8 +1634,10 @@
     "hours": "Open 9:00 to midnight"
    },
    "from": [
-    "https://findahelpline.com/organizations/telefono-amico-italia"
-   ]
+    "https://findahelpline.com/organizations/telefono-amico-italia",
+    "https://findahelpline.com/countries/it"
+   ],
+   "more": "https://findahelpline.com/countries/it"
   },
   {
    "code": "JM",
@@ -1460,12 +1646,15 @@
     "number": "110"
    },
    "line": {
-    "name": null,
-    "number": "(888) 639-5433"
+    "name": "Mental Health and Suicide Prevention Helpline",
+    "number": "(888) 639-5433",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/jm"
+   ],
+   "more": "https://findahelpline.com/countries/jm"
   },
   {
    "code": "JP",
@@ -1480,8 +1669,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
-   ]
+    "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html",
+    "https://findahelpline.com/countries/jp"
+   ],
+   "more": "https://findahelpline.com/countries/jp"
   },
   {
    "code": "JE",
@@ -1491,12 +1682,15 @@
     "note": "You can also call 999"
    },
    "line": {
-    "name": null,
-    "number": "116 123"
+    "name": "Samaritans",
+    "number": "116 123",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/je"
+   ],
+   "more": "https://findahelpline.com/countries/je"
   },
   {
    "code": "JO",
@@ -1505,18 +1699,22 @@
     "number": "911"
    },
    "line": {
-    "name": null,
-    "number": "079 544 0416"
+    "name": "JCPA Hotline",
+    "number": "079 544 0416",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/jo"
+   ],
+   "more": "https://findahelpline.com/countries/jo"
   },
   {
    "code": "KZ",
    "name": "Kazakhstan",
    "emergency": {
-    "number": "112"
+    "number": "112",
+    "note": "You can also call 103"
    },
    "line": {
     "name": null,
@@ -1524,7 +1722,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/kz"
   },
   {
    "code": "KE",
@@ -1540,37 +1739,45 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.messenger.com/help/103883219702654"
-   ]
+    "https://www.messenger.com/help/103883219702654",
+    "https://findahelpline.com/countries/ke"
+   ],
+   "more": "https://findahelpline.com/countries/ke"
   },
   {
    "code": "KI",
    "name": "Kiribati",
    "emergency": {
     "number": "100",
-    "note": "You can also call 999"
+    "note": "You can also call 999 or 194"
    },
    "line": {
-    "name": null,
-    "number": "189"
+    "name": "Kiribati Women and Children Support Centre",
+    "number": "189",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ki"
+   ],
+   "more": "https://findahelpline.com/countries/ki"
   },
   {
    "code": "XK",
    "name": "Kosovo",
    "emergency": {
-    "number": "194"
+    "number": "112",
+    "note": "You can also call 194"
    },
    "line": {
-    "name": null,
+    "name": "Linja e Jetës",
     "number": "0800 12345"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/xk"
+   ],
+   "more": "https://findahelpline.com/countries/xk"
   },
   {
    "code": "KW",
@@ -1579,12 +1786,14 @@
     "number": "112"
    },
    "line": {
-    "name": null,
+    "name": "خط مساعدة الطفل 147 / Child Helpline 147",
     "number": "147"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/kw"
+   ],
+   "more": "https://findahelpline.com/countries/kw"
   },
   {
    "code": "KG",
@@ -1593,26 +1802,32 @@
     "number": "112"
    },
    "line": {
-    "name": null,
-    "number": "111"
+    "name": "Горячая линия Лиги  защитников прав ребенка / Child's Rights  Defenders  League Hotline",
+    "number": "111",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/kg"
+   ],
+   "more": "https://findahelpline.com/countries/kg"
   },
   {
    "code": "LA",
    "name": "Laos",
    "emergency": {
-    "number": "195"
+    "number": "195",
+    "note": "You can also call 1195"
    },
    "line": {
-    "name": null,
+    "name": "Lao Women’s Union Counselling and Protection Centre",
     "number": "1362"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/la"
+   ],
+   "more": "https://findahelpline.com/countries/la"
   },
   {
    "code": "LV",
@@ -1627,8 +1842,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.vmnvd.gov.lv/en/toll-free-unified-crisis-line-116123"
-   ]
+    "https://www.vmnvd.gov.lv/en/toll-free-unified-crisis-line-116123",
+    "https://findahelpline.com/countries/lv"
+   ],
+   "more": "https://findahelpline.com/countries/lv"
   },
   {
    "code": "LB",
@@ -1637,12 +1854,15 @@
     "number": "140"
    },
    "line": {
-    "name": null,
-    "number": "1564"
+    "name": "Lifeline 1564, the National Emotional Support and Suicide Prevention Hotline, خط الحياة 1564، الخط الوطني الساخن للدعم النفسي و الوقاية من الانتحار",
+    "number": "1564",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/lb"
+   ],
+   "more": "https://findahelpline.com/countries/lb"
   },
   {
    "code": "LS",
@@ -1657,7 +1877,8 @@
    "code": "LR",
    "name": "Liberia",
    "emergency": {
-    "number": "911"
+    "number": "911",
+    "note": "You can also call 5888"
    },
    "line": {
     "name": null,
@@ -1665,7 +1886,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/lr"
   },
   {
    "code": "LY",
@@ -1680,15 +1902,19 @@
    "code": "LI",
    "name": "Liechtenstein",
    "emergency": {
-    "number": "144"
+    "number": "112",
+    "note": "You can also call 144"
    },
    "line": {
-    "name": null,
-    "number": "147"
+    "name": "147.ch",
+    "number": "147",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/li"
+   ],
+   "more": "https://findahelpline.com/countries/li"
   },
   {
    "code": "LT",
@@ -1703,8 +1929,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://pagalbasau.lt/pagalbos-linijos/"
-   ]
+    "https://pagalbasau.lt/pagalbos-linijos/",
+    "https://findahelpline.com/countries/lt"
+   ],
+   "more": "https://findahelpline.com/countries/lt"
   },
   {
    "code": "LU",
@@ -1718,8 +1946,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://santesecu.public.lu/fr/sujets/maladies-soins/sante-mentale/prevention-suicide.html"
-   ]
+    "https://santesecu.public.lu/fr/sujets/maladies-soins/sante-mentale/prevention-suicide.html",
+    "https://findahelpline.com/countries/lu"
+   ],
+   "more": "https://findahelpline.com/countries/lu"
   },
   {
    "code": "MO",
@@ -1734,17 +1964,21 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.gov.mo/zh-hant/news/1197670/"
-   ]
+    "https://www.gov.mo/zh-hant/news/1197670/",
+    "https://findahelpline.com/countries/mo"
+   ],
+   "more": "https://findahelpline.com/countries/mo"
   },
   {
    "code": "MG",
    "name": "Madagascar",
    "emergency": {
-    "number": "124"
+    "number": "124",
+    "note": "You can also call 117"
    },
    "line": null,
-   "from": []
+   "from": [],
+   "more": "https://findahelpline.com/countries/mg"
   },
   {
    "code": "MW",
@@ -1753,13 +1987,16 @@
     "number": "998"
    },
    "line": {
-    "name": null,
+    "name": "Lifeline Malawi/ANPPCAN Malawi Chapter",
     "number": "0999 399 765",
-    "note": "On TNM, call 885 400 502"
+    "note": "On TNM, call 885 400 502",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/mw"
+   ],
+   "more": "https://findahelpline.com/countries/mw"
   },
   {
    "code": "MY",
@@ -1773,8 +2010,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://sites.google.com/moh.gov.my/ncemh/talian-sokongan-psikososial"
-   ]
+    "https://sites.google.com/moh.gov.my/ncemh/talian-sokongan-psikososial",
+    "https://findahelpline.com/countries/my"
+   ],
+   "more": "https://findahelpline.com/countries/my"
   },
   {
    "code": "MV",
@@ -1783,12 +2022,15 @@
     "number": "911"
    },
    "line": {
-    "name": null,
-    "number": "1677"
+    "name": "National Mental Health Helpline",
+    "number": "1677",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/mv"
+   ],
+   "more": "https://findahelpline.com/countries/mv"
   },
   {
    "code": "ML",
@@ -1817,8 +2059,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://health.gov.mt/mental-health-helpline1579/"
-   ]
+    "https://health.gov.mt/mental-health-helpline1579/",
+    "https://findahelpline.com/countries/mt"
+   ],
+   "more": "https://findahelpline.com/countries/mt"
   },
   {
    "code": "MH",
@@ -1841,12 +2085,15 @@
     "number": "112"
    },
    "line": {
-    "name": null,
-    "number": "3114"
+    "name": "3114 - Numéro national de prévention du suicide",
+    "number": "3114",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/mq"
+   ],
+   "more": "https://findahelpline.com/countries/mq"
   },
   {
    "code": "MR",
@@ -1855,7 +2102,8 @@
     "number": "101"
    },
    "line": null,
-   "from": []
+   "from": [],
+   "more": "https://findahelpline.com/countries/mr"
   },
   {
    "code": "MU",
@@ -1864,12 +2112,14 @@
     "number": "114"
    },
    "line": {
-    "name": null,
+    "name": "Befrienders Mauritius",
     "number": "800 93 93"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/mu"
+   ],
+   "more": "https://findahelpline.com/countries/mu"
   },
   {
    "code": "YT",
@@ -1883,7 +2133,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/yt"
   },
   {
    "code": "MX",
@@ -1898,8 +2149,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.gob.mx/salud/conadic/acciones-y-programas/linea-de-la-vida"
-   ]
+    "https://www.gob.mx/salud/conadic/acciones-y-programas/linea-de-la-vida",
+    "https://findahelpline.com/countries/mx"
+   ],
+   "more": "https://findahelpline.com/countries/mx"
   },
   {
    "code": "FM",
@@ -1922,7 +2175,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/md"
   },
   {
    "code": "MC",
@@ -1932,26 +2186,33 @@
     "note": "You can also call 18"
    },
    "line": {
-    "name": null,
-    "number": "0800 91 90 10"
+    "name": "Numero vert pour les victimes de violences - Monaco",
+    "number": "0800 91 90 10",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/mc"
+   ],
+   "more": "https://findahelpline.com/countries/mc"
   },
   {
    "code": "MN",
    "name": "Mongolia",
    "emergency": {
-    "number": "105"
+    "number": "105",
+    "note": "You can also call 103"
    },
    "line": {
-    "name": null,
-    "number": "1800-2000"
+    "name": "Сэтгэцийн эрүүл мэндийн мэдээлэл өгөх утас 1800-2000",
+    "number": "1800-2000",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/mn"
+   ],
+   "more": "https://findahelpline.com/countries/mn"
   },
   {
    "code": "ME",
@@ -1961,12 +2222,14 @@
     "note": "You can also call 112"
    },
    "line": {
-    "name": null,
-    "number": "116 111"
+    "name": "SOS linija 1555",
+    "number": "1555",
+    "note": "Not open at night"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://findahelpline.com/countries/me"
+   ],
+   "more": "https://findahelpline.com/countries/me"
   },
   {
    "code": "MS",
@@ -1982,7 +2245,8 @@
    "code": "MA",
    "name": "Morocco",
    "emergency": {
-    "number": "15"
+    "number": "15",
+    "note": "You can also call 141"
    },
    "line": {
     "name": null,
@@ -1990,7 +2254,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/ma"
   },
   {
    "code": "MZ",
@@ -1999,7 +2264,8 @@
     "number": "117"
    },
    "line": null,
-   "from": []
+   "from": [],
+   "more": "https://findahelpline.com/countries/mz"
   },
   {
    "code": "MM",
@@ -2008,12 +2274,30 @@
     "number": "999"
    },
    "line": {
-    "name": null,
-    "number": "09 765 400 200"
+    "name": "We Are All Ears",
+    "number": "09 777 206 035",
+    "note": "Not open at night"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://findahelpline.com/countries/mm"
+   ],
+   "more": "https://findahelpline.com/countries/mm"
+  },
+  {
+   "code": "NA",
+   "name": "Namibia",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "LifeLine/ChildLine Namibia",
+    "number": "116",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://findahelpline.com/countries/na"
+   ],
+   "more": "https://findahelpline.com/countries/na"
   },
   {
    "code": "NR",
@@ -2022,12 +2306,15 @@
     "number": "111"
    },
    "line": {
-    "name": null,
-    "number": "249"
+    "name": "Child Protection Service",
+    "number": "249",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/nr"
+   ],
+   "more": "https://findahelpline.com/countries/nr"
   },
   {
    "code": "NP",
@@ -2042,8 +2329,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.therapyroute.com/article/helplines-suicide-hotlines-and-crisis-lines-from-around-the-world-by-therapyroute"
-   ]
+    "https://www.therapyroute.com/article/helplines-suicide-hotlines-and-crisis-lines-from-around-the-world-by-therapyroute",
+    "https://findahelpline.com/countries/np"
+   ],
+   "more": "https://findahelpline.com/countries/np"
   },
   {
    "code": "NL",
@@ -2058,22 +2347,27 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.rijksoverheid.nl/onderwerpen/suicidepreventie"
-   ]
+    "https://www.rijksoverheid.nl/onderwerpen/suicidepreventie",
+    "https://findahelpline.com/countries/nl"
+   ],
+   "more": "https://findahelpline.com/countries/nl"
   },
   {
    "code": "NC",
    "name": "New Caledonia",
    "emergency": {
-    "number": "112"
+    "number": "112",
+    "note": "You can also call 15"
    },
    "line": {
-    "name": null,
+    "name": "SOS écoute",
     "number": "05 30 30"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/nc"
+   ],
+   "more": "https://findahelpline.com/countries/nc"
   },
   {
    "code": "NZ",
@@ -2088,8 +2382,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.tewhatuora.govt.nz/health-services-and-programmes/mental-health"
-   ]
+    "https://www.tewhatuora.govt.nz/health-services-and-programmes/mental-health",
+    "https://findahelpline.com/countries/nz"
+   ],
+   "more": "https://findahelpline.com/countries/nz"
   },
   {
    "code": "NI",
@@ -2103,7 +2399,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/ni"
   },
   {
    "code": "NE",
@@ -2112,7 +2409,8 @@
     "number": "15"
    },
    "line": null,
-   "from": []
+   "from": [],
+   "more": "https://findahelpline.com/countries/ne"
   },
   {
    "code": "NG",
@@ -2121,12 +2419,14 @@
     "number": "112"
    },
    "line": {
-    "name": null,
+    "name": "SURPIN",
     "number": "0800 078 7746"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ng"
+   ],
+   "more": "https://findahelpline.com/countries/ng"
   },
   {
    "code": "NU",
@@ -2160,7 +2460,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/mk"
   },
   {
    "code": "MP",
@@ -2169,12 +2470,15 @@
     "number": "911"
    },
    "line": {
-    "name": null,
-    "number": "988"
+    "name": "988 Suicide & Crisis Lifeline",
+    "number": "988",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/mp"
+   ],
+   "more": "https://findahelpline.com/countries/mp"
   },
   {
    "code": "NO",
@@ -2189,8 +2493,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.helsenorge.no/en/psykisk-helse/help-if-you-are-struggling-with-mental-health/"
-   ]
+    "https://www.helsenorge.no/en/psykisk-helse/help-if-you-are-struggling-with-mental-health/",
+    "https://findahelpline.com/countries/no"
+   ],
+   "more": "https://findahelpline.com/countries/no"
   },
   {
    "code": "OM",
@@ -2199,12 +2505,14 @@
     "number": "9999"
    },
    "line": {
-    "name": null,
+    "name": "Helpline for Family Counseling Oman",
     "number": "800-77788"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/om"
+   ],
+   "more": "https://findahelpline.com/countries/om"
   },
   {
    "code": "PK",
@@ -2214,12 +2522,14 @@
     "note": "You can also call 1122"
    },
    "line": {
-    "name": null,
+    "name": "Rozan Counseling Helpline",
     "number": "0304 111 1741"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/pk"
+   ],
+   "more": "https://findahelpline.com/countries/pk"
   },
   {
    "code": "PW",
@@ -2242,12 +2552,15 @@
     "number": "101"
    },
    "line": {
-    "name": null,
-    "number": "164"
+    "name": "Sawa Remote Counseling Center - مركز سوا للإرشاد عن بعد",
+    "number": "164",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ps"
+   ],
+   "more": "https://findahelpline.com/countries/ps"
   },
   {
    "code": "PA",
@@ -2256,12 +2569,15 @@
     "number": "911"
    },
    "line": {
-    "name": null,
-    "number": "147"
+    "name": "Línea 147",
+    "number": "147",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/pa"
+   ],
+   "more": "https://findahelpline.com/countries/pa"
   },
   {
    "code": "PG",
@@ -2270,41 +2586,52 @@
     "number": "111"
    },
    "line": {
-    "name": null,
-    "number": "7147 1518"
+    "name": "Community First PNG Counselling Line",
+    "number": "7147 1518",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/pg"
+   ],
+   "more": "https://findahelpline.com/countries/pg"
   },
   {
    "code": "PY",
    "name": "Paraguay",
    "emergency": {
-    "number": "911"
+    "number": "911",
+    "note": "You can also call 141"
    },
    "line": {
-    "name": null,
-    "number": "155"
+    "name": "Línea 155 Te Escucha",
+    "number": "155",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/py"
+   ],
+   "more": "https://findahelpline.com/countries/py"
   },
   {
    "code": "PE",
    "name": "Peru",
    "emergency": {
-    "number": "911"
+    "number": "911",
+    "note": "You can also call 106"
    },
    "line": {
-    "name": null,
+    "name": "Línea 113 Salud",
     "number": "113",
-    "note": "Then choose option 5"
+    "note": "Then choose option 5",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/pe"
+   ],
+   "more": "https://findahelpline.com/countries/pe"
   },
   {
    "code": "PH",
@@ -2319,8 +2646,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://doh.gov.ph/NCMH-Crisis-Hotline"
-   ]
+    "https://doh.gov.ph/NCMH-Crisis-Hotline",
+    "https://findahelpline.com/countries/ph"
+   ],
+   "more": "https://findahelpline.com/countries/ph"
   },
   {
    "code": "PL",
@@ -2336,8 +2665,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.gov.pl/web/zdrowie/gdzie-uzyskac-pomoc-psychologiczna-i-psychiatryczna"
-   ]
+    "https://www.gov.pl/web/zdrowie/gdzie-uzyskac-pomoc-psychologiczna-i-psychiatryczna",
+    "https://findahelpline.com/countries/pl"
+   ],
+   "more": "https://findahelpline.com/countries/pl"
   },
   {
    "code": "PT",
@@ -2352,8 +2683,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.sns24.gov.pt/servico/linha-nacional-de-prevencao-do-suicidio/"
-   ]
+    "https://www.sns24.gov.pt/servico/linha-nacional-de-prevencao-do-suicidio/",
+    "https://findahelpline.com/countries/pt"
+   ],
+   "more": "https://findahelpline.com/countries/pt"
   },
   {
    "code": "PR",
@@ -2367,7 +2700,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/pr"
   },
   {
    "code": "QA",
@@ -2376,13 +2710,15 @@
     "number": "999"
    },
    "line": {
-    "name": null,
+    "name": "خط المساعدة الوطني للصحة النفسية",
     "number": "16000",
     "note": "Then choose option 4"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/qa"
+   ],
+   "more": "https://findahelpline.com/countries/qa"
   },
   {
    "code": "RO",
@@ -2391,12 +2727,15 @@
     "number": "112"
    },
    "line": {
-    "name": null,
-    "number": "0374 456 420"
+    "name": "DepreHUB",
+    "number": "0374 456 420",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ro"
+   ],
+   "more": "https://findahelpline.com/countries/ro"
   },
   {
    "code": "RU",
@@ -2406,12 +2745,15 @@
     "note": "You can also call 112"
    },
    "line": {
-    "name": null,
-    "number": "8 (495) 989-50-50"
+    "name": "the EMERCOM support line",
+    "number": "8 (495) 989-50-50",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ru"
+   ],
+   "more": "https://findahelpline.com/countries/ru"
   },
   {
    "code": "RW",
@@ -2425,7 +2767,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/rw"
   },
   {
    "code": "RE",
@@ -2434,18 +2777,22 @@
     "number": "112"
    },
    "line": {
-    "name": null,
-    "number": "3114"
+    "name": "3114 - Numéro national de prévention du suicide",
+    "number": "3114",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/re"
+   ],
+   "more": "https://findahelpline.com/countries/re"
   },
   {
    "code": "WS",
    "name": "Samoa",
    "emergency": {
-    "number": "999"
+    "number": "999",
+    "note": "You can also call 911"
    },
    "line": {
     "name": null,
@@ -2453,7 +2800,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/ws"
   },
   {
    "code": "SM",
@@ -2505,11 +2853,14 @@
    },
    "line": {
     "number": "0800 309 309",
-    "name": null
+    "name": "Национална СОС линија за превенцију самоубиства - National SOS line for suicide prevention",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/rs"
+   ],
+   "more": "https://findahelpline.com/countries/rs"
   },
   {
    "code": "SC",
@@ -2524,13 +2875,15 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/sc"
   },
   {
    "code": "SL",
    "name": "Sierra Leone",
    "emergency": {
-    "number": "999"
+    "number": "999",
+    "note": "You can also call 112"
    },
    "line": {
     "name": null,
@@ -2538,7 +2891,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/sl"
   },
   {
    "code": "SG",
@@ -2553,8 +2907,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.moh.gov.sg/seeking-healthcare/find-a-facility-or-service/mental-health-services/"
-   ]
+    "https://www.moh.gov.sg/seeking-healthcare/find-a-facility-or-service/mental-health-services/",
+    "https://findahelpline.com/countries/sg"
+   ],
+   "more": "https://findahelpline.com/countries/sg"
   },
   {
    "code": "SX",
@@ -2584,8 +2940,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.nlpdz.sk/sk/kontakty-podpory/"
-   ]
+    "https://www.nlpdz.sk/sk/kontakty-podpory/",
+    "https://findahelpline.com/countries/sk"
+   ],
+   "more": "https://findahelpline.com/countries/sk"
   },
   {
    "code": "SI",
@@ -2600,8 +2958,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://nijz.si/zivljenjski-slog/dusevno-zdravje/pomoc-v-dusevni-stiski/"
-   ]
+    "https://nijz.si/zivljenjski-slog/dusevno-zdravje/pomoc-v-dusevni-stiski/",
+    "https://findahelpline.com/countries/si"
+   ],
+   "more": "https://findahelpline.com/countries/si"
   },
   {
    "code": "SB",
@@ -2616,7 +2976,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/sb"
   },
   {
    "code": "SO",
@@ -2631,16 +2992,20 @@
    "code": "ZA",
    "name": "South Africa",
    "emergency": {
-    "number": "10 177"
+    "number": "112",
+    "note": "You can also call 10 177"
    },
    "line": {
     "name": "SADAG",
-    "number": "0800 567 567"
+    "number": "0800 567 567",
+    "hours": "Open 24 hours"
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://sunsetinafrica.co.ke/a-practical-guide-to-suicide-prevention-and-helplines-in-africa/"
-   ]
+    "https://sunsetinafrica.co.ke/a-practical-guide-to-suicide-prevention-and-helplines-in-africa/",
+    "https://findahelpline.com/countries/za"
+   ],
+   "more": "https://findahelpline.com/countries/za"
   },
   {
    "code": "GS",
@@ -2664,8 +3029,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://findahelpline.com/organizations/109"
-   ]
+    "https://findahelpline.com/organizations/109",
+    "https://findahelpline.com/countries/kr"
+   ],
+   "more": "https://findahelpline.com/countries/kr"
   },
   {
    "code": "SS",
@@ -2694,8 +3061,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.sanidad.gob.es/linea024/home.htm"
-   ]
+    "https://www.sanidad.gob.es/linea024/home.htm",
+    "https://findahelpline.com/countries/es"
+   ],
+   "more": "https://findahelpline.com/countries/es"
   },
   {
    "code": "LK",
@@ -2705,12 +3074,15 @@
    },
    "line": {
     "name": "the national mental health line",
-    "number": "1926"
+    "number": "1926",
+    "hours": "Open 24 hours"
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.therapyroute.com/article/helplines-suicide-hotlines-and-crisis-lines-from-around-the-world-by-therapyroute"
-   ]
+    "https://www.therapyroute.com/article/helplines-suicide-hotlines-and-crisis-lines-from-around-the-world-by-therapyroute",
+    "https://findahelpline.com/countries/lk"
+   ],
+   "more": "https://findahelpline.com/countries/lk"
   },
   {
    "code": "BL",
@@ -2757,12 +3129,15 @@
     "note": "You can also call 999"
    },
    "line": {
-    "name": null,
-    "number": "203"
+    "name": "Saint Lucia National Health Helpline, Mental, Social and Emotional Issues",
+    "number": "203",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/lc"
+   ],
+   "more": "https://findahelpline.com/countries/lc"
   },
   {
    "code": "MF",
@@ -2848,8 +3223,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.folkhalsomyndigheten.se/the-public-health-agency-of-sweden/living-conditions-and-lifestyle/mental-health/suicide-prevention/"
-   ]
+    "https://www.folkhalsomyndigheten.se/the-public-health-agency-of-sweden/living-conditions-and-lifestyle/mental-health/suicide-prevention/",
+    "https://findahelpline.com/countries/se"
+   ],
+   "more": "https://findahelpline.com/countries/se"
   },
   {
    "code": "CH",
@@ -2864,8 +3241,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.bag.admin.ch/en/action-plan-on-suicide-prevention"
-   ]
+    "https://www.bag.admin.ch/en/action-plan-on-suicide-prevention",
+    "https://findahelpline.com/countries/ch"
+   ],
+   "more": "https://findahelpline.com/countries/ch"
   },
   {
    "code": "SY",
@@ -2908,8 +3287,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://dep.mohw.gov.tw/DOMHAOH/cp-4906-54077-107.html"
-   ]
+    "https://dep.mohw.gov.tw/DOMHAOH/cp-4906-54077-107.html",
+    "https://findahelpline.com/countries/tw"
+   ],
+   "more": "https://findahelpline.com/countries/tw"
   },
   {
    "code": "TJ",
@@ -2932,12 +3313,15 @@
     "number": "114"
    },
    "line": {
-    "name": null,
-    "number": "199"
+    "name": "199 Afya Call Center",
+    "number": "199",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/tz"
+   ],
+   "more": "https://findahelpline.com/countries/tz"
   },
   {
    "code": "TH",
@@ -2952,22 +3336,28 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.dmh.go.th"
-   ]
+    "https://www.dmh.go.th",
+    "https://findahelpline.com/countries/th"
+   ],
+   "more": "https://findahelpline.com/countries/th"
   },
   {
    "code": "TL",
    "name": "Timor-Leste",
    "emergency": {
-    "number": "112"
+    "number": "112",
+    "note": "You can also call 110"
    },
    "line": {
-    "name": null,
-    "number": "7725 4597"
+    "name": "Fatin Hakmatek Helpline",
+    "number": "7725 4597",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/tl"
+   ],
+   "more": "https://findahelpline.com/countries/tl"
   },
   {
    "code": "TG",
@@ -2981,7 +3371,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/tg"
   },
   {
    "code": "TK",
@@ -3004,7 +3395,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/to"
   },
   {
    "code": "TT",
@@ -3013,12 +3405,15 @@
     "number": "811"
    },
    "line": {
-    "name": null,
-    "number": "800-5588"
+    "name": "Lifeline",
+    "number": "800-5588",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/tt"
+   ],
+   "more": "https://findahelpline.com/countries/tt"
   },
   {
    "code": "TA",
@@ -3041,13 +3436,15 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/tn"
   },
   {
    "code": "TM",
    "name": "Turkmenistan",
    "emergency": {
-    "number": "03"
+    "number": "03",
+    "note": "You can also call 003"
    },
    "line": {
     "name": null,
@@ -3055,7 +3452,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/tm"
   },
   {
    "code": "TC",
@@ -3088,7 +3486,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/tr"
   },
   {
    "code": "VI",
@@ -3097,12 +3496,15 @@
     "number": "911"
    },
    "line": {
-    "name": null,
-    "number": "988"
+    "name": "988 Suicide & Crisis Lifeline",
+    "number": "988",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/vi"
+   ],
+   "more": "https://findahelpline.com/countries/vi"
   },
   {
    "code": "UG",
@@ -3116,13 +3518,15 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/ug"
   },
   {
    "code": "UA",
    "name": "Ukraine",
    "emergency": {
-    "number": "103"
+    "number": "112",
+    "note": "You can also call 103"
    },
    "line": {
     "name": null,
@@ -3130,7 +3534,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/ua"
   },
   {
    "code": "AE",
@@ -3144,7 +3549,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/ae"
   },
   {
    "code": "GB",
@@ -3160,8 +3566,10 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.nhs.uk/mental-health/advice-for-life-situations-and-events/where-to-get-urgent-help-for-mental-health/"
-   ]
+    "https://www.nhs.uk/mental-health/advice-for-life-situations-and-events/where-to-get-urgent-help-for-mental-health/",
+    "https://findahelpline.com/countries/gb"
+   ],
+   "more": "https://findahelpline.com/countries/gb"
   },
   {
    "code": "US",
@@ -3176,22 +3584,29 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
-    "https://www.samhsa.gov/find-help/988"
-   ]
+    "https://www.samhsa.gov/find-help/988",
+    "https://findahelpline.com/countries/us"
+   ],
+   "more": "https://findahelpline.com/countries/us"
   },
   {
    "code": "UY",
    "name": "Uruguay",
    "emergency": {
-    "number": "911"
+    "number": "911",
+    "note": "You can also call 105"
    },
    "line": {
-    "name": null,
-    "number": "0800 0767"
+    "name": "the suicide prevention line",
+    "number": "0800 0767",
+    "note": "Or *0767 from a mobile",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/uy"
+   ],
+   "more": "https://findahelpline.com/countries/uy"
   },
   {
    "code": "UZ",
@@ -3220,7 +3635,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/vu"
   },
   {
    "code": "VA",
@@ -3244,12 +3660,14 @@
     "note": "You can also call 171"
    },
    "line": {
-    "name": null,
+    "name": "Línea de Ayuda Psicológica",
     "number": "0424-290-7338"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ve"
+   ],
+   "more": "https://findahelpline.com/countries/ve"
   },
   {
    "code": "VN",
@@ -3264,8 +3682,10 @@
    },
    "from": [
     "https://befrienders.org/?p=7722",
-    "https://vietnamnews.vn/society/1717892/the-lifesaving-power-of-a-phone-call.html"
-   ]
+    "https://vietnamnews.vn/society/1717892/the-lifesaving-power-of-a-phone-call.html",
+    "https://findahelpline.com/countries/vn"
+   ],
+   "more": "https://findahelpline.com/countries/vn"
   },
   {
    "code": "WF",
@@ -3292,32 +3712,38 @@
     "number": "191"
    },
    "line": {
-    "name": null,
+    "name": "الخط المجاني للدعم النفسي عن بعد",
     "number": "8000202"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/countries/ye"
+   ],
+   "more": "https://findahelpline.com/countries/ye"
   },
   {
    "code": "ZM",
    "name": "Zambia",
    "emergency": {
-    "number": "999"
+    "number": "999",
+    "note": "You can also call 991"
    },
    "line": {
-    "name": null,
-    "number": "096 026 4040"
+    "name": "Lifeline Zambia",
+    "number": "933",
+    "hours": "Open 24 hours"
    },
    "from": [
-    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+    "https://findahelpline.com/countries/zm"
+   ],
+   "more": "https://findahelpline.com/countries/zm"
   },
   {
    "code": "ZW",
    "name": "Zimbabwe",
    "emergency": {
-    "number": "999"
+    "number": "999",
+    "note": "You can also call 994"
    },
    "line": {
     "name": null,
@@ -3325,7 +3751,8 @@
    },
    "from": [
     "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
-   ]
+   ],
+   "more": "https://findahelpline.com/countries/zw"
   },
   {
    "code": "AX",
