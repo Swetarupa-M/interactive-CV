@@ -36,16 +36,16 @@ export const blockers: Reply[] = [
   { id: "perfect", label: "I'm worried I'll get it wrong", mood: "overwhelm",
     say: ["That worry makes complete sense. It's trying to protect you.", "It makes sense to worry about that."],
     next: ["Let it be dishevelled for now. You can titivate it later.", "A rough first try is enough. You can fix it later."] },
-  { id: "fog", label: "My brain won't cooperate", mood: "neurodivergent-affirming",
+  { id: "fog", label: "I can't focus today", mood: "neurodivergent-affirming",
     say: ["Some days the brain is recalcitrant and everything is a bit of a cacophony. That's real.", "Some days your brain won't cooperate. That's real."],
     next: ["Try something very small, or take a proper break first.", "Try something very small, or take a break first."] },
 ];
 
 export const reasons: Reply[] = [
-  { id: "life", label: "Life happened", mood: "small-wins",
+  { id: "life", label: "Something else came up", mood: "small-wins",
     say: ["That makes sense. Life has its vicissitudes, its ups and downs, and they don't check the calendar first.", "That makes sense. Things come up."],
     next: ["Which part still matters now? Keep that piece, leave some empty space around it, and let any superfluity go.", "Which part still matters? Keep that part. Let the rest go."] },
-  { id: "much", label: "It was too much", mood: "overwhelm",
+  { id: "much", label: "It was too much work", mood: "overwhelm",
     say: ["That makes complete sense. Being inundated says something about the load, not about you.", "That makes sense. It was a lot of work. That is not about you."],
     next: ["Next time, try whittling the plan down to its first 10 minutes. If someone is waiting, asking for more time is a fair step.", "Next time, plan only the first 10 minutes. You can ask for more time."] },
   { id: "unwell", label: "I wasn't feeling well", mood: "rest",

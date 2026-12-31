@@ -62,9 +62,9 @@ const initial = {
 };
 
 export const startingPoints: Array<{ label: string; about: string; settings: Partial<Settings> }> = [
-  { label: "ADHD", about: "25 minutes, sound and movement on", settings: { minutes: 25, motion: "gentle", sound: "chimes", showTime: true, bodyCheckIn: false, holdBass: true } },
-  { label: "Autism", about: "45 minutes, still and quiet, plain words", settings: { minutes: 45, motion: "still", sound: "none", chimes: false, plainWords: true, lettering: "simple", holdBass: false, catVariety: false } },
-  { label: "Anxiety", about: "15 minutes, no clock, a breath first", settings: { minutes: 15, showTime: false, bodyCheckIn: true, sound: "waves" } },
+  { label: "ADHD", about: "25 minutes, soft chimes, movement on", settings: { minutes: 25, motion: "gentle", sound: "chimes", showTime: true, bodyCheckIn: false, holdBass: true } },
+  { label: "Autism", about: "45 minutes, no movement, no sound, plain words", settings: { minutes: 45, motion: "still", sound: "none", chimes: false, plainWords: true, lettering: "simple", holdBass: false, catVariety: false } },
+  { label: "Anxiety", about: "15 minutes, clock hidden, a slow breath first", settings: { minutes: 15, showTime: false, bodyCheckIn: true, sound: "waves" } },
 ];
 
 interface Haven {

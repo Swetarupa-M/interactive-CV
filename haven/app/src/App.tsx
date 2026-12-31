@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Contours, Scene, Vine, type SceneId } from "./Scene";
+import { Flow } from "./Flow";
+import { Scene, Vine, type SceneId } from "./Scene";
 import { useHold } from "./hold";
 import { pickQuote, type Quote } from "./quotes";
 import { chime, playSound, setVolume, sleepAfter, sounds, type SoundId } from "./sound";
@@ -76,49 +77,49 @@ function Home() {
 
   if (session) {
     return (
-      <Page title="Your session is still here" back={false}>
+      <Page title="You have a task in progress" back={false}>
         <p className="lead">{session.task}</p>
-        <button className="primary" onClick={() => go("session")}>Go back to it</button>
+        <button className="primary" onClick={() => go("session")}>Go back to this task</button>
       </Page>
     );
   }
 
   const start = () => {
-    begin(task.trim() || "Just showing up", minutes);
+    begin(task.trim() || "One small thing", minutes);
     if (settings.chimes) chime("begin");
     play(settings.sound);
     go("session");
   };
 
   return (
-    <Page title="What's your one thing?" back={false}>
+    <Page title="What do you want to do first?" back={false}>
       <p className="lead">
-        {say("Even an incipient plan, one that's only just forming, is a plan.", "Pick one thing. Small is fine.")}
+        {say("It can be small. Even an incipient plan, one that's only just forming, is a plan.", "Pick one thing. It can be small.")}
       </p>
       {settings.bodyCheckIn && (
         <p className="note">
-          First, how does your body feel? <button className="link" onClick={() => go("breathe")}>Take a slow breath</button>
+          Feeling tense? <button className="link" onClick={() => go("breathe")}>Take a slow breath first</button>
         </p>
       )}
       <form onSubmit={(e) => { e.preventDefault(); start(); }}>
         <label className="field">
-          <span>One thing, or leave it blank</span>
+          <span>Type one task, or leave it empty</span>
           <input value={task} maxLength={120} onChange={(e) => setTask(e.target.value)} placeholder="Reply to one email" />
         </label>
         <Choices
-          legend="For how long?"
+          legend="How long do you want to work on it?"
           value={minutes}
-          options={[5, 15, 25, 45, 0].map((m) => ({ value: m, label: m ? `${m} min` : "Open" }))}
+          options={[5, 15, 25, 45, 0].map((m) => ({ value: m, label: m ? `${m} min` : "No limit" }))}
           onChange={setMinutes}
         />
-        <button className="primary">Begin gently</button>
+        <button className="primary">{minutes ? `Start ${minutes} minutes` : "Start with no time limit"}</button>
       </form>
       <nav className="doors" aria-label="Other ways Haven can help">
-        <button onClick={() => go("stuck")}>I'm stuck</button>
-        <button onClick={() => go("slipped")}>A plan slipped</button>
-        <button onClick={() => go("pile")}>{pile.length ? `My pile (${pile.length})` : "Too many things"}</button>
-        <button onClick={() => go("breathe")}>Breathe</button>
-        <button className="wide" onClick={() => go("rest")}>Wind down or sleep</button>
+        <button onClick={() => go("stuck")}>I can't get started</button>
+        <button onClick={() => go("slipped")}>I missed a plan</button>
+        <button onClick={() => go("pile")}>{pile.length ? `My list (${pile.length})` : "I have too much to do"}</button>
+        <button onClick={() => go("breathe")}>Help me breathe slowly</button>
+        <button className="wide" onClick={() => go("rest")}>Play sounds to help me sleep</button>
       </nav>
     </Page>
   );
@@ -188,16 +189,16 @@ function SessionView() {
   }, [complete, settings.chimes]);
 
   if (!session) {
-    return <Page title="No session right now"><p className="lead">That's okay. Begin one whenever you like.</p></Page>;
+    return <Page title="Nothing is running"><p className="lead">Go back home to start a task.</p></Page>;
   }
 
   const left = Math.ceil((total - spent) / 60_000);
   const status = complete
-    ? "That's the time you picked. Stopping and carrying on are both good."
+    ? "Your time is up. You can stop here or keep going."
     : !running
-      ? "Paused. No rush."
+      ? "Paused. Press Continue when you're ready."
       : !settings.showTime
-        ? say("I'll be here, quiet and demure.", "I'll be here quietly.")
+        ? say("The clock is hidden. I'll be here, quiet and demure.", "The clock is hidden.")
         : total ? `About ${left} min left` : `${Math.floor(spent / 60_000)} min so far`;
 
   return (
@@ -208,14 +209,14 @@ function SessionView() {
         {complete ? (
           <button onClick={keepGoing}>Keep going</button>
         ) : running ? (
-          <button onClick={() => { pause(); play("none"); }}>Need a moment</button>
+          <button onClick={() => { pause(); play("none"); }}>Pause</button>
         ) : (
           <button onClick={() => { resume(); play(settings.sound); }}>Continue</button>
         )}
-        <button className="primary" onClick={() => { end(); play("none"); go("finish"); }}>I'm done for now</button>
+        <button className="primary" onClick={() => { end(); play("none"); go("finish"); }}>Finish</button>
       </div>
       <details>
-        <summary>Sound</summary>
+        <summary>Change the sound</summary>
         <SoundPicker />
       </details>
     </Page>
@@ -256,7 +257,7 @@ function Pile() {
 
   if (cleared) {
     return (
-      <Page key="clear" title="The pile is clear">
+      <Page key="clear" title="Your list is finished">
         <p className="lead">{say("You've earned some craic: good company, good chat, a bit of fun.", "Go and do something fun.")}</p>
         <QuoteBlock quote={cleared.quote} />
       </Page>
@@ -264,14 +265,14 @@ function Pile() {
   }
   if (pile.length === 0) {
     return (
-      <Page key="empty" title="Put it all down here">
+      <Page key="empty" title="Write down everything you need to do">
         <p className="lead">{say("Big things, humdrum minutiae, all of it. I'll show you one at a time.", "List anything. I'll show you one at a time.")}</p>
         <form onSubmit={(e) => { e.preventDefault(); setPile(text.split("\n").map((s) => s.trim()).filter(Boolean)); }}>
           <label className="field">
-            <span>One on each line</span>
+            <span>Put each task on its own line</span>
             <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} />
           </label>
-          <button className="primary" disabled={!text.trim()}>Show me one</button>
+          <button className="primary" disabled={!text.trim()}>Show me the first one</button>
         </form>
       </Page>
     );
@@ -287,8 +288,8 @@ function Pile() {
       <div className="answers">
         <button className="primary" onClick={() => { begin(first, 5); play(settings.sound); go("session"); }}>Try it for 5 minutes</button>
         <button onClick={finish}>It's done</button>
-        {rest.length > 0 && <button onClick={() => setPile([...rest, first])}>Not this one now</button>}
-        <button onClick={finish}>Let it go</button>
+        {rest.length > 0 && <button onClick={() => setPile([...rest, first])}>Show me a different one</button>}
+        <button onClick={finish}>Remove it from my list</button>
       </div>
     </Page>
   );
@@ -303,7 +304,7 @@ function Breathe() {
     return () => clearTimeout(t);
   }, [out]);
   return (
-    <Page title="Breathe with me">
+    <Page title="Breathe with the circle">
       <div className={`breath ${out ? "out" : "in"}${spot ? " held" : ""}`}>
         <svg viewBox="-100 -100 200 200" aria-hidden="true">
           {Array.from({ length: 18 }, (_, i) => <ellipse key={i} rx="96" ry="58" transform={`rotate(${i * 10})`} />)}
@@ -311,8 +312,8 @@ function Breathe() {
         <span>{out ? "Out" : "In"}</span>
         {holdBass && <button className="hold" aria-label="Press and hold for a deep, soft hum" {...handlers} />}
       </div>
-      <p className="lead center">In for four, out for six. Stop whenever you like.</p>
-      {holdBass && <p className="center">Press and hold the circle for a low hum.</p>}
+      <p className="lead center">Breathe in for 4 seconds, then out for 6. Stop whenever you like.</p>
+      {holdBass && <p className="center">Press and hold the circle to hear a low hum.</p>}
     </Page>
   );
 }
@@ -342,7 +343,7 @@ function Rest() {
 
   if (on) {
     return (
-      <Page key="on" title="Nothing left to do" back={false}>
+      <Page key="on" title="Sleep well" back={false}>
         <p className="lead">
           {sounds.find((s) => s.id === sleepSound)?.label}{sleepMinutes ? `, fading out over ${sleepMinutes} minutes.` : ", until you stop it."}
         </p>
@@ -352,18 +353,18 @@ function Rest() {
     );
   }
   return (
-    <Page key="off" title="Wind down">
-      <p className="lead">Pick a sound. The screen dims, and the sound fades away by itself.</p>
+    <Page key="off" title="Sounds to help you sleep">
+      <p className="lead">Pick a sound and press play. The screen goes dark and the sound fades out by itself.</p>
       <Choices legend="Sound" value={sleepSound} onChange={(id) => set({ sleepSound: id })}
         options={sounds.filter((s) => s.sleep).map((s) => ({ value: s.id, label: s.label, about: s.about }))} />
-      <Choices legend="Fade out after" value={sleepMinutes} onChange={(m) => set({ sleepMinutes: m })}
+      <Choices legend="Stop playing after" value={sleepMinutes} onChange={(m) => set({ sleepMinutes: m })}
         options={[15, 30, 60, 0].map((m) => ({ value: m, label: m ? `${m} min` : "Keep playing" }))} />
       <label className="field range">
         <span>Volume</span>
         <input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(e) => set({ volume: +e.target.value })} />
       </label>
       {problem && <p className="note" role="status">That sound isn't available just now. The others still work.</p>}
-      <button className="primary" onClick={() => void start(sleepSound, sleepMinutes)}>Begin</button>
+      <button className="primary" onClick={() => void start(sleepSound, sleepMinutes)}>Play {sounds.find((s) => s.id === sleepSound)?.label.toLowerCase()}</button>
     </Page>
   );
 }
@@ -387,10 +388,11 @@ function SettingsView() {
     setLove("");
   };
   return (
-    <Page title="Make it yours">
+    <Page title="How would it look if it was your app?">
+      <p className="lead">Change the words, colours, cats, movement and sounds. Your choices save by themselves.</p>
       <section>
-        <h2>A starting point</h2>
-        <p>Each one changes a few settings below. Adjust anything after.</p>
+        <h2>Quick setups</h2>
+        <p>Tap one to change several settings at once. You can still change each one below.</p>
         <div className="answers">
           {startingPoints.map((p) => (
             <button key={p.label} onClick={() => set(p.settings)}>{p.label}<small>{p.about}</small></button>
@@ -399,10 +401,10 @@ function SettingsView() {
       </section>
       <section>
         <h2>Words</h2>
-        <Toggle label="Plain words" about="Short sentences, everyday language" on={settings.plainWords} onChange={(plainWords) => set({ plainWords })} />
-        <Toggle label="Quotes" about="From writers, filmmakers, cricketers and more" on={settings.quotes} onChange={(quotes) => set({ quotes })} />
+        <Toggle label="Plain words" about="Use short sentences and everyday language" on={settings.plainWords} onChange={(plainWords) => set({ plainWords })} />
+        <Toggle label="Show quotes" about="From writers, filmmakers, cricketers and more" on={settings.quotes} onChange={(quotes) => set({ quotes })} />
         <form className="field" onSubmit={(e) => { e.preventDefault(); add(); }}>
-          <label htmlFor="love">Whose words do you love?</label>
+          <label htmlFor="love">Whose quotes would you like to see more of?</label>
           <div className="row">
             <input id="love" value={love} maxLength={60} onChange={(e) => setLove(e.target.value)} placeholder="Rilke, Tendulkar, Miyazaki" />
             <button>Add</button>
@@ -415,34 +417,37 @@ function SettingsView() {
         </div>
       </section>
       <section>
-        <h2>Look and movement</h2>
-        <Choices<Theme> legend="Theme" value={settings.theme} onChange={(theme) => set({ theme })}
-          options={[{ value: "cozy", label: "Cozy" }, { value: "minimal", label: "Minimal" }, { value: "warmDark", label: "Warm dark" }]} />
-        <Toggle label="A different cat each time" about="Turn off to keep the same cat on each screen" on={settings.catVariety} onChange={(catVariety) => set({ catVariety })} />
-        <Choices legend="Lettering" value={settings.lettering} onChange={(lettering) => set({ lettering })}
-          options={[{ value: "display", label: "Expressive" }, { value: "simple", label: "Simple" }]} />
+        <h2>Colours, cats and movement</h2>
+        <Choices<Theme> legend="Colours" value={settings.theme} onChange={(theme) => set({ theme })}
+          options={[{ value: "cozy", label: "Green and warm" }, { value: "minimal", label: "Pale and quiet" }, { value: "warmDark", label: "Dark" }]} />
+        <Toggle label="Show a different cat each time" about="Turn off to keep the same cat on each screen" on={settings.catVariety} onChange={(catVariety) => set({ catVariety })} />
+        <Choices legend="Heading style" value={settings.lettering} onChange={(lettering) => set({ lettering })}
+          options={[{ value: "display", label: "Decorative" }, { value: "simple", label: "Simple" }]} />
         <Choices legend="Movement" value={settings.motion} onChange={(motion) => set({ motion })}
-          options={[{ value: "device", label: "Match my device" }, { value: "gentle", label: "Gentle" }, { value: "still", label: "Still" }]} />
+          options={[{ value: "device", label: "Same as my device" }, { value: "gentle", label: "On" }, { value: "still", label: "Off" }]} />
+        {settings.motion === "device" && matchMedia("(prefers-reduced-motion: reduce)").matches && (
+          <p className="note">Your device is set to reduce movement, so nothing moves here. Choose On to see the pictures move.</p>
+        )}
       </section>
       <section>
         <h2>Sound</h2>
         <SoundPicker />
-        <Toggle label="Press and hold bass" about="Hold the picture for a deep, soft note. Slide sideways to change it." on={settings.holdBass} onChange={(holdBass) => set({ holdBass })} />
-        <Toggle label="Start and finish chimes" on={settings.chimes} onChange={(chimes) => { set({ chimes }); if (chimes) chime("begin"); }} />
+        <Toggle label="Deep note when I press the picture" about="Press and hold to hear it. Slide sideways to change it." on={settings.holdBass} onChange={(holdBass) => set({ holdBass })} />
+        <Toggle label="Play a chime when I start and finish" on={settings.chimes} onChange={(chimes) => { set({ chimes }); if (chimes) chime("begin"); }} />
       </section>
       <section>
-        <h2>Sessions</h2>
-        <Choices legend="Usual length" value={settings.minutes} onChange={(minutes) => set({ minutes })}
-          options={[5, 15, 25, 45, 0].map((m) => ({ value: m, label: m ? `${m} min` : "Open" }))} />
-        <Toggle label="Show the time" on={settings.showTime} onChange={(showTime) => set({ showTime })} />
-        <Toggle label="Offer a breath before I begin" on={settings.bodyCheckIn} onChange={(bodyCheckIn) => set({ bodyCheckIn })} />
+        <h2>Timer</h2>
+        <Choices legend="Usual time for a task" value={settings.minutes} onChange={(minutes) => set({ minutes })}
+          options={[5, 15, 25, 45, 0].map((m) => ({ value: m, label: m ? `${m} min` : "No limit" }))} />
+        <Toggle label="Show how much time is left" on={settings.showTime} onChange={(showTime) => set({ showTime })} />
+        <Toggle label="Suggest a slow breath before I start" on={settings.bodyCheckIn} onChange={(bodyCheckIn) => set({ bodyCheckIn })} />
       </section>
       <section>
         <h2>Privacy</h2>
         <p>Everything stays on this device. Haven has no account and sends nothing anywhere.</p>
         {asking ? (
           <div className="row">
-            <button onClick={() => setAsking(false)}>Keep it</button>
+            <button onClick={() => setAsking(false)}>No, keep it</button>
             <button onClick={() => { playSound("none"); forgetEverything(); go("home"); }}>Yes, delete my data</button>
           </div>
         ) : (
@@ -478,27 +483,27 @@ export function App() {
 
   return (
     <div className="app">
-      <Contours />
+      <Flow id="page" className="contours" />
       <aside>
         <header>
           <button className="logo" onClick={() => go("home")}>Haven</button>
-          {view !== "yours" && <button className="link" onClick={() => go("yours")}>Make it yours</button>}
+          {view !== "yours" && <button className="link" onClick={() => go("yours")}>How would your app look?</button>}
         </header>
-        <Scene key={view} id={SCENES[view]} />
+        <Scene id={SCENES[view]} view={view} />
       </aside>
       {view === "home" && <Home />}
       {view === "session" && <SessionView />}
       {view === "finish" && (
-        <Ask key="finish" title="How did that feel?" lead="Every answer is a good answer." options={feelings}
-          after={<button className="primary" onClick={() => go("home")}>All done</button>} />
+        <Ask key="finish" title="How did that go?" lead="There's no wrong answer." options={feelings}
+          after={<button className="primary" onClick={() => go("home")}>Back to the start</button>} />
       )}
       {view === "stuck" && (
-        <Ask key="stuck" title="What's in the way?" lead="Being stuck is information. Pick the closest one." options={blockers}
-          after={<button className="primary" onClick={() => go("home")}>Try one small thing</button>} />
+        <Ask key="stuck" title="What's stopping you?" lead="Pick the closest one. You'll get one small step to try." options={blockers}
+          after={<button className="primary" onClick={() => go("home")}>Choose a small task</button>} />
       )}
       {view === "slipped" && (
-        <Ask key="slipped" title="What got in the way?" lead="Some things didn't go to plan. That's okay." options={reasons}
-          after={<div className="row"><button onClick={() => go("breathe")}>Take a breath</button><button className="primary" onClick={() => go("home")}>One small piece</button></div>} />
+        <Ask key="slipped" title="What happened?" lead="Missing a plan is okay. Pick the closest one, and we'll make the next plan easier." options={reasons}
+          after={<div className="row"><button onClick={() => go("breathe")}>Breathe first</button><button className="primary" onClick={() => go("home")}>Plan something smaller</button></div>} />
       )}
       {view === "pile" && <Pile />}
       {view === "breathe" && <Breathe />}

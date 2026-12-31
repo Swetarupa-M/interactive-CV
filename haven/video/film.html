@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Haven film</title>
+<style>
+@font-face { font-family: Fraunces; src: url(../app/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; background: #1d1714; font-family: Fraunces, serif;
+  --line: #cdbf9f; --olive: #9ca653; }
+.scene, .band { position: absolute; inset: 0; overflow: hidden; }
+.scene > canvas.bg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.dark { --marble: #44521f; --marble-1: #313c17; --marble-2: #55632d; --marble-3: #4b5a35; --vein: #93a261; --oxblood: #5b191d; color: #f7efdd; }
+.light { color: #1d1714; }
+.words { position: absolute; top: 0; height: 1080px; display: flex; flex-direction: column; justify-content: center; gap: 0.42em; font-weight: 600; line-height: 1.16; letter-spacing: -0.015em; }
+.words p { display: flex; flex-wrap: wrap; column-gap: 0.25em; }
+.words span { display: inline-block; }
+.phone { position: absolute; top: 74px; width: 458px; height: 922px; padding: 14px; border-radius: 62px; background: #1d1714; box-shadow: 0 50px 90px -30px rgb(20 10 5 / 0.55), 0 0 0 2px rgb(255 250 240 / 0.14); }
+.phone canvas { display: block; width: 430px; height: 882px; border-radius: 48px; }
+.cat { position: absolute; }
+.cat img { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style><body></body><script src="film.js"></script>

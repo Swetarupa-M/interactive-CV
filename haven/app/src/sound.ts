@@ -5,7 +5,7 @@ export type SoundId = "none" | FileId | "rain" | "waves" | "pink" | "brown" | "c
 interface Sound { id: SoundId; label: string; about: string; sleep?: boolean }
 
 export const sounds: Sound[] = [
-  { id: "none", label: "Quiet", about: "No sound" },
+  { id: "none", label: "No sound", about: "Silent" },
   { id: "purr", label: "Cat purr", about: "Low and close", sleep: true },
   { id: "whales", label: "Whale song", about: "Slow, deep and far away", sleep: true },
   { id: "waves", label: "Slow waves", about: "In and out", sleep: true },

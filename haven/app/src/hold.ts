@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { bassMove, bassStart, bassStop } from "./sound";
+import { touch } from "./Flow";
 import { useHaven } from "./store";
 
 const isHoldKey = (e: KeyboardEvent) => e.key === " " || e.key === "Enter";
@@ -13,12 +14,14 @@ export function useHold() {
   const start = (x: number, y: number) => {
     holding.current = true;
     setSpot({ x, y });
+    Object.assign(touch, { x, y, held: true });
     bassStart(x);
   };
   const stop = () => {
     if (!holding.current) return;
     holding.current = false;
     setSpot(null);
+    touch.held = false;
     bassStop();
     set({ foundBass: true });
   };
@@ -33,6 +36,7 @@ export function useHold() {
     document.addEventListener("visibilitychange", hide);
     return () => {
       document.removeEventListener("visibilitychange", hide);
+      touch.held = false;
       if (holding.current) bassStop();
     };
   }, []);
@@ -46,7 +50,11 @@ export function useHold() {
         start(...place(e));
       },
       onPointerMove: (e: PointerEvent) => {
-        if (holding.current && e.isPrimary) bassMove(place(e)[0]);
+        if (!holding.current || !e.isPrimary) return;
+        const [x, y] = place(e);
+        setSpot({ x, y });
+        Object.assign(touch, { x, y });
+        bassMove(x);
       },
       onPointerUp: stop,
       onPointerCancel: stop,
