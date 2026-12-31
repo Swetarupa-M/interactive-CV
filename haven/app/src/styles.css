@@ -199,3 +199,8 @@ summary { min-height: 48px; display: flex; align-items: center; cursor: pointer;
 .idea small { display: block; margin-top: 8px; color: var(--soft); font-size: 0.9375rem; }
 
 .idea + .vine { height: 130px; }
+.guide details { padding: 0; } .guide details:last-child { border-bottom: 1px solid var(--line); } .guide details[open] { padding-bottom: 24px; }
+.guide summary { min-height: 60px; padding: 8px 0; font-size: 1.125rem; font-weight: 700; text-decoration: none; justify-content: space-between; gap: 16px; list-style: none; }
+.guide summary::-webkit-details-marker { display: none; } .guide summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px; border: solid; border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate 0.3s; } .guide [open] summary::after { rotate: 225deg; }
+.guide ol { padding-left: 1.4em; display: grid; gap: 10px; } .guide li::marker { font-weight: 700; }
+.guide details > ol { margin-top: 6px; } .guide details > :is(p, button) { margin-top: 16px; }

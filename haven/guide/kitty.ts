@@ -4,7 +4,8 @@ import { LEAFY, kitty } from "../app/src/kitty";
 
 const canvas = document.querySelector<HTMLCanvasElement>("#kitty")!, g = canvas.getContext("2d")!;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const css = (name: string) => getComputedStyle(canvas).getPropertyValue(name).trim();
+// Read as a colour, because the variables hold a light and a dark choice.
+const css = (name: string) => { canvas.style.color = `var(${name})`; return getComputedStyle(canvas).color; };
 const born = performance.now();
 let seen = true;
 const night = matchMedia("(prefers-color-scheme: dark)");

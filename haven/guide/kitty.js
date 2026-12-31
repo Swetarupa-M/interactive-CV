@@ -219,7 +219,10 @@
   var canvas = document.querySelector("#kitty");
   var g = canvas.getContext("2d");
   var still = matchMedia("(prefers-reduced-motion: reduce)");
-  var css = (name) => getComputedStyle(canvas).getPropertyValue(name).trim();
+  var css = (name) => {
+    canvas.style.color = `var(${name})`;
+    return getComputedStyle(canvas).color;
+  };
   var born = performance.now();
   var seen = true;
   var night = matchMedia("(prefers-color-scheme: dark)");

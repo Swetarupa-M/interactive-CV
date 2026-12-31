@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Flow } from "./Flow";
+import { Guide } from "./Guide";
 import { go, Page, QuoteBlock, useSound, useVoice, VIEWS, type View } from "./parts";
 import { Scene, Vine, type SceneId } from "./Scene";
 import { useHold } from "./hold";
@@ -11,7 +12,7 @@ import { Together } from "./Together";
 import { feelings, type Reply } from "./words";
 
 const SCENES: Record<View, SceneId> = {
-  home: "rest", session: "focus", finish: "happy", stuck: "comfort", slipped: "comfort", pile: "coffee", breathe: "rest", rest: "sleep", yours: "coffee", learned: "happy",
+  home: "rest", session: "focus", finish: "happy", stuck: "comfort", slipped: "comfort", pile: "coffee", breathe: "rest", rest: "sleep", yours: "coffee", learned: "happy", guide: "rest",
 };
 
 function useView(): View {
@@ -51,7 +52,7 @@ function Home() {
   return (
     <Page title="What do you want to do first?" back={false}>
       {learned.sessions === 0 && (
-        <p className="note"><b>Haven is an anti-procrastination app.</b> It helps you start things you keep putting off.</p>
+        <p className="note"><b>Haven is an anti-procrastination app.</b> It helps you start things you keep putting off. <button className="link" onClick={() => go("guide")}>How to use Haven</button></p>
       )}
       <p className="lead">
         {say("It can be small. Even an incipient plan, one that's only just forming, is a plan.", "Pick one thing. It can be small.")}
@@ -82,6 +83,7 @@ function Home() {
         <button onClick={() => go("breathe")}>Help me breathe slowly</button>
         <button className="wide" onClick={() => go("rest")}>Play sounds to help me sleep</button>
         <button className="wide" onClick={() => go("learned")}>What Haven has learned about me{known > 0 && ` (${known})`}</button>
+        <button className="wide" onClick={() => go("guide")}>How to use Haven</button>
       </nav>
     </Page>
   );
@@ -559,6 +561,7 @@ export function App() {
       {view === "stuck" && <Together key="stuck" track="stuck" />}
       {view === "slipped" && <Together key="slipped" track="slipped" />}
       {view === "learned" && <LearnedView />}
+      {view === "guide" && <Guide />}
       {view === "pile" && <Pile />}
       {view === "breathe" && <Breathe />}
       {view === "rest" && <Rest />}

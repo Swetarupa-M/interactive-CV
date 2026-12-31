@@ -49,6 +49,21 @@ th,td{text-align:left;padding:14px 20px 14px 0;border-bottom:1.5px solid var(--l
 footer{background:#56611f;color:#fffaf0;padding-block:44px}footer p{font-size:19px}
 @media(max-width:899px){.split{grid-template-columns:minmax(0,1fr)}.flip .copy{order:0}.phones{justify-content:center}.phones img{width:min(268px,72vw)}.two{gap:12px}.two img{width:calc(50% - 6px);border-width:4px;border-radius:18px}th,td{padding-right:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:0}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{font-size:12.5pt;line-height:1.5}
+header,section,footer{padding-inline:16mm}
+section{height:148.5mm;padding-block:8mm;display:grid;align-content:center;break-inside:avoid}
+.hero{height:128mm;display:block;align-content:start;padding:0}.brand{height:28mm}#need{height:141mm;align-content:start;padding-top:14mm}
+.hero .words{padding:16mm 16mm 0}.hero>.perch{--c:150mm;--l:28mm;position:absolute;inset:auto 0 0;margin:0}.perch img{right:4mm}
+h1{font-size:40pt}h2{font-size:27pt}
+nav{grid-template-columns:1fr 1fr}nav a{font-size:13pt;min-height:0}nav a::after{content:"Page " attr(data-page);display:block;font-weight:400;font-size:11.5pt}
+.split{grid-template-columns:minmax(0,1fr) auto;gap:10mm}.split.flip{grid-template-columns:auto minmax(0,1fr)}.flip .copy{order:2}.copy{gap:3mm}ol,ul{gap:2mm}
+.phones img{width:54mm;border-width:1.2mm;border-radius:7mm;flex:none}.phones.two{gap:4mm}.phones.two img{width:43mm;border-width:1mm;border-radius:6mm}
+#stuck{font-size:11.5pt}
+#change{height:297mm;font-size:11.5pt}#change td,#change th{padding-block:2.6mm}#change table{margin-top:4mm}.sets{grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:3mm}.sets p{padding:4mm}#change h3{margin-top:7mm!important}footer{height:148.5mm;display:grid;align-content:center}footer a{display:none}
+}
 </style>
 </head>
 <body>
@@ -62,14 +77,14 @@ footer{background:#56611f;color:#fffaf0;padding-block:44px}footer p{font-size:19
 <section id="need"><div>
   <h2>What do you need right now?</h2>
   <nav aria-label="Parts of this guide">
-    <a href="#start">I want to start a task</a>
-    <a href="#stuck">I can't get started</a>
-    <a href="#missed">I missed a deadline</a>
-    <a href="#many">I have too much to do</a>
-    <a href="#calm">I feel tense</a>
-    <a href="#sleep">I can't sleep</a>
-    <a href="#change">I want to change how the app looks or sounds</a>
-    <a href="#knows">I want to see what Haven knows about me</a>
+    <a href="#start" data-page="2">I want to start a task</a>
+    <a href="#stuck" data-page="2">I can't get started</a>
+    <a href="#missed" data-page="3">I missed a deadline</a>
+    <a href="#many" data-page="3">I have too much to do</a>
+    <a href="#calm" data-page="4">I feel tense</a>
+    <a href="#sleep" data-page="4">I can't sleep</a>
+    <a href="#change" data-page="5">I want to change how the app looks or sounds</a>
+    <a href="#knows" data-page="6">I want to see what Haven knows about me</a>
   </nav>
 </div></section>
 
