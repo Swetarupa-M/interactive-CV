@@ -1,14 +1,25 @@
-export type SoundId = "none" | "purr" | "fireside" | "rain" | "waves" | "brown" | "chimes";
+const FILES = ["purr", "fireside", "whales", "stream", "night", "train"] as const;
+type FileId = (typeof FILES)[number];
+export type SoundId = "none" | FileId | "rain" | "waves" | "pink" | "brown" | "chimes";
 
-export const sounds: Array<{ id: SoundId; label: string; about: string }> = [
+interface Sound { id: SoundId; label: string; about: string; sleep?: boolean }
+
+export const sounds: Sound[] = [
   { id: "none", label: "Quiet", about: "No sound" },
-  { id: "purr", label: "Cat purr", about: "Low and close" },
+  { id: "purr", label: "Cat purr", about: "Low and close", sleep: true },
+  { id: "whales", label: "Whale song", about: "Slow, deep and far away", sleep: true },
+  { id: "waves", label: "Slow waves", about: "In and out", sleep: true },
+  { id: "rain", label: "Rain on leaves", about: "Steady, light", sleep: true },
+  { id: "stream", label: "Forest stream", about: "Water over stones" },
+  { id: "night", label: "Summer night", about: "Distant crickets", sleep: true },
+  { id: "train", label: "Night train", about: "Muffled, rhythmic", sleep: true },
   { id: "fireside", label: "Fireside", about: "Soft embers" },
-  { id: "rain", label: "Rain on leaves", about: "Steady, light" },
-  { id: "waves", label: "Slow waves", about: "In and out" },
-  { id: "brown", label: "Deep hush", about: "Brown noise that covers chatter" },
+  { id: "pink", label: "Pink noise", about: "Even, like steady rainfall", sleep: true },
+  { id: "brown", label: "Brown noise", about: "Deeper, covers chatter", sleep: true },
   { id: "chimes", label: "Wandering chimes", about: "Sparse, never repeats" },
 ];
+
+const isFile = (id: SoundId): id is FileId => (FILES as readonly string[]).includes(id);
 
 const FADE = 1.5;
 const SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25]; // C major pentatonic: no clashing notes
@@ -16,7 +27,7 @@ const SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25]; // C major pentatonic:
 let ctx: AudioContext | null = null;
 let master: GainNode;
 let volume = 0.5;
-let current: { id: SoundId; stop: () => void } | null = null;
+let current: { id: SoundId; stop: () => void; fade: GainNode } | null = null;
 let request = 0;
 
 function audio(): AudioContext {
@@ -53,6 +64,20 @@ function noise(ac: AudioContext, brown: boolean): AudioBuffer {
     const white = Math.random() * 2 - 1;
     last = brown ? (last + 0.02 * white) / 1.02 : white;
     raw[i] = brown ? last * 1.5 : last * 0.5;
+  }
+  return seamless(ac, raw, ac.sampleRate, 1);
+}
+
+/** Equal energy in every octave (Paul Kellet's filter). */
+function pinkNoise(ac: AudioContext): AudioBuffer {
+  const raw = new Float32Array(ac.sampleRate * 13);
+  let [a, b, c] = [0, 0, 0];
+  for (let i = 0; i < raw.length; i++) {
+    const white = Math.random() * 2 - 1;
+    a = 0.99765 * a + white * 0.099046;
+    b = 0.963 * b + white * 0.2965164;
+    c = 0.57 * c + white * 1.0526913;
+    raw[i] = (a + b + c + white * 0.1848) * 0.06;
   }
   return seamless(ac, raw, ac.sampleRate, 1);
 }
@@ -101,14 +126,15 @@ function repeatedly(minMs: number, maxMs: number, fn: () => void): () => void {
 }
 
 async function build(id: SoundId, ac: AudioContext, out: AudioNode): Promise<() => void> {
+  if (isFile(id)) {
+    const res = await fetch(`./sounds/${id}.mp3`);
+    if (!res.ok) throw new Error(`Sound ${id} is unavailable`);
+    const file = await ac.decodeAudioData(await res.arrayBuffer());
+    return loop(ac, seamless(ac, file.getChannelData(0), file.sampleRate, 2), out);
+  }
   switch (id) {
-    case "purr":
-    case "fireside": {
-      const res = await fetch(`./sounds/${id}.mp3`);
-      if (!res.ok) throw new Error(`Sound ${id} is unavailable`);
-      const file = await ac.decodeAudioData(await res.arrayBuffer());
-      return loop(ac, seamless(ac, file.getChannelData(0), file.sampleRate, 2), out);
-    }
+    case "pink":
+      return loop(ac, pinkNoise(ac), out);
     case "brown":
       return loop(ac, noise(ac, true), out);
     case "waves": {
@@ -175,6 +201,7 @@ export async function playSound(id: SoundId): Promise<void> {
   fade.gain.linearRampToValueAtTime(1, ac.currentTime + FADE);
   current = {
     id,
+    fade,
     stop: () => {
       fade.gain.cancelScheduledValues(ac.currentTime);
       fade.gain.setTargetAtTime(0, ac.currentTime, FADE / 4);
@@ -184,6 +211,20 @@ export async function playSound(id: SoundId): Promise<void> {
       }, FADE * 1500);
     },
   };
+}
+
+/** Fades the sound away by itself. Runs on the audio clock, so it holds even when the screen sleeps. */
+export function sleepAfter(minutes: number): void {
+  if (!ctx || !current) return;
+  const { gain } = current.fade;
+  const now = ctx.currentTime;
+  gain.cancelScheduledValues(now);
+  gain.setTargetAtTime(1, now, FADE / 3);
+  if (minutes === 0) return;
+  const end = now + minutes * 60;
+  const tail = Math.min(300, minutes * 20);
+  gain.setValueAtTime(1, end - tail);
+  gain.linearRampToValueAtTime(0, end);
 }
 
 export function setVolume(v: number): void {

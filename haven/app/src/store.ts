@@ -15,9 +15,13 @@ export interface Settings {
   volume: number;
   bodyCheckIn: boolean;
   minutes: number;
+  sleepSound: SoundId;
+  /** 0 means play until stopped. */
+  sleepMinutes: number;
   universe: string[];
-  lettering: "drawn" | "simple";
+  lettering: "display" | "simple";
   holdBass: boolean;
+  catVariety: boolean;
   /** Hides the "press and hold" hint once it has been tried. */
   foundBass: boolean;
 }
@@ -44,9 +48,12 @@ const initial = {
     volume: 0.5,
     bodyCheckIn: false,
     minutes: 25,
+    sleepSound: "whales",
+    sleepMinutes: 30,
     universe: [],
-    lettering: "drawn",
+    lettering: "display",
     holdBass: true,
+    catVariety: true,
     foundBass: false,
   } as Settings,
   session: null as Session | null,
@@ -56,7 +63,7 @@ const initial = {
 
 export const startingPoints: Array<{ label: string; about: string; settings: Partial<Settings> }> = [
   { label: "ADHD", about: "25 minutes, sound and movement on", settings: { minutes: 25, motion: "gentle", sound: "chimes", showTime: true, bodyCheckIn: false, holdBass: true } },
-  { label: "Autism", about: "45 minutes, still and quiet, plain words", settings: { minutes: 45, motion: "still", sound: "none", chimes: false, plainWords: true, lettering: "simple", holdBass: false } },
+  { label: "Autism", about: "45 minutes, still and quiet, plain words", settings: { minutes: 45, motion: "still", sound: "none", chimes: false, plainWords: true, lettering: "simple", holdBass: false, catVariety: false } },
   { label: "Anxiety", about: "15 minutes, no clock, a breath first", settings: { minutes: 15, showTime: false, bodyCheckIn: true, sound: "waves" } },
 ];
 
@@ -98,7 +105,9 @@ export const useHaven = create<Haven>()(
       name: "haven-app",
       merge: (stored, fresh) => {
         const s = (stored ?? {}) as Partial<Haven>;
-        return { ...fresh, ...s, settings: { ...fresh.settings, ...s.settings } };
+        const settings = { ...fresh.settings, ...s.settings };
+        if (settings.lettering !== "simple") settings.lettering = "display"; // an earlier version saved "drawn"
+        return { ...fresh, ...s, settings };
       },
     }
   )

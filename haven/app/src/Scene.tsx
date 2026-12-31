@@ -1,15 +1,10 @@
-import type { ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { useHold } from "./hold";
 import { useHaven } from "./store";
 
-export type SceneId = "rest" | "focus" | "happy" | "comfort" | "coffee";
+export type SceneId = "rest" | "focus" | "happy" | "comfort" | "sleep" | "coffee";
 
-const ALT = {
-  drape: "A long black cat draped over a ledge, eyes nearly shut",
-  sit: "A tall black cat in round glasses, looking at you calmly",
-};
-
-const LEAF = "M0 0C9-11 25-11 34 0C25 11 9 11 0 0Z";
+const LEAF = "M0 0C10-9 28-9 42 0C28 5 12 6 0 0Z";
 
 const times = <T,>(n: number, fn: (i: number) => T) => Array.from({ length: n }, (_, i) => fn(i));
 const late = (seconds: number) => ({ animationDelay: `${-seconds}s` });
@@ -62,117 +57,148 @@ function Mosaic() {
   );
 }
 
-/** Cut-paper hills rolling by, with linocut marks and seeds in the air. */
-function Meadow() {
-  const hill = (y: number, h: number) => `M-100 ${y}${times(10, (i) => `q50 ${i % 2 ? h : -h} 100 0`).join("")}V420H-100Z`;
+/** Overlapping tonal planes with fine contour lines, like a relief map. */
+function Relief() {
+  const line = (y: number, h: number) => `M-120 ${y}${times(4, (i) => `q80 ${i % 2 ? h : -h} 160 0`).join("")}`;
   return (
-    <Art name="meadow">
-      <circle className="sun" cx="306" cy="128" r="46" />
-      {[[190, 34], [248, 44], [312, 30]].map(([y, h], i) => (
-        <g key={y} className="roll" style={{ ...late(i * 9), animationDuration: `${34 - i * 6}s` }}>
-          <path className={`hill hill-${i}`} d={hill(y, h)} />
-          <path className="scratch" d={hill(y + 12, h).replace(/V.*/, "")} strokeDasharray="14 11 5 16" />
-        </g>
-      ))}
-      {[[250, 60], [356, 70], [300, 210], [372, 180], [226, 130]].map(([x, y], i) => (
-        <g key={i} transform={`translate(${x} ${y})`}>
-          <path className="seed" style={late(i * 4.3)} d="M0 0V13M0 0L-6-7M0 0L0-9M0 0L6-7" />
+    <Art name="relief">
+      {[[150, 58], [236, 46], [318, 38]].map(([y, h], i) => (
+        <g key={y} className="plane" style={late(i * 8)}>
+          <path className={`tone tone-${i}`} d={`${line(y, h)}V460H-120Z`} />
+          {times(6, (k) => <path key={k} className="fine" d={line(y + 11 + k * 11, h * (1 - k * 0.07))} />)}
         </g>
       ))}
     </Art>
   );
 }
 
-/** A slow sunburst with leaves drifting down. */
-function Sunburst() {
+/** Engraved rays turning too slowly to notice at first. */
+function Rays() {
   return (
-    <Art name="burst">
+    <Art name="engraved">
       <g className="rays">
-        {times(14, (i) => <path key={i} transform={`rotate(${(i * 360) / 14} 200 215)`} d="M200 215L172-190Q200-205 228-190Z" />)}
+        {times(90, (i) => <path key={i} className="fine" transform={`rotate(${i * 4} 200 205)`} d={`M200 ${i % 3 ? 62 : 38}V-190`} />)}
       </g>
-      <circle className="halo" cx="200" cy="215" r="128" />
-      {times(12, (i) => (
-        <g key={i} transform={`translate(${(i * 67 + 14) % 400} ${(i * 97) % 330})`}>
-          <path className={`fall fall-${i % 3}`} style={late(i * 1.9)} d={LEAF} />
-        </g>
-      ))}
+      {[132, 124].map((r) => <circle key={r} className="fine" cx="200" cy="205" r={r} />)}
     </Art>
   );
 }
 
-/** Night: a low moon, slow stars and embers. */
-function Night() {
+/** A low moon ruled in fine lines, like an old etching. */
+function Moon() {
   return (
-    <Art name="night">
-      <circle className="glow" cx="302" cy="122" r="86" />
-      <circle className="moon" cx="302" cy="122" r="58" />
-      <path className="crater" d={`${ring(284, 108, 11, 1.1, 1)}${ring(320, 136, 15, 1, 3)}${ring(312, 94, 6, 1, 2)}`} />
-      {[[40, 90], [92, 58], [150, 84], [60, 176], [214, 52], [118, 128], [384, 214], [24, 250], [236, 88]].map(([x, y], i) => (
-        <g key={i} transform={`translate(${x} ${y}) scale(${i % 3 ? 0.8 : 1.3})`}>
-          <path className="twinkle" style={late(i * 1.7)} d="M0-9L2-2L9 0L2 2L0 9L-2 2L-9 0L-2-2Z" />
-        </g>
-      ))}
-      {[[52, 290], [104, 230], [338, 270], [362, 240], [30, 210]].map(([x, y], i) => (
-        <circle key={i} className="ember" cx={x} cy={y} r={i % 2 ? 3 : 4.5} style={late(i * 2.1)} />
-      ))}
+    <Art name="etched">
+      <g className="orbit">
+        {times(7, (i) => <circle key={i} className="halo" cx="288" cy="150" r={92 + i * 26} style={late(i * 1.4)} />)}
+      </g>
+      <circle className="moon" cx="288" cy="150" r="78" />
+      {times(15, (i) => {
+        const y = 92 + i * 9;
+        const w = Math.sqrt(Math.max(0, 78 ** 2 - (y - 150) ** 2));
+        return <path key={i} className="hatch" d={`M${288 - w * (1 - (i / 15) * 1.5)} ${y}H${288 + w}`} />;
+      })}
     </Art>
   );
 }
 
-/** Hand-painted mug stripes with steam curling up. */
+/** Fine stripes with thin strands of steam rising through them. */
 function Steam() {
   return (
     <Art name="mug">
-      {times(9, (i) => {
-        const y = i * 48 + 14;
-        return <path key={i} className="stripe" style={late(i * 2.2)} d={`M-30 ${y}C60 ${y - 14} 120 ${y + 13} 200 ${y}S350 ${y - 12} 430 ${y + 4}`} />;
-      })}
-      {[64, 200, 330].map((x, i) => (
-        <path key={x} className="steam" style={late(i * 4)} d={`M${x} 330C${x - 34} 280 ${x + 34} 240 ${x} 190S${x + 30} 110 ${x - 4} 60`} />
+      {times(26, (i) => <path key={i} className="fine" d={`M-10 ${i * 16 + 6}H410`} />)}
+      {[92, 288].map((x, k) => (
+        <g key={x} className="steam" style={late(k * 6)}>
+          {times(6, (i) => {
+            const s = x + i * 7;
+            return <path key={i} d={`M${s} 420C${s - 46 + i * 5} 330 ${s + 52 - i * 7} 250 ${s} 170S${s + 34 - i * 3} 50 ${s - 12} -20`} />;
+          })}
+        </g>
       ))}
     </Art>
   );
 }
 
-type Pose = { src: "drape" | "sit"; backdrop: () => JSX.Element };
+interface CatArt {
+  alt: string;
+  /** Centre of the eyes, scale and tilt of the head, in the 1024px drawing. Used for blinking. */
+  eyes?: [x: number, y: number, scale: number, tilt: number];
+  /** How far down the drawing the cat's underside sits, for cats that rest on a ledge. */
+  base?: number;
+  /** Size as a share of the scene's width and height. */
+  size?: [width: number, height: number];
+}
 
-const POSES: Record<SceneId, Pose> = {
-  rest: { src: "drape", backdrop: Mosaic },
-  focus: { src: "sit", backdrop: Meadow },
-  happy: { src: "sit", backdrop: Sunburst },
-  comfort: { src: "sit", backdrop: Night },
-  coffee: { src: "drape", backdrop: Steam },
+const CATS = {
+  drape: { alt: "A long black cat draped over a ledge, eyes nearly shut" },
+  sit: { alt: "A tall black cat in round glasses, looking at you calmly" },
+  loaf: { alt: "A black cat resting with its paws tucked in", eyes: [312, 452, 0.94, -4], base: 0.672, size: [84, 88] },
+  curl: { alt: "A black cat asleep, curled up tight", base: 0.69, size: [88, 96] },
+  stretch: { alt: "A black cat in a long, slow stretch", base: 0.672, size: [84, 80] },
+  scarf: { alt: "A black cat in a striped scarf", eyes: [512, 380, 1.12, 9], size: [128, 86] },
+  mug: { alt: "A black cat in a knitted jumper, holding a warm mug", eyes: [512, 380, 1.14, 0], size: [128, 86] },
+  book: { alt: "A black cat reading a large book", eyes: [512, 440, 1.14, 0], size: [112, 90] },
+  glare: { alt: "A large black cat giving a sideways look", eyes: [512, 580, 1.8, -9], size: [104, 90] },
+  peek: { alt: "A black cat looking up over the edge", eyes: [512, 800, 1.9, 0], size: [104, 96] },
+  blanket: { alt: "A sleepy black cat wrapped in a cream blanket", size: [96, 92] },
+  back: { alt: "A black cat seen from behind, looking at the moon", size: [128, 82] },
+} satisfies Record<string, CatArt>;
+type CatId = keyof typeof CATS;
+
+const SCENES: Record<SceneId, { cats: CatId[]; backdrop: () => JSX.Element }> = {
+  rest: { cats: ["drape", "loaf", "curl", "stretch"], backdrop: Mosaic },
+  focus: { cats: ["sit", "book", "scarf", "peek"], backdrop: Relief },
+  happy: { cats: ["sit", "glare", "mug", "scarf"], backdrop: Rays },
+  comfort: { cats: ["sit", "blanket", "back"], backdrop: Moon },
+  sleep: { cats: ["back", "blanket"], backdrop: Moon },
+  coffee: { cats: ["mug", "drape", "book", "glare"], backdrop: Steam },
 };
 
-/** The picture is one drawing; the eyelids and tail are layered on so it can blink and swish. */
-function Cat({ src }: { src: Pose["src"] }) {
-  const url = `./cats/${src}.webp`;
+const turns: Partial<Record<SceneId, number>> = {};
+/** Works through a scene's cats in order, so the same one never appears twice running. */
+function nextCat(id: SceneId, vary: boolean): CatId {
+  const { cats } = SCENES[id];
+  if (!vary) return cats[0];
+  const turn = (turns[id] ?? Math.floor(Math.random() * cats.length)) + 1;
+  turns[id] = turn;
+  return cats[turn % cats.length];
+}
+
+/** Each picture is one drawing; eyelids and a tail are layered on so it can blink and swish. */
+function Cat({ id }: { id: CatId }) {
+  const { alt, eyes, base, size }: CatArt = CATS[id];
+  const url = `./cats/${id}.webp`;
+  const pose: CSSProperties = size ? { ["--size" as string]: `min(${size[0]}cqw, ${size[1]}cqh)` } : {};
+  if (base) pose.top = `calc(58% - var(--size) * ${base})`;
   return (
-    <div className={`cat cat-${src}`}>
-      <img className="body" src={url} alt={ALT[src]} draggable={false} />
-      {src === "drape" && <img className="tail" src={url} alt="" draggable={false} />}
-      <i className="lid left" />
-      <i className="lid right" />
+    <div className={`pose pose-${id}${size && !base ? " pose-bust" : ""}`} style={pose}>
+      <div className={`cat cat-${id}`} style={base ? { transformOrigin: `50% ${base * 100}%` } : undefined}>
+        <img className="body" src={url} alt={alt} draggable={false} />
+        {id === "drape" && <img className="tail" src={url} alt="" draggable={false} />}
+        {(id === "drape" || id === "sit") && <><i className="lid left" /><i className="lid right" /></>}
+        {eyes && (
+          <span className="eyes" style={{ left: `${eyes[0] / 10.24}%`, top: `${eyes[1] / 10.24}%`, width: `${eyes[2] * 29.3}%`, rotate: `${eyes[3]}deg` }}>
+            <i className="lid" /><i className="lid" />
+          </span>
+        )}
+      </div>
     </div>
   );
 }
 
 export function Scene({ id }: { id: SceneId }) {
-  const { src, backdrop: Backdrop } = POSES[id];
-  const { holdBass, foundBass } = useHaven((s) => s.settings);
+  const { holdBass, foundBass, catVariety } = useHaven((s) => s.settings);
+  const [cat] = useState(() => nextCat(id, catVariety));
+  const Backdrop = SCENES[id].backdrop;
   const { spot, handlers } = useHold();
   return (
     <div className={`scene scene-${id}${spot ? " held" : ""}`}>
-      <div className="backdrop" key={`${id}-back`}><Backdrop /></div>
-      <div className="pose" key={id}><Cat src={src} /></div>
+      <div className="backdrop"><Backdrop /></div>
+      <Cat id={cat} />
       {spot && (
         <div className="waves" style={{ left: `${spot.x * 100}%`, top: `${spot.y * 100}%` }} aria-hidden="true"><i /><i /><i /></div>
       )}
-      <svg className="edge" viewBox="0 0 800 24" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 14Q50 0 100 12T200 12T300 12T400 12T500 12T600 12T700 12T800 12V25H0Z" />
-      </svg>
       {holdBass && <button className="hold" aria-label="Press and hold for a deep, soft note" {...handlers} />}
-      {holdBass && !foundBass && id === "rest" && <p className="hint" aria-hidden="true">Tap the cat, then hold</p>}
+      {holdBass && !foundBass && id === "rest" && <p className="hint" aria-hidden="true">Tap, then hold</p>}
     </div>
   );
 }
@@ -206,12 +232,6 @@ export function Vine({ progress }: { progress: number }) {
           <path className={`vine-leaf${progress >= at ? " open" : ""}`} d={LEAF} />
         </g>
       ))}
-      <g transform="translate(170 8)">
-        <g className={`bloom${progress >= 1 ? " open" : ""}`}>
-          {[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cy="-10" rx="6.5" ry="10" transform={`rotate(${r})`} />)}
-          <circle r="5" />
-        </g>
-      </g>
     </svg>
   );
 }

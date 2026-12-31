@@ -2,15 +2,15 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { Contours, Scene, Vine, type SceneId } from "./Scene";
 import { useHold } from "./hold";
 import { pickQuote, type Quote } from "./quotes";
-import { chime, playSound, setVolume, sounds, type SoundId } from "./sound";
+import { chime, playSound, setVolume, sleepAfter, sounds, type SoundId } from "./sound";
 import { elapsed, startingPoints, useHaven, type Theme } from "./store";
 import { blockers, feelings, reasons, type Reply } from "./words";
 
-type View = "home" | "session" | "finish" | "stuck" | "slipped" | "pile" | "breathe" | "yours";
+type View = "home" | "session" | "finish" | "stuck" | "slipped" | "pile" | "breathe" | "rest" | "yours";
 
-const VIEWS: View[] = ["home", "session", "finish", "stuck", "slipped", "pile", "breathe", "yours"];
+const VIEWS: View[] = ["home", "session", "finish", "stuck", "slipped", "pile", "breathe", "rest", "yours"];
 const SCENES: Record<View, SceneId> = {
-  home: "rest", session: "focus", finish: "happy", stuck: "comfort", slipped: "comfort", pile: "coffee", breathe: "rest", yours: "coffee",
+  home: "rest", session: "focus", finish: "happy", stuck: "comfort", slipped: "comfort", pile: "coffee", breathe: "rest", rest: "sleep", yours: "coffee",
 };
 
 const go = (view: View) => {
@@ -118,6 +118,7 @@ function Home() {
         <button onClick={() => go("slipped")}>A plan slipped</button>
         <button onClick={() => go("pile")}>{pile.length ? `My pile (${pile.length})` : "Too many things"}</button>
         <button onClick={() => go("breathe")}>Breathe</button>
+        <button className="wide" onClick={() => go("rest")}>Wind down or sleep</button>
       </nav>
     </Page>
   );
@@ -305,14 +306,64 @@ function Breathe() {
     <Page title="Breathe with me">
       <div className={`breath ${out ? "out" : "in"}${spot ? " held" : ""}`}>
         <svg viewBox="-100 -100 200 200" aria-hidden="true">
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <ellipse key={i} cx="0" cy="-58" rx="27" ry="40" transform={`rotate(${i * 45})`} />)}
-          <circle r="54" />
+          {Array.from({ length: 18 }, (_, i) => <ellipse key={i} rx="96" ry="58" transform={`rotate(${i * 10})`} />)}
         </svg>
         <span>{out ? "Out" : "In"}</span>
         {holdBass && <button className="hold" aria-label="Press and hold for a deep, soft hum" {...handlers} />}
       </div>
       <p className="lead center">In for four, out for six. Stop whenever you like.</p>
-      {holdBass && <p className="center">Press and hold the flower for a low hum.</p>}
+      {holdBass && <p className="center">Press and hold the circle for a low hum.</p>}
+    </Page>
+  );
+}
+
+function Rest() {
+  const { settings, set } = useHaven();
+  const [on, setOn] = useState(false);
+  const [problem, setProblem] = useState(false);
+  const { sleepSound, sleepMinutes } = settings;
+
+  const start = async (id: SoundId, minutes: number) => {
+    setProblem(false);
+    setOn(true);
+    try {
+      await playSound(id);
+      sleepAfter(minutes);
+    } catch {
+      setOn(false);
+      setProblem(true);
+    }
+  };
+  useEffect(() => {
+    if (!on || !sleepMinutes) return;
+    const t = setTimeout(() => { void playSound("none"); setOn(false); }, sleepMinutes * 60_000 + 2000);
+    return () => clearTimeout(t);
+  }, [on, sleepMinutes, sleepSound]);
+
+  if (on) {
+    return (
+      <Page key="on" title="Nothing left to do" back={false}>
+        <p className="lead">
+          {sounds.find((s) => s.id === sleepSound)?.label}{sleepMinutes ? `, fading out over ${sleepMinutes} minutes.` : ", until you stop it."}
+        </p>
+        <button onClick={() => { void playSound("none"); setOn(false); }}>Stop the sound</button>
+        <div className="dim" aria-hidden="true" />
+      </Page>
+    );
+  }
+  return (
+    <Page key="off" title="Wind down">
+      <p className="lead">Pick a sound. The screen dims, and the sound fades away by itself.</p>
+      <Choices legend="Sound" value={sleepSound} onChange={(id) => set({ sleepSound: id })}
+        options={sounds.filter((s) => s.sleep).map((s) => ({ value: s.id, label: s.label, about: s.about }))} />
+      <Choices legend="Fade out after" value={sleepMinutes} onChange={(m) => set({ sleepMinutes: m })}
+        options={[15, 30, 60, 0].map((m) => ({ value: m, label: m ? `${m} min` : "Keep playing" }))} />
+      <label className="field range">
+        <span>Volume</span>
+        <input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(e) => set({ volume: +e.target.value })} />
+      </label>
+      {problem && <p className="note" role="status">That sound isn't available just now. The others still work.</p>}
+      <button className="primary" onClick={() => void start(sleepSound, sleepMinutes)}>Begin</button>
     </Page>
   );
 }
@@ -367,8 +418,9 @@ function SettingsView() {
         <h2>Look and movement</h2>
         <Choices<Theme> legend="Theme" value={settings.theme} onChange={(theme) => set({ theme })}
           options={[{ value: "cozy", label: "Cozy" }, { value: "minimal", label: "Minimal" }, { value: "warmDark", label: "Warm dark" }]} />
+        <Toggle label="A different cat each time" about="Turn off to keep the same cat on each screen" on={settings.catVariety} onChange={(catVariety) => set({ catVariety })} />
         <Choices legend="Lettering" value={settings.lettering} onChange={(lettering) => set({ lettering })}
-          options={[{ value: "drawn", label: "Hand-drawn" }, { value: "simple", label: "Simple" }]} />
+          options={[{ value: "display", label: "Expressive" }, { value: "simple", label: "Simple" }]} />
         <Choices legend="Movement" value={settings.motion} onChange={(motion) => set({ motion })}
           options={[{ value: "device", label: "Match my device" }, { value: "gentle", label: "Gentle" }, { value: "still", label: "Still" }]} />
       </section>
@@ -421,7 +473,7 @@ export function App() {
   useEffect(() => setVolume(volume), [volume]);
   // A sound tried out in settings shouldn't follow you around.
   useEffect(() => {
-    if (view !== "session" && view !== "yours") void playSound("none");
+    if (view !== "session" && view !== "yours" && view !== "rest") void playSound("none");
   }, [view]);
 
   return (
@@ -432,7 +484,7 @@ export function App() {
           <button className="logo" onClick={() => go("home")}>Haven</button>
           {view !== "yours" && <button className="link" onClick={() => go("yours")}>Make it yours</button>}
         </header>
-        <Scene id={SCENES[view]} />
+        <Scene key={view} id={SCENES[view]} />
       </aside>
       {view === "home" && <Home />}
       {view === "session" && <SessionView />}
@@ -450,6 +502,7 @@ export function App() {
       )}
       {view === "pile" && <Pile />}
       {view === "breathe" && <Breathe />}
+      {view === "rest" && <Rest />}
       {view === "yours" && <SettingsView />}
     </div>
   );
