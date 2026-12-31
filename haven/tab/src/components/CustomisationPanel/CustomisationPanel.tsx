@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNDProfile, type NDPreset, type ThemeMode } from "../../hooks/useNDProfile";
+import type { SyncStatus } from "../../hooks/useBotSettings";
 import styles from "./CustomisationPanel.module.css";
 
 const PRESETS: Array<{ id: NDPreset; label: string; emoji: string; description: string }> = [
@@ -15,14 +16,28 @@ const THEMES: Array<{ id: ThemeMode; label: string; description: string }> = [
   { id: "warmDark", label: "Warm Dark", description: "Dark academia tones" },
 ];
 
-export function CustomisationPanel() {
+const SYNC_MESSAGES: Record<SyncStatus, string> = {
+  "device-only": "Kept on this device. Open Haven in Teams to use these in chat.",
+  loading: "Getting your settings…",
+  saving: "Saving…",
+  saved: "Saved. Haven will use these in chat.",
+  "say-hello": "Say hi to Haven in chat first, then reopen this tab.",
+  error: "Couldn't reach Haven just now. Your choices are kept on this device.",
+};
+
+interface CustomisationPanelProps {
+  syncStatus: SyncStatus;
+  activeTheme: ThemeMode;
+}
+
+export function CustomisationPanel({ syncStatus, activeTheme }: CustomisationPanelProps) {
   const { profile, setPreset, updateProfile } = useNDProfile();
   const [open, setOpen] = useState(false);
   const [inspInput, setInspInput] = useState("");
 
   const addInspiration = () => {
     const trimmed = inspInput.trim();
-    if (!trimmed) return;
+    if (!trimmed || profile.inspirations.length >= 20) return;
     updateProfile({ inspirations: [...(profile.inspirations ?? []), trimmed] });
     setInspInput("");
   };
@@ -46,6 +61,8 @@ export function CustomisationPanel() {
 
       {open && (
         <div id="customisation-panel" className={styles.panel} role="region" aria-label="Haven customisation settings">
+          <p className={styles.hint} role="status">{SYNC_MESSAGES[syncStatus]}</p>
+
           {/* ND Presets */}
           <section className={styles.section}>
             <h3 className={styles.sectionTitle}>Your profile</h3>
@@ -71,10 +88,10 @@ export function CustomisationPanel() {
               {THEMES.map((t) => (
                 <button
                   key={t.id}
-                  className={`${styles.chip} ${profile.theme === t.id ? styles.chipActive : ""}`}
-                  onClick={() => updateProfile({ theme: t.id })}
+                  className={`${styles.chip} ${activeTheme === t.id ? styles.chipActive : ""}`}
+                  onClick={() => updateProfile({ theme: t.id, themeChosen: true })}
                   title={t.description}
-                  aria-pressed={profile.theme === t.id}
+                  aria-pressed={activeTheme === t.id}
                 >
                   {t.label}
                 </button>
@@ -86,6 +103,17 @@ export function CustomisationPanel() {
           <section className={styles.section}>
             <h3 className={styles.sectionTitle}>Preferences</h3>
             <div className={styles.toggleList}>
+              <label className={styles.toggleRow}>
+                <span>
+                  Plain words
+                  <span className={styles.hint}> (short sentences, everyday language)</span>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={profile.plainWords}
+                  onChange={(e) => updateProfile({ plainWords: e.target.checked })}
+                />
+              </label>
               <label className={styles.toggleRow}>
                 <span>Reduce motion</span>
                 <input
@@ -103,7 +131,7 @@ export function CustomisationPanel() {
                 />
               </label>
               <label className={styles.toggleRow}>
-                <span>Somatic check-ins</span>
+                <span>Body check-in before a session</span>
                 <input
                   type="checkbox"
                   checked={profile.somaticCheckin}
@@ -119,6 +147,19 @@ export function CustomisationPanel() {
                 />
               </label>
             </div>
+          </section>
+
+          <section className={styles.section}>
+            <h3 className={styles.sectionTitle}>Morning check-in</h3>
+            <label className={styles.toggleRow}>
+              <span>Time</span>
+              <input
+                type="time"
+                className={styles.timeInput}
+                value={profile.checkInTime}
+                onChange={(e) => e.target.value && updateProfile({ checkInTime: e.target.value })}
+              />
+            </label>
           </section>
 
           {/* Session length */}
@@ -142,14 +183,15 @@ export function CustomisationPanel() {
           <section className={styles.section}>
             <h3 className={styles.sectionTitle}>Your universe ✨</h3>
             <p className={styles.hint}>
-              Films, shows, artists, games — Haven will use these to personalise your quotes and prompts.
+              Writers, films, artists, cricketers, games. Haven will favour quotes from people you name, and may mention what you love when you're stuck.
             </p>
             <div className={styles.inspirationInput}>
               <input
                 type="text"
+                maxLength={80}
                 value={inspInput}
                 onChange={(e) => setInspInput(e.target.value)}
-                placeholder="e.g. Studio Ghibli, Mitski, Stardew Valley..."
+                placeholder="e.g. Rilke, Studio Ghibli, Sachin Tendulkar..."
                 onKeyDown={(e) => e.key === "Enter" && addInspiration()}
                 className={styles.textInput}
                 aria-label="Add inspiration"

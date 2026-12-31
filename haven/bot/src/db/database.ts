@@ -21,15 +21,21 @@ function runMigrations(database: Database.Database): void {
   const schemaPath = path.join(__dirname, "schema.sql");
   const schema = fs.readFileSync(schemaPath, "utf-8");
   database.exec(schema);
+  ensureColumn(database, "affirmations", "attribution", "TEXT");
+  ensureColumn(database, "users", "plain_words", "INTEGER NOT NULL DEFAULT 0");
+  ensureColumn(database, "users", "settings_saved", "INTEGER NOT NULL DEFAULT 0");
+  ensureColumn(database, "users", "aad_object_id", "TEXT");
   seedBuiltinAffirmations(database);
 }
 
-function seedBuiltinAffirmations(database: Database.Database): void {
-  const columns = database.pragma("table_info(affirmations)") as Array<{ name: string }>;
-  if (!columns.some((c) => c.name === "attribution")) {
-    database.exec("ALTER TABLE affirmations ADD COLUMN attribution TEXT");
+function ensureColumn(database: Database.Database, table: string, column: string, type: string): void {
+  const columns = database.pragma(`table_info(${table})`) as Array<{ name: string }>;
+  if (!columns.some((c) => c.name === column)) {
+    database.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
   }
+}
 
+function seedBuiltinAffirmations(database: Database.Database): void {
   const existing = database
     .prepare("SELECT id, text FROM affirmations WHERE teams_user_id IS NULL")
     .all() as Array<{ id: number; text: string }>;

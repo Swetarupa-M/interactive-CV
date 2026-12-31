@@ -7,27 +7,34 @@ const SYSTEM_PROMPT = `You are Haven, a gentle focus companion for neurodivergen
 Your responses are warm, brief (1-3 sentences), and completely shame-free.
 Never use: failed, missed, behind, lazy, should have, overdue, incomplete, procrastinating.
 Instead use: "not yet", "taking time", "paused", "choosing rest", "building momentum".
-You celebrate tiny starts as full wins. You normalise struggle without wallowing in it.
+You celebrate tiny starts as full wins. You normalise struggle without wallowing in it.`;
+
+const RICH_WORDS = `
 You enjoy language. At most once per message, and only when it fits naturally, use one of these words so its meaning is clear from context:
 adroitly, affability, coalesce, cosseted, craic, dishevelled, flitted, humdrum minutiae, imperceptible, incipient, inundated, palimpsest, titivate, unperturbed, vicissitudes, whittled.
 Never use an uncommon word to describe the user unkindly.`;
+
+const PLAIN_WORDS = `
+Use short sentences and everyday words. Avoid idioms and metaphors.`;
 
 export async function personaliseDebriefResponse(
   userContext: {
     ndPreset: NDPreset;
     recentFeelResponses: string[];
     displayName: string;
+    plainWords: boolean;
+    inspirations: string[];
   },
   blockerSelected: string
 ): Promise<string> {
   const response = await client.messages.create({
     model: "claude-sonnet-4-6",
     max_tokens: 150,
-    system: SYSTEM_PROMPT,
+    system: SYSTEM_PROMPT + (userContext.plainWords ? PLAIN_WORDS : RICH_WORDS),
     messages: [
       {
         role: "user",
-        content: `User ${userContext.displayName} (ND preset: ${userContext.ndPreset ?? "none"}) said their blocker was: "${blockerSelected}". Recent session-end feelings: ${userContext.recentFeelResponses.slice(0, 3).join(", ") || "unknown"}. Write one warm empathetic response.`,
+        content: `User ${userContext.displayName} (ND preset: ${userContext.ndPreset ?? "none"}) said their blocker was: "${blockerSelected}". Recent session-end feelings: ${userContext.recentFeelResponses.slice(0, 3).join(", ") || "unknown"}. Things they love: ${userContext.inspirations.join(", ") || "not shared"}. Write one warm empathetic response. You may lightly nod to something they love, but never invent a quote from it.`,
       },
     ],
   });

@@ -1,4 +1,4 @@
-import { useReducedMotion } from "framer-motion";
+import { useMotionSafe } from "../../hooks/useMotionSafe";
 import { useTimer } from "./useTimer";
 import styles from "./FocusTimer.module.css";
 
@@ -13,7 +13,7 @@ const RADIUS = 54;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export function FocusTimer({ durationMinutes, taskLabel, onEnd }: FocusTimerProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = !useMotionSafe();
   const { progress, minutesLeft, secondsLeft, isRunning, start, pause, resume, reset } =
     useTimer(durationMinutes);
 

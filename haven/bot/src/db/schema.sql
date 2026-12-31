@@ -9,6 +9,9 @@ CREATE TABLE IF NOT EXISTS users (
   quest_mode INTEGER NOT NULL DEFAULT 0,
   somatic_checkin INTEGER NOT NULL DEFAULT 0,
   quotes_enabled INTEGER NOT NULL DEFAULT 1,
+  plain_words INTEGER NOT NULL DEFAULT 0,
+  settings_saved INTEGER NOT NULL DEFAULT 0,
+  aad_object_id TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

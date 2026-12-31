@@ -12,7 +12,24 @@ export interface HavenUser {
   timezone: string;
   conversation_reference: string | null;
   quotes_enabled: number;
+  quest_mode: number;
+  somatic_checkin: number;
+  plain_words: number;
+  settings_saved: number;
+  aad_object_id: string | null;
   created_at: string;
+}
+
+export interface HavenSettings {
+  preset: NDPreset;
+  checkInTime: string;
+  defaultSessionMinutes: number;
+  timezone: string;
+  questMode: boolean;
+  somaticCheckin: boolean;
+  quotesEnabled: boolean;
+  plainWords: boolean;
+  inspirations: string[];
 }
 
 export interface HavenSession {

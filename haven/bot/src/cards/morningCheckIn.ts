@@ -1,6 +1,6 @@
-export function buildMorningCheckInCard(displayName: string, dayOfWeek: string) {
+export function buildMorningCheckInCard(displayName: string, dayOfWeek: string, plainWords: boolean) {
   const greetings: Record<string, string> = {
-    Monday: `Good morning, ${displayName}. A new week is a palimpsest: fresh writing over the old. 🌿`,
+    Monday: `Good morning, ${displayName}. ${plainWords ? "It's a new week." : "A new week is a palimpsest: fresh writing over the old."} 🌿`,
     Friday: `Morning, ${displayName}. Last day of the week — no pressure. 🍂`,
     default: `Good morning, ${displayName}. 🌿`,
   };

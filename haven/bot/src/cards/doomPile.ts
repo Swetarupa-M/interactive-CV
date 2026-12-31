@@ -1,4 +1,4 @@
-export function buildDoomPileInputCard() {
+export function buildDoomPileInputCard(plainWords: boolean) {
   return {
     $schema: "http://adaptivecards.io/schemas/adaptive-card.json",
     type: "AdaptiveCard",
@@ -13,7 +13,9 @@ export function buildDoomPileInputCard() {
       },
       {
         type: "TextBlock",
-        text: "List anything that's been sitting there. Big things, humdrum minutiae, all of it. No order needed.",
+        text: plainWords
+          ? "List anything that's been waiting. Big or small. Any order."
+          : "List anything that's been sitting there. Big things, humdrum minutiae, all of it. No order needed.",
         subtle: true,
         wrap: true,
         spacing: "Small",

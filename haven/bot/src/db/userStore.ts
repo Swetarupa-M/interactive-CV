@@ -1,14 +1,15 @@
 import { ConversationReference } from "botbuilder";
 import { getDb } from "./database";
-import type { HavenUser, HavenSession, DoomPileItem, Affirmation, AffirmationCategory } from "../types/haven";
+import type { HavenUser, HavenSettings, HavenSession, DoomPileItem, Affirmation, AffirmationCategory } from "../types/haven";
 
-export function upsertUser(userId: string, displayName: string): HavenUser {
+export function upsertUser(userId: string, displayName: string, aadId?: string): HavenUser {
   const db = getDb();
   db.prepare(`
-    INSERT INTO users (teams_user_id, display_name)
-    VALUES (?, ?)
-    ON CONFLICT(teams_user_id) DO UPDATE SET display_name = excluded.display_name
-  `).run(userId, displayName);
+    INSERT INTO users (teams_user_id, display_name, aad_object_id)
+    VALUES (?, ?, ?)
+    ON CONFLICT(teams_user_id) DO UPDATE SET display_name = excluded.display_name,
+      aad_object_id = COALESCE(excluded.aad_object_id, aad_object_id)
+  `).run(userId, displayName, aadId ?? null);
   return getUser(userId)!;
 }
 
@@ -32,16 +33,18 @@ export function getAllConversationReferences(): Array<{
   ref: Partial<ConversationReference>;
   checkInTime: string;
   timezone: string;
+  plainWords: boolean;
 }> {
   const rows = getDb()
     .prepare(
-      "SELECT teams_user_id, conversation_reference, check_in_time, timezone FROM users WHERE conversation_reference IS NOT NULL"
+      "SELECT teams_user_id, conversation_reference, check_in_time, timezone, plain_words FROM users WHERE conversation_reference IS NOT NULL"
     )
     .all() as Array<{
     teams_user_id: string;
     conversation_reference: string;
     check_in_time: string;
     timezone: string;
+    plain_words: number;
   }>;
 
   return rows.map((r) => ({
@@ -49,6 +52,7 @@ export function getAllConversationReferences(): Array<{
     ref: JSON.parse(r.conversation_reference),
     checkInTime: r.check_in_time,
     timezone: r.timezone,
+    plainWords: !!r.plain_words,
   }));
 }
 
@@ -120,15 +124,18 @@ export function getAffirmation(
   category: AffirmationCategory
 ): Affirmation | null {
   const db = getDb();
+  // About half the time, favour someone the user has named as an inspiration.
+  const favourites = Math.random() < 0.5 ? getInspirations(userId).filter((f) => f.length >= 3) : [];
+  const isFavourite = favourites.map(() => "instr(lower(attribution), lower(?)) > 0").join(" OR ") || "0";
   const row = db
     .prepare(`
       SELECT * FROM affirmations
       WHERE (teams_user_id = ? OR teams_user_id IS NULL)
       AND category = ?
-      ORDER BY times_shown ASC, RANDOM()
+      ORDER BY COALESCE(${isFavourite}, 0) DESC, times_shown ASC, RANDOM()
       LIMIT 1
     `)
-    .get(userId, category) as Affirmation | null;
+    .get(userId, category, ...favourites) as Affirmation | null;
 
   if (row) {
     db.prepare("UPDATE affirmations SET times_shown = times_shown + 1 WHERE id = ?").run(row.id);
@@ -136,15 +143,30 @@ export function getAffirmation(
   return row;
 }
 
-export function updateUserSetting(
-  userId: string,
-  field: keyof Pick<
-    HavenUser,
-    "check_in_time" | "nd_preset" | "default_session_minutes" | "timezone"
-  >,
-  value: string | number
-): void {
-  getDb()
-    .prepare(`UPDATE users SET ${field} = ? WHERE teams_user_id = ?`)
-    .run(value, userId);
+export function getUserByAadId(aadId: string): HavenUser | undefined {
+  return getDb().prepare("SELECT * FROM users WHERE aad_object_id = ?").get(aadId) as HavenUser | undefined;
+}
+
+export function getInspirations(userId: string): string[] {
+  const rows = getDb()
+    .prepare("SELECT value FROM inspirations WHERE teams_user_id = ? ORDER BY id")
+    .all(userId) as Array<{ value: string }>;
+  return rows.map((r) => r.value);
+}
+
+export function saveSettings(userId: string, s: HavenSettings): void {
+  const db = getDb();
+  db.transaction(() => {
+    db.prepare(`
+      UPDATE users SET nd_preset = ?, check_in_time = ?, default_session_minutes = ?, timezone = ?,
+        quest_mode = ?, somatic_checkin = ?, quotes_enabled = ?, plain_words = ?, settings_saved = 1
+      WHERE teams_user_id = ?
+    `).run(
+      s.preset, s.checkInTime, s.defaultSessionMinutes, s.timezone,
+      +s.questMode, +s.somaticCheckin, +s.quotesEnabled, +s.plainWords, userId
+    );
+    db.prepare("DELETE FROM inspirations WHERE teams_user_id = ?").run(userId);
+    const insert = db.prepare("INSERT INTO inspirations (teams_user_id, type, value) VALUES (?, 'other', ?)");
+    for (const value of s.inspirations) insert.run(userId, value.trim());
+  })();
 }

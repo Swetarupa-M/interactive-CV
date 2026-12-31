@@ -77,3 +77,10 @@ export const stuckReframes: Record<string, string> = {
   "brain-fog":
     "Some days the brain is recalcitrant and everything is a bit of a cacophony. That's real. You might just need a different kind of starting point. Want to try something very small, or take a proper break first?",
 };
+
+export const plainStuckReframes: Record<string, string> = {
+  "no-start": "It's hard when there is no clear start. Pick the smallest first action, like opening the file.",
+  "too-big": "This task is big, and that makes it hard to begin. Pick one tiny piece. Ignore the rest for now.",
+  perfectionism: "It makes sense to worry about getting it wrong. A rough first try is enough. You can fix it later.",
+  "brain-fog": "Some days your brain won't cooperate. That's real. Try something very small, or take a break first.",
+};

@@ -4,6 +4,7 @@ import { FocusTimer } from "./components/FocusTimer/FocusTimer";
 import { CustomisationPanel } from "./components/CustomisationPanel/CustomisationPanel";
 import { useTeamsContext } from "./hooks/useTeamsContext";
 import { useNDProfile } from "./hooks/useNDProfile";
+import { useBotSettings } from "./hooks/useBotSettings";
 import { useSessionStore } from "./store/sessionStore";
 import { applyTheme, cozyTheme, minimalTheme, warmDarkTheme } from "./theme/tokens";
 import type { CatState } from "./components/CatCompanion/catStates";
@@ -22,22 +23,16 @@ function resolveCatState(isActive: boolean, isStuck: boolean): CatState {
 }
 
 export default function App() {
-  const { teamsTheme } = useTeamsContext();
-  const { profile, updateProfile } = useNDProfile();
+  const { isTeams, teamsTheme } = useTeamsContext();
+  const { profile } = useNDProfile();
   const { isActive, taskLabel, durationMinutes, endSession } = useSessionStore();
 
-  // Apply theme — user preference wins, falls back to Teams theme
-  const effectiveTheme = profile.preset !== null ? profile.theme : teamsTheme;
+  const syncStatus = useBotSettings(isTeams);
+
+  const effectiveTheme = profile.themeChosen ? profile.theme : teamsTheme;
   useEffect(() => {
     applyTheme(THEME_MAP[effectiveTheme]);
   }, [effectiveTheme]);
-
-  // Sync Teams theme suggestion when no user preference set yet
-  useEffect(() => {
-    if (profile.preset === null) {
-      updateProfile({ theme: teamsTheme });
-    }
-  }, [teamsTheme]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const catState = resolveCatState(isActive, false);
 
@@ -73,7 +68,7 @@ export default function App() {
       </main>
 
       <footer className={styles.footer}>
-        <CustomisationPanel />
+        <CustomisationPanel syncStatus={syncStatus} activeTheme={effectiveTheme} />
       </footer>
     </div>
   );

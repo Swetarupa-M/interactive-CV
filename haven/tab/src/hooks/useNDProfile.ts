@@ -7,6 +7,7 @@ export type ThemeMode = "cozy" | "minimal" | "warmDark";
 export interface NDProfile {
   preset: NDPreset;
   theme: ThemeMode;
+  themeChosen: boolean;
   reduceMotion: boolean;
   motionOverride: boolean;
   checkInTime: string;
@@ -14,6 +15,7 @@ export interface NDProfile {
   questMode: boolean;
   somaticCheckin: boolean;
   quotesEnabled: boolean;
+  plainWords: boolean;
   inspirations: string[];
 }
 
@@ -57,6 +59,7 @@ export const useNDProfile = create<NDProfileStore>()(
       profile: {
         preset: null,
         theme: "cozy",
+        themeChosen: false,
         reduceMotion: false,
         motionOverride: false,
         checkInTime: "09:00",
@@ -64,6 +67,7 @@ export const useNDProfile = create<NDProfileStore>()(
         questMode: false,
         somaticCheckin: false,
         quotesEnabled: true,
+        plainWords: false,
         inspirations: [],
       },
       setPreset: (preset) =>
@@ -77,6 +81,13 @@ export const useNDProfile = create<NDProfileStore>()(
       updateProfile: (updates) =>
         set((state) => ({ profile: { ...state.profile, ...updates } })),
     }),
-    { name: "haven-nd-profile" }
+    {
+      name: "haven-nd-profile",
+      // Fill in settings added since this device last saved.
+      merge: (stored, initial) => ({
+        ...initial,
+        profile: { ...initial.profile, ...(stored as Partial<NDProfileStore> | undefined)?.profile },
+      }),
+    }
   )
 );

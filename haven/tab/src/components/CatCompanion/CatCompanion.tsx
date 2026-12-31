@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useMotionSafe } from "../../hooks/useMotionSafe";
 import type { CatState } from "./catStates";
 import { catStateConfigs } from "./catStates";
 import styles from "./CatCompanion.module.css";
@@ -8,7 +9,7 @@ interface CatCompanionProps {
 }
 
 export function CatCompanion({ state }: CatCompanionProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = !useMotionSafe();
   const config = catStateConfigs[state];
 
   const transition = prefersReducedMotion

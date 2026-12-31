@@ -8,6 +8,7 @@ import {
   upsertUser,
   saveConversationReference,
   getUser,
+  getInspirations,
   getOpenSession,
   startSession,
   closeSession,
@@ -19,7 +20,7 @@ import {
 import { buildMorningCheckInCard } from "./cards/morningCheckIn";
 import { buildSessionStartCard } from "./cards/sessionStart";
 import { buildSessionEndCard } from "./cards/sessionEnd";
-import { buildStuckHelperCard, stuckReframes } from "./cards/stuckHelper";
+import { buildStuckHelperCard, stuckReframes, plainStuckReframes } from "./cards/stuckHelper";
 import { buildDoomPileInputCard, buildPileItemCard } from "./cards/doomPile";
 import { buildDebriefCard, debriefReplies } from "./cards/debrief";
 import { quoteBlock, moodFromContext } from "./quotes";
@@ -50,7 +51,7 @@ export class HavenBot extends TeamsActivityHandler {
     const displayName = ctx.activity.from.name ?? "friend";
     const text = (ctx.activity.text ?? "").trim().toLowerCase();
 
-    upsertUser(userId, displayName);
+    const user = upsertUser(userId, displayName, ctx.activity.from.aadObjectId);
     saveConversationReference(userId, TurnContext.getConversationReference(ctx.activity));
 
     // Teams delivers Action.Submit clicks as messages with a value, not as card invokes.
@@ -69,7 +70,7 @@ export class HavenBot extends TeamsActivityHandler {
     } else if (text.startsWith("/talk") || text === "talk") {
       await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(buildDebriefCard())));
     } else if (text.startsWith("/pile") || text === "pile") {
-      await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(buildDoomPileInputCard())));
+      await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(buildDoomPileInputCard(!!user.plain_words))));
     } else if (text.startsWith("/feedback")) {
       await ctx.sendActivity(sanitise("Thanks for wanting to help Haven grow. What's one thing I could do better? (just type it)"));
     } else {
@@ -81,6 +82,9 @@ export class HavenBot extends TeamsActivityHandler {
     const user = getUser(userId);
     const openSession = getOpenSession(userId);
     const currentTask = openSession?.task_label ?? null;
+    if (user?.somatic_checkin) {
+      await ctx.sendActivity("Before we start: how does your body feel? If it's tense, try three slow breaths. No need to answer. 🌿");
+    }
     const card = buildSessionStartCard(currentTask, user?.default_session_minutes ?? 25);
     await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(card)));
   }
@@ -98,8 +102,9 @@ export class HavenBot extends TeamsActivityHandler {
   private async handleFreeText(ctx: TurnContext, userId: string, text: string): Promise<void> {
     const greetings = ["hi", "hello", "hey", "hiya"];
     if (greetings.some((g) => text.startsWith(g))) {
-      const day = new Date().toLocaleDateString("en-GB", { weekday: "long" });
-      const card = buildMorningCheckInCard(ctx.activity.from.name ?? "there", day);
+      const user = getUser(userId);
+      const day = new Date().toLocaleDateString("en-GB", { weekday: "long", timeZone: user?.timezone });
+      const card = buildMorningCheckInCard(ctx.activity.from.name ?? "there", day, !!user?.plain_words);
       await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(card)));
     } else {
       await ctx.sendActivity(
@@ -130,21 +135,25 @@ export class HavenBot extends TeamsActivityHandler {
     action: string,
     data: Record<string, unknown>
   ): Promise<void> {
+    const plain = !!getUser(userId)?.plain_words;
+    const say = (rich: string, plainText: string) => (plain ? plainText : rich);
+
     switch (action) {
       case "submitMorningTask":
       case "quickTask": {
         const task = (data.task ?? data.userTask ?? "something") as string;
-        await ctx.sendActivity(sanitise(`Got it — '${task}' is your one thing today. Even an incipient plan, one that's only just forming, is a plan. Ready when you are.\n\nType /start whenever you'd like to begin. 🌿`));
+        await ctx.sendActivity(sanitise(`Got it — '${task}' is your one thing today. ${say("Even an incipient plan, one that's only just forming, is a plan. ", "")}Ready when you are.\n\nType /start whenever you'd like to begin. 🌿`));
         break;
       }
 
+      case "setDuration":
       case "startSession": {
-        const task = (data.sessionTask ?? data.task ?? "your task") as string;
-        const minutes = (data.minutes ?? 0) as number;
+        const task = (data.sessionTask || data.task || "your task") as string;
         const user = getUser(userId);
+        const minutes = (data.minutes ?? user?.default_session_minutes ?? 0) as number;
 
         let questText = "";
-        if (user && (user as unknown as Record<string, unknown>).quest_mode) {
+        if (user?.quest_mode) {
           try {
             const questName = await generateQuestName(task);
             questText = `\n\n🗺️ **Quest: "${questName}"**`;
@@ -156,7 +165,7 @@ export class HavenBot extends TeamsActivityHandler {
         const sessionId = startSession(userId, task);
         const durationText = minutes > 0 ? ` for ${minutes} minutes` : "";
         await ctx.sendActivity(
-          sanitise(`Session started${durationText}. I'll be here, quiet and demure.${questText}\n\nJust begin whenever you open that task — no pressure. Type /done when you're ready to close.`)
+          sanitise(`Session started${durationText}. ${say("I'll be here, quiet and demure.", "I'll be here quietly.")}${questText}\n\nJust begin whenever you open that task — no pressure. Type /done when you're ready to close.`)
         );
         void sessionId;
         break;
@@ -173,10 +182,16 @@ export class HavenBot extends TeamsActivityHandler {
 
         const mood = moodFromContext({ feelResponse: feel });
         const feelResponses: Record<string, string> = {
-          good: "That's wonderful. You handled that adroitly. 🎉",
-          okay: "Okay is more than enough. Even if your mind flitted about, you showed up.",
-          hard: "Hard days count too. Whatever you managed — even just opening the file — that's something. Some progress is imperceptible while you're in it.",
-          unknown: "That's a valid answer. Some days are inscrutable, even to the person living them. You were there.",
+          good: say("That's wonderful. You handled that adroitly. 🎉", "That's wonderful. You did it well. 🎉"),
+          okay: say("Okay is more than enough. Even if your mind flitted about, you showed up.", "Okay is enough. You showed up."),
+          hard: say(
+            "Hard days count too. Whatever you managed — even just opening the file — that's something. Some progress is imperceptible while you're in it.",
+            "Hard days count too. Anything you did today counts, even opening the file."
+          ),
+          unknown: say(
+            "That's a valid answer. Some days are inscrutable, even to the person living them. You were there.",
+            "That's okay. You don't have to know. You were there."
+          ),
         };
 
         const response = feelResponses[feel] ?? feelResponses.unknown;
@@ -186,7 +201,8 @@ export class HavenBot extends TeamsActivityHandler {
 
       case "stuckReason": {
         const reason = data.reason as keyof typeof stuckReframes;
-        const reframe = stuckReframes[reason] ?? stuckReframes["no-start"];
+        const reframes = plain ? plainStuckReframes : stuckReframes;
+        const reframe = reframes[reason] ?? reframes["no-start"];
 
         let message = reframe;
         try {
@@ -196,6 +212,8 @@ export class HavenBot extends TeamsActivityHandler {
               ndPreset: user?.nd_preset ?? null,
               recentFeelResponses: [],
               displayName: ctx.activity.from.name ?? "there",
+              plainWords: plain,
+              inspirations: getInspirations(userId),
             },
             reason
           );
@@ -216,7 +234,7 @@ export class HavenBot extends TeamsActivityHandler {
         const reply = debriefReplies[data.reason as string];
         if (!reply) break;
         await ctx.sendActivity(
-          sanitise(`${reply.empathy}\n\n${reply.planning}`) +
+          sanitise(say(`${reply.empathy}\n\n${reply.planning}`, reply.plain)) +
             quoteBlock(userId, reply.mood) +
             "\n\nType /start for one small piece, or leave it for today. Both are fine."
         );
@@ -248,7 +266,7 @@ export class HavenBot extends TeamsActivityHandler {
           const card = buildPileItemCard(next.label, next.id, 1);
           await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(card)));
         } else {
-          await ctx.sendActivity(sanitise("Pile cleared. You've earned some craic: good company, good chat, a bit of fun. 🌿") + quoteBlock(userId, "small-wins"));
+          await ctx.sendActivity(sanitise(say("Pile cleared. You've earned some craic: good company, good chat, a bit of fun. 🌿", "The pile is clear. Go and do something fun. 🌿")) + quoteBlock(userId, "small-wins"));
         }
         break;
       }
@@ -258,7 +276,7 @@ export class HavenBot extends TeamsActivityHandler {
         skipPileItem(itemId);
         const next = getNextPileItem(userId);
         if (next) {
-          await ctx.sendActivity("Skipped, and I'm entirely unperturbed. Here's the next one:");
+          await ctx.sendActivity(say("Skipped, and I'm entirely unperturbed. Here's the next one:", "Skipped. That's fine. Here's the next one:"));
           const card = buildPileItemCard(next.label, next.id, 1);
           await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(card)));
         } else {
@@ -269,7 +287,12 @@ export class HavenBot extends TeamsActivityHandler {
 
       case "pileItemScary": {
         await ctx.sendActivity(
-          sanitise("Scary ones tend to lurk in the pile's shadowy recesses. Want to bring just this one into the light and break it into 3 tiny steps? Type /stuck and I'll help.")
+          sanitise(
+            say(
+              "Scary ones tend to lurk in the pile's shadowy recesses. Want to bring just this one into the light and break it into 3 tiny steps? Type /stuck and I'll help.",
+              "Some tasks feel scary. We can break this one into 3 tiny steps. Type /stuck and I'll help."
+            )
+          )
         );
         break;
       }
