@@ -10,14 +10,12 @@ const scroll = (at, selector, text, secs = 0.9) => ({ at, scroll: byText(selecto
 
 const known = { causes: { big: { yes: 1, no: 0 }, tired: { yes: 1, no: 0 } }, ideas: {}, lengths: { 15: { yes: 3, no: 0 } }, kinds: { filmmaker: 1 }, answers: { energy: "evening" }, own: [], declined: [], sessions: 3 };
 const clips = {
-  begin: { view: "", random: 0.76, secs: 8.4, random2: 0, steps: [
-    ...[..."Finish the report"].map((c, i) => ({ at: 2.0 + i * 0.06, type: c })), tap(4.7, ".choices span", "5 min"), scroll(5.0, "button", "Start", 0.6), tap(6.3, "button", "Start")] },
   vine: { view: "session", random: 0, secs: 7.2, session: 15, skip: 4500, steps: [] },
   together: { view: "stuck", random: 0, secs: 15, steps: [tap(2.8, ".answers button", "mountain"), tap(5.2, ".row button", "Yes"), tap(7.5, ".answers button", "that's it"), scroll(9.6, ".idea", "", 1.2)] },
-  remember: { view: "", random: 0.3, secs: 8, state: { tried: "slice", learned: known }, steps: [scroll(0, ".card", "", 0.01), tap(1.0, ".card button", "Yes"), scroll(1.5, ".doors button", "learned", 0.6), tap(2.3, ".doors button", "learned"), scroll(2.7, ".vine", "", 1), scroll(4.0, "button", "Remove", 0.8), tap(5.4, "button", "Remove")] },
-  slipped: { view: "slipped", random: 0.95, secs: 12, steps: [tap(2.4, ".answers button", "out of time"), tap(3.9, ".row button", "Yes"), tap(5.3, ".answers button", "that's it"), scroll(6.9, ".quote", "", 0.9)] },
-  hold: { view: "", random: 0.85, secs: 11, steps: [{ at: 3.1, press: "document.querySelector('.hold')", x: 0.12 }, { at: 6.2, slide: 0.88, secs: 2.2 }, { at: 9.0, release: true }] },
-  water: { view: "", random: 0.1, secs: 6, steps: [[1.0, 0.3, 0.72], [1.9, 0.82, 0.62], [2.8, 0.18, 0.85], [3.5, 0.5, 0.7]].map(([at, x, y]) => ({ at, tap: "document.querySelector('.hold')", x, y })) },
+  remember: { view: "learned", random: 0.3, secs: 4.5, state: { learned: known }, steps: [scroll(0.3, ".vine", "", 0.9), scroll(1.4, "button", "Remove", 0.7), tap(2.6, "button", "Remove")] },
+  slipped: { view: "slipped", random: 0.95, secs: 9.5, steps: [tap(1.3, ".answers button", "out of time"), tap(2.3, ".row button", "Yes"), tap(3.4, ".answers button", "that's it"), scroll(4.6, ".quote", "", 0.9)] },
+  hold: { view: "", random: 0.85, secs: 11, steps: [{ at: 2.7, press: "document.querySelector('.hold')", x: 0.12 }, { at: 7.0, slide: 0.88, secs: 1.7 }, { at: 9.2, release: true }] },
+  water: { view: "", random: 0.1, secs: 6, steps: [[0.8, 0.3, 0.72], [1.5, 0.82, 0.62], [2.2, 0.18, 0.85], [2.9, 0.5, 0.7]].map(([at, x, y]) => ({ at, tap: "document.querySelector('.hold')", x, y })) },
   night: { view: "rest", random: 0.6, secs: 9, sleep: "waves", steps: [scroll(0.3, ".choices", "Whale", 0.7), tap(3.2, ".choices span", "Whale song"), tap(4.5, ".choices span", "Rain on a pond"), tap(5.5, ".choices span", "Cat purr"), scroll(5.7, "button", "Play", 0.5), tap(6.5, ".page button.primary", "Play")] },
   yours: { view: "yours", random: 0.76, secs: 9.8, steps: [scroll(0.1, ".choices", "Pale", 1), tap(2.7, ".choices span", "Dark"), tap(3.6, ".toggle input, .toggle", "Plain words"), tap(5.2, ".choices span", "Off")] },
 };
