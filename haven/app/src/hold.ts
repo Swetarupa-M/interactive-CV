@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { bassMove, bassStart, bassStop } from "./sound";
+import { bassMove, bassStart, bassStop, plip } from "./sound";
+import { taps } from "./moments";
 import { touch } from "./Flow";
 import { useHaven } from "./store";
 
@@ -11,11 +12,15 @@ export function useHold() {
   const [spot, setSpot] = useState<{ x: number; y: number } | null>(null);
   const holding = useRef(false);
 
-  const start = (x: number, y: number) => {
+  const start = (pressed: Element, x: number, y: number) => {
     holding.current = true;
     setSpot({ x, y });
     Object.assign(touch, { x, y, held: true });
     bassStart(x);
+    if (pressed.closest(".scene")?.querySelector(".picture:last-of-type[data-water]")) {
+      taps.push({ x, y, at: performance.now() / 1000 + 20 });
+      plip();
+    }
   };
   const stop = () => {
     if (!holding.current) return;
@@ -47,7 +52,7 @@ export function useHold() {
       onPointerDown: (e: PointerEvent) => {
         if (!e.isPrimary || e.button !== 0) return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        start(...place(e));
+        start(e.currentTarget, ...place(e));
       },
       onPointerMove: (e: PointerEvent) => {
         if (!holding.current || !e.isPrimary) return;
@@ -61,7 +66,7 @@ export function useHold() {
       onKeyDown: (e: KeyboardEvent) => {
         if (!isHoldKey(e)) return;
         e.preventDefault();
-        if (!e.repeat) start(0.5, 0.5);
+        if (!e.repeat) start(e.currentTarget, 0.5, 0.5);
       },
       onKeyUp: (e: KeyboardEvent) => isHoldKey(e) && stop(),
       onBlur: stop,

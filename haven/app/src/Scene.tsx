@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Flow, type FlowId } from "./Flow";
+import { Flow, WATER, type FlowId } from "./Flow";
 import { useHold } from "./hold";
 import { useHaven } from "./store";
 
@@ -52,23 +52,33 @@ const CATS = {
 } satisfies Record<string, CatArt>;
 type CatId = keyof typeof CATS;
 
-const SCENES: Record<SceneId, { cats: CatId[]; flow: FlowId }> = {
-  rest: { cats: ["drape", "loaf", "curl", "stretch"], flow: "marble" },
-  focus: { cats: ["sit", "book", "scarf", "peek"], flow: "relief" },
-  happy: { cats: ["sit", "glare", "mug", "scarf"], flow: "rays" },
-  comfort: { cats: ["sit", "blanket", "back"], flow: "moon" },
-  sleep: { cats: ["back", "blanket"], flow: "moon" },
-  coffee: { cats: ["mug", "drape", "book", "glare"], flow: "steam" },
+/** Pictures where something happens. Each has its own background, and may have a cat in front. */
+const STORIES = {
+  lake: { flow: "lake", alt: "A black cat on a jetty, looking out over a lake while drops make ripples" },
+  house: { flow: "house", alt: "A black cat climbing up a house to sit on the roof" },
+  wool: { flow: "wool", alt: "A black cat playing with a cotton ball" },
+  branch: { flow: "branch", alt: "A small bird flying in to sit on a branch" },
+  rain: { flow: "rain", alt: "Rain making ripples in a puddle", cat: "blanket" },
+} satisfies Record<string, { flow: FlowId; alt: string; cat?: CatId }>;
+type StoryId = keyof typeof STORIES;
+
+const SCENES: Record<SceneId, { pictures: Array<CatId | StoryId>; flow: FlowId }> = {
+  rest: { pictures: ["drape", "lake", "loaf", "curl", "stretch"], flow: "marble" },
+  focus: { pictures: ["sit", "house", "book", "scarf", "peek"], flow: "relief" },
+  happy: { pictures: ["sit", "wool", "glare", "mug", "scarf"], flow: "rays" },
+  comfort: { pictures: ["sit", "rain", "blanket", "back"], flow: "moon" },
+  sleep: { pictures: ["back", "blanket"], flow: "moon" },
+  coffee: { pictures: ["mug", "branch", "drape", "book", "glare"], flow: "steam" },
 };
 
 const turns: Partial<Record<SceneId, number>> = {};
-/** Works through a scene's cats in order, so the same one never appears twice running. */
-function nextCat(id: SceneId, vary: boolean): CatId {
-  const { cats } = SCENES[id];
-  if (!vary) return cats[0];
-  const turn = (turns[id] ?? Math.floor(Math.random() * cats.length)) + 1;
+/** Works through a scene's pictures in order, so the same one never appears twice running. */
+function nextPicture(id: SceneId, vary: boolean): CatId | StoryId {
+  const { pictures } = SCENES[id];
+  if (!vary) return pictures[0];
+  const turn = (turns[id] ?? Math.floor(Math.random() * pictures.length)) + 1;
   turns[id] = turn;
-  return cats[turn % cats.length];
+  return pictures[turn % pictures.length];
 }
 
 /** Steam from the mug, drawn over the cat. */
@@ -139,12 +149,15 @@ function useGlance() {
 
 function Picture({ id, state }: { id: SceneId; state: "first" | "arriving" | "leaving" }) {
   const vary = useHaven((s) => s.settings.catVariety);
-  const [cat] = useState(() => nextCat(id, vary));
+  const [picture] = useState(() => nextPicture(id, vary));
+  const story: { flow: FlowId; alt: string; cat?: CatId } | null = picture in STORIES ? STORIES[picture as StoryId] : null;
+  const flow = story?.flow ?? SCENES[id].flow;
+  const cat = story ? story.cat : (picture as CatId);
   return (
-    <div className={`picture scene-${id} ${state}`} aria-hidden={state === "leaving"}>
-      <Flow id={SCENES[id].flow} />
-      {id === "rest" && <Ledge />}
-      <Cat id={cat} />
+    <div className={`picture scene-${id} ${state}`} aria-hidden={state === "leaving"} data-water={WATER.includes(flow) || undefined}>
+      {story ? <div role="img" aria-label={story.alt}><Flow id={flow} /></div> : <Flow id={flow} />}
+      {id === "rest" && !story && <Ledge />}
+      {cat && <Cat id={cat} />}
     </div>
   );
 }

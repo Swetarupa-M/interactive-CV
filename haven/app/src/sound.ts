@@ -1,4 +1,4 @@
-const FILES = ["purr", "fireside", "whales", "stream", "night", "train"] as const;
+const FILES = ["purr", "fireside", "whales", "stream", "night", "train", "drops", "pond"] as const;
 type FileId = (typeof FILES)[number];
 export type SoundId = "none" | FileId | "rain" | "waves" | "pink" | "brown" | "chimes";
 
@@ -10,6 +10,8 @@ export const sounds: Sound[] = [
   { id: "whales", label: "Whale song", about: "Slow, deep and far away", sleep: true },
   { id: "waves", label: "Slow waves", about: "In and out", sleep: true },
   { id: "rain", label: "Rain on leaves", about: "Steady, light", sleep: true },
+  { id: "drops", label: "Water drops", about: "Slow, with space between", sleep: true },
+  { id: "pond", label: "Rain on a pond", about: "Soft plinks up close", sleep: true },
   { id: "stream", label: "Forest stream", about: "Water over stones" },
   { id: "night", label: "Summer night", about: "Distant crickets", sleep: true },
   { id: "train", label: "Night train", about: "Muffled, rhythmic", sleep: true },
@@ -236,6 +238,23 @@ export function chime(kind: "begin" | "finish"): void {
   const ac = audio();
   const notes = kind === "begin" ? [SCALE[0], SCALE[3]] : [SCALE[3], SCALE[2], SCALE[0]];
   notes.forEach((f, i) => note(ac, master, f, 0.2, 3.5, i * 0.45));
+}
+
+/** One water drop: a tone that slides up as the bubble closes, then a smaller one after it. */
+export function plip(): void {
+  const ac = audio();
+  const base = 420 + Math.random() * 260;
+  for (const [wait, pitch, level] of [[0.02, 1, 0.34], [0.13, 1.5, 0.12], [0.3, 1.02, 0.06]]) {
+    const at = ac.currentTime + wait, osc = ac.createOscillator(), gain = ac.createGain();
+    osc.frequency.setValueAtTime(base * pitch, at);
+    osc.frequency.exponentialRampToValueAtTime(base * pitch * 2.1, at + 0.09);
+    gain.gain.setValueAtTime(0, at);
+    gain.gain.linearRampToValueAtTime(level, at + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0005, at + 0.22);
+    osc.connect(gain).connect(master);
+    osc.start(at);
+    osc.stop(at + 0.25);
+  }
 }
 
 const BASS = [65.41, 73.42, 82.41, 98, 110]; // the same scale, two octaves down

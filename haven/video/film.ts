@@ -1,5 +1,6 @@
 // The film, drawn one exact frame at a time: window.show(n) paints frame n.
 import { knot, painters, touch, type FlowId } from "../app/src/Flow";
+import { allDrawings, art, branch, house, lake, rain, wool, type Place } from "../app/src/moments";
 
 const FPS = 30, W = 1920, H = 1080, LEAD = 0.7, WAVE = 1.15;
 type Word = { text: string; at: number };
@@ -40,29 +41,6 @@ function thread(g: CanvasRenderingContext2D, t: number) {
   g.stroke();
 }
 
-/** A vine that climbs behind everything. */
-function vine(g: CanvasRenderingContext2D, t: number) {
-  const grown = ease((t - 0.2) / 5);
-  const at = (u: number): [number, number] => [150 + u * 1720, 985 - u * 250 + Math.sin(u * 13 + t * 0.35) * 62 * (0.5 + u * 0.7)];
-  g.strokeStyle = g.fillStyle = "#56641f";
-  g.lineWidth = 7;
-  g.lineCap = "round";
-  g.beginPath();
-  for (let i = 0; i <= 240 * grown; i++) { const [x, y] = at(i / 240); if (i) g.lineTo(x, y); else g.moveTo(x, y); }
-  g.stroke();
-  for (let k = 1; k < 20; k++) {
-    const u = k / 20, open = out((grown - u) * 9);
-    if (open <= 0) continue;
-    const [x, y] = at(u), side = k % 2 ? 1 : -1;
-    g.save();
-    g.translate(x, y);
-    g.rotate(side * (0.95 + Math.sin(t * 1.3 + k) * 0.1) - 0.1);
-    g.scale(open * 2.1, open * 2.1 * side);
-    g.fill(new Path2D("M0 0C10-9 28-9 42 0C28 5 12 6 0 0Z"));
-    g.restore();
-  }
-}
-
 /** The tiled ledge the draped cat lies on. */
 function ledge(g: CanvasRenderingContext2D) {
   const top = 690;
@@ -84,8 +62,8 @@ function ledge(g: CanvasRenderingContext2D) {
 
 /** A whale that swims past the moon, drawn like the cats: flat black with scratched lines. */
 function whale(g: CanvasRenderingContext2D, t: number) {
-  if (t < 1.5) return;
-  const L = 640, swim = t - 1.5, cx = 420 + swim * 235, cy = 175 + Math.sin(swim * 0.9) * 34;
+  if (t < 0.7) return;
+  const L = 640, swim = t - 0.7, cx = 380 + swim * 270, cy = 175 + Math.sin(swim * 0.9) * 34;
   const spine = (u: number): [number, number] => [cx + (0.5 - u) * L, cy + Math.sin(u * 3.2 - swim * 2.1) * 34 * u * u + u * 8];
   const nose = (u: number) => (u < 0.2 ? Math.sqrt(1 - (1 - u / 0.2) ** 2) : 1);
   const top = (u: number) => nose(u) * (14 + 66 * Math.cos(Math.max(0, u - 0.22) * 1.95) ** 1.4);
@@ -125,18 +103,24 @@ function untangle(g: CanvasRenderingContext2D, t: number) {
   g.fillStyle = clear; g.fillRect(0, 0, W, H);
 }
 
+/** Places one of the app's living pictures in the frame. */
+const colours: Record<string, string> = { "--marble": "#44521f", "--marble-1": "#2f3a16", "--marble-2": "#5f6f33", "--marble-3": "#4b5a35", "--vein": "#93a261", "--tile": "#ded4c0" };
+const live = (paint: (f: Parameters<typeof lake>[0], place?: Place) => void, place: Place | ((t: number) => Place), wait = 0) =>
+  (g: CanvasRenderingContext2D, t: number) => paint({ g, w: W, h: H, t: t + 20, s: Math.max(0, t - wait), css: (n) => colours[n] }, typeof place === "function" ? place(t) : place);
+
 const specs: Spec[] = [
-  { secs: 8.8, tone: "dark", colour: "#5b191d", from: "up", words: { x: 130, w: 690, size: 78 }, extra: thread, cats: [{ id: "back", size: 620, x: 1130, y: 500 }, { id: "glare", size: 1060, x: 910, y: 110, delay: 2.75 }] },
-  { secs: 7.2, tone: "dark", colour: "#313c17", flow: "marble", from: "up", words: { x: 150, w: 1500, size: 66, big: 190 }, extra: ledge, cats: [{ id: "drape", size: 900, x: 960, y: 339 }] },
-  { secs: 7.4, tone: "light", colour: "#9ca653", flow: "relief", from: "left", words: { x: 150, w: 760, size: 88 }, phone: { x: 1330, clip: "begin" }, cats: [{ id: "peek", size: 700, x: 700, y: 440, delay: 3.5 }] },
-  { secs: 7.2, tone: "light", colour: "#f4ecda", flow: "page", from: "up", words: { x: 150, w: 840, size: 92 }, phone: { x: 1260, clip: "vine" }, extra: vine },
-  { secs: 11, tone: "dark", colour: "#5b191d", from: "down", words: { x: 150, w: 900, size: 76 }, phone: { x: 1260, clip: "together" }, extra: untangle },
-  { secs: 9.6, tone: "light", colour: "#fdc903", flow: "rays", flowW: 3118, fadeLeft: true, from: "left", words: { x: 150, w: 720, size: 74 }, phone: { x: 1330, clip: "together", offset: 11, then: { at: 3.5, clip: "remember" } }, cats: [{ id: "sit", size: 760, x: 740, y: 480, delay: 3.2 }] },
-  { secs: 7.6, tone: "light", colour: "#9ca653", flow: "relief", from: "up", words: { x: 150, w: 740, size: 84 }, phone: { x: 1330, clip: "slipped" }, cats: [{ id: "scarf", size: 640, x: 790, y: 520, delay: 1.2 }] },
-  { secs: 9.8, tone: "dark", colour: "#313c17", flow: "marble", from: "up", words: { x: 150, w: 780, size: 90 }, phone: { x: 1260, clip: "breathe" } },
-  { secs: 9, tone: "dark", colour: "#3d0f13", flow: "moon", flowW: 2210, from: "down", words: { x: 700, w: 600, size: 70 }, phone: { x: 150, clip: "night" }, extra: whale, cats: [{ id: "back", size: 620, x: 1330, y: 500 }] },
-  { secs: 9.6, tone: "light", colour: "#d2803f", flow: "steam", fadeLeft: true, from: "left", words: { x: 150, w: 700, size: 78 }, phone: { x: 1330, clip: "yours" }, cats: [{ id: "mug", size: 640, x: 780, y: 520, delay: 0.4 }] },
-  { secs: 7.4, tone: "light", colour: "#9ca653", flow: "relief", from: "up", words: { x: 150, w: 1620, size: 64, big: 150 },
+  // Each scene lasts as long as its line plus a short breath, so nobody waits for the next one.
+  { secs: 7.05, tone: "dark", colour: "#5b191d", from: "up", words: { x: 130, w: 690, size: 78 }, extra: thread, cats: [{ id: "back", size: 620, x: 1130, y: 500 }, { id: "glare", size: 1060, x: 910, y: 110, delay: 2.6 }] },
+  { secs: 5.35, tone: "dark", colour: "#313c17", flow: "marble", from: "up", words: { x: 150, w: 1000, size: 66, big: 190 }, extra: (g, t) => { ledge(g); live(branch, { size: 0.86, ground: 0.2 }, 0.1)(g, t); }, cats: [{ id: "drape", size: 900, x: 860, y: 339 }] },
+  { secs: 4.95, tone: "light", colour: "#9ca653", flow: "relief", from: "left", words: { x: 150, w: 760, size: 88 }, phone: { x: 1330, clip: "begin" }, cats: [{ id: "peek", size: 700, x: 700, y: 440, delay: 2.4 }] },
+  { secs: 4.8, tone: "light", colour: "#9ca653", flow: "relief", from: "up", words: { x: 110, w: 560, size: 78 }, phone: { x: 1430, clip: "vine", offset: 1.4 }, extra: live(house, { x: 0.545, size: 0.86, pace: 2.35 }) },
+  { secs: 8.5, tone: "dark", colour: "#5b191d", from: "down", words: { x: 150, w: 900, size: 76 }, phone: { x: 1260, clip: "together" }, extra: untangle },
+  { secs: 7.5, tone: "light", colour: "#fdc903", flow: "rays", flowW: 3118, fadeLeft: true, from: "left", words: { x: 150, w: 720, size: 70 }, phone: { x: 1400, clip: "together", offset: 11, then: { at: 2.5, clip: "remember" } }, extra: live(wool, { x: 0.548, size: 0.62, ground: 0.965 }, 0.7) },
+  { secs: 5.3, tone: "dark", colour: "#3f4c1d", from: "up", words: { x: 150, w: 740, size: 80 }, phone: { x: 1330, clip: "slipped" }, extra: live(rain, (t) => ({ ground: 0.8, amount: 1 - 0.85 * ease((t - 3.4) / 1.6) })), cats: [{ id: "scarf", size: 640, x: 790, y: 520, delay: 0.5 }] },
+  { secs: 7.6, tone: "dark", colour: "#313c17", from: "up", words: { x: 150, w: 760, size: 82 }, phone: { x: 1410, clip: "breathe" }, extra: live(lake, { x: 0.585, size: 0.52, sun: 0.475, near: 0.42 }) },
+  { secs: 6.5, tone: "dark", colour: "#3d0f13", flow: "moon", flowW: 2210, from: "down", words: { x: 700, w: 600, size: 70 }, phone: { x: 150, clip: "night" }, extra: whale, cats: [{ id: "back", size: 620, x: 1330, y: 500 }] },
+  { secs: 7.6, tone: "light", colour: "#d2803f", flow: "steam", fadeLeft: true, from: "left", words: { x: 150, w: 700, size: 78 }, phone: { x: 1330, clip: "yours" }, cats: [{ id: "mug", size: 640, x: 780, y: 520, delay: 0.3 }] },
+  { secs: 7.6, tone: "light", colour: "#9ca653", flow: "relief", from: "up", words: { x: 150, w: 1620, size: 64, big: 150 },
     cats: [{ id: "scarf", size: 600, x: -40, y: 560, delay: 0 }, { id: "blanket", size: 600, x: 1360, y: 580, delay: 0.6 }, { id: "mug", size: 640, x: 320, y: 540, delay: 0.2 }, { id: "book", size: 640, x: 680, y: 560, delay: 0.4 }, { id: "sit", size: 820, x: 960, y: 560, delay: 0.5 }] },
 ];
 
@@ -228,8 +212,8 @@ async function paint(i: number, real: number, filmTime: number) {
   b.band.style.clipPath = wave(clamp(p * 1.0 + 0.0), spec.from, film + 0.5, -0.09);
 
   const breathing = spec.phone?.clip === "breathe";
-  touch.press = breathing ? ease((t - 4.7) / 0.7) * (1 - ease((t - 8.3) / 0.5)) * 2.4 : 0;
-  touch.x = 1489 / W; touch.y = 0.56;
+  touch.press = breathing ? ease((t - 4.7) / 0.7) * (1 - ease((t - 7.1) / 0.5)) * 2.4 : 0;
+  touch.x = 1639 / W; touch.y = 0.56;
   g.clearRect(0, 0, W, H);
   const styles = getComputedStyle(b.root);
   const css = (n: string) => styles.getPropertyValue(n).trim();
@@ -245,8 +229,8 @@ async function paint(i: number, real: number, filmTime: number) {
     for (let k = 0; k < 9; k++) {
       const age = t - 4.7 - k * 0.42;
       if (age < 0 || t > 10 || age > 3) continue;
-      g.globalAlpha = 0.75 * (1 - age / 3) * (1 - ease((t - 8.3) / 0.8));
-      g.beginPath(); g.arc(1489, 600, 120 + age * 430, 0, 7); g.stroke();
+      g.globalAlpha = 0.75 * (1 - age / 3) * (1 - ease((t - 7.1) / 0.8));
+      g.beginPath(); g.arc(1639, 600, 120 + age * 430, 0, 7); g.stroke();
     }
     g.globalAlpha = 1;
   }
@@ -289,9 +273,10 @@ async function paint(i: number, real: number, filmTime: number) {
 declare global { interface Window { clips: string; counts: Record<string, number>; prepare: (l: Lines) => Promise<{ frames: number; starts: number[]; lead: number }>; show: (n: number) => Promise<void> } }
 
 window.prepare = async (lines) => {
+  art.base = "../app/public/cats/";
   built = specs.map((s, i) => build(s, lines[i]));
   await Promise.all([document.fonts.load("600 80px Fraunces"), document.fonts.load("700 80px Atkinson")]);
-  await Promise.all([...document.images].map((im) => im.decode()));
+  await Promise.all([...document.images, ...allDrawings()].map((im) => im.decode()));
   return { frames: Math.round(total * FPS), starts, lead: LEAD };
 };
 window.show = async (n) => {

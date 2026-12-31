@@ -15,8 +15,8 @@ const clips = {
   vine: { view: "session", random: 0, secs: 7.2, session: 15, skip: 4500, steps: [] },
   together: { view: "stuck", random: 0, secs: 15, steps: [tap(2.4, ".answers button", "mountain"), tap(4.5, ".row button", "Yes"), tap(7.7, ".answers button", "that's it"), scroll(9.6, ".idea", "", 1.2)] },
   remember: { view: "", random: 0.3, secs: 6.4, state: { tried: "slice", learned: known }, steps: [scroll(0, ".card", "", 0.01), tap(1.0, ".card button", "Yes"), scroll(1.9, ".doors button", "learned", 0.8), tap(3.0, ".doors button", "learned"), scroll(3.7, ".vine", "", 1)] },
-  slipped: { view: "slipped", random: 0.67, secs: 7.8, steps: [tap(2.5, ".answers button", "out of time"), tap(4.4, ".row button", "Yes"), tap(6.3, ".answers button", "that's it")] },
-  breathe: { view: "breathe", random: 0.76, secs: 9.8, steps: [scroll(0.4, ".breath", "", 0.8), { at: 4.7, press: "document.querySelector('.breath')" }, { at: 8.3, release: true }] },
+  slipped: { view: "slipped", random: 0.67, secs: 7, steps: [tap(1.7, ".answers button", "out of time"), tap(3.1, ".row button", "Yes"), tap(4.5, ".answers button", "that's it")] },
+  breathe: { view: "breathe", random: 0.76, secs: 9.8, steps: [scroll(0.4, ".breath", "", 0.8), { at: 4.7, press: "document.querySelector('.breath')" }, { at: 7.1, release: true }] },
   night: { view: "rest", random: 0.6, secs: 9, sleep: "waves", steps: [scroll(0.3, ".choices", "Whale", 0.7), tap(2.2, ".choices span", "Whale song"), tap(3.8, ".choices span", "Cat purr"), scroll(4.2, "button", "Play", 0.7), tap(5.3, ".page button.primary", "Play")] },
   yours: { view: "yours", random: 0.76, secs: 9.8, steps: [scroll(0.1, ".choices", "Pale", 1), tap(1.9, ".choices span", "Dark"), tap(3.9, ".toggle input, .toggle", "Plain words"), tap(6.1, ".choices span", "Off")] },
 };

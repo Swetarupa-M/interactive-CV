@@ -1,6 +1,6 @@
 # Haven explainer film
 
-About 95 seconds, 1920×1080. The phone in the film shows the real app, recorded frame by frame.
+About 73 seconds, 1920×1080. The phone in the film shows the real app, recorded frame by frame.
 
 1. Build and serve the app: `npm run build && npx vite preview --port 4173` in `haven/app`.
 2. Record the app: `node capture.cjs http://localhost:4173/ clips`
@@ -8,4 +8,4 @@ About 95 seconds, 1920×1080. The phone in the film shows the real app, recorded
 4. Draw the film: `node render.cjs clips lines.json out`
 5. Mix the sound: `python soundtrack.py out/info.json voice.mp3 music.mp3 sound.wav`, then join the parts and the sound with ffmpeg.
 
-`node` steps need Playwright. The voice (Imogen, `eleven_v4`) and score (`eleven_music_v2_5`) were made with ElevenLabs. `lines.json` holds where each scene sits in the voice recording and when each word is spoken.
+`node` steps need Playwright. The voice (Imogen, `eleven_v4`) and score (`eleven_music_v2_5`) were made with ElevenLabs. `lines.json` holds where each scene sits in the voice recording and when each word is spoken. The rain and water drops are ElevenLabs sound effects; the bird, paws and chimes are made in `soundtrack.py`.

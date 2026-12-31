@@ -1,7 +1,13 @@
 import { useEffect, useRef } from "react";
+import { DRAWN, branch, house, lake, rain, taps, wool } from "./moments";
 
 type Rgb = string;
-export type FlowId = "marble" | "relief" | "rays" | "moon" | "steam" | "page" | "knot";
+export type FlowId = "marble" | "relief" | "rays" | "moon" | "steam" | "page" | "knot" | "lake" | "rain" | "house" | "wool" | "branch";
+
+/** Pictures with water in them, where a touch falls like a drop. */
+export const WATER: readonly FlowId[] = ["lake", "rain"];
+/** The moment to show when movement is off. */
+const STILL: Partial<Record<FlowId, number>> = { lake: 3.4, rain: 6, house: 14, wool: 1.6, branch: 9 };
 
 /** Where the finger or pointer is, and how strongly it is pressing (0 to 1). Shared so the art and the cat react together. */
 export const touch = { x: 0.5, y: 0.5, press: 0, held: false };
@@ -14,7 +20,7 @@ const TAU = Math.PI * 2;
 const drift = (a: number, b: number, t: number) =>
   Math.sin(a * 1.7 + t * 0.42) * 0.5 + Math.sin(b * 2.3 - t * 0.31 + a) * 0.3 + Math.sin((a + b) * 3.1 + t * 0.55) * 0.2;
 
-export interface Frame { g: CanvasRenderingContext2D; w: number; h: number; t: number; css: (name: string) => Rgb }
+export interface Frame { g: CanvasRenderingContext2D; w: number; h: number; t: number; /** Seconds since this picture appeared. */ s: number; css: (name: string) => Rgb }
 
 /** Pushes a point outwards around the finger, so lines part and ripple under it. */
 function part(x: number, y: number, w: number, h: number, t: number): [number, number] {
@@ -37,6 +43,11 @@ function line(f: Frame, n: number, at: (u: number) => [number, number]) {
 }
 
 export const painters: Record<FlowId, (f: Frame) => void> = {
+  lake: (f) => lake(f),
+  rain: (f) => rain(f),
+  house: (f) => { painters.relief(f); house(f); },
+  wool: (f) => { painters.rays(f); wool(f); },
+  branch: (f) => { painters.steam(f); branch(f); },
   /** Green marble: broad ribbons that slide past each other like slow water. */
   marble(f) {
     const { g, w, h, t, css } = f;
@@ -216,13 +227,15 @@ export function Flow({ id, className }: { id: FlowId; className?: string }) {
       if (!cache.has(name)) cache.set(name, styles.getPropertyValue(name).trim());
       return cache.get(name)!;
     };
+    const born = performance.now();
     let w = 0, h = 0, frame = 0, last = -1, seen = true;
 
     const draw = (now: number) => {
       if (!w) return;
       if (id !== "page" && id !== "knot") touch.press += ((touch.held ? 1 : 0) - touch.press) * 0.07;
       g.clearRect(0, 0, w, h);
-      painters[id]({ g, w, h, t: now / 1000 + 20, css });
+      while (taps.length && now / 1000 + 20 - taps[0].at > 4) taps.shift();
+      painters[id]({ g, w, h, t: now / 1000 + 20, s: still() ? STILL[id] ?? 0 : (now - born) / 1000, css });
     };
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -255,8 +268,11 @@ export function Flow({ id, className }: { id: FlowId; className?: string }) {
     view.observe(canvas);
     const look = new MutationObserver(start);
     look.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion", "data-look"] });
+    const arrived = () => { if (still()) draw(0); };
+    addEventListener(DRAWN, arrived);
     start();
     return () => {
+      removeEventListener(DRAWN, arrived);
       cancelAnimationFrame(frame);
       size.disconnect();
       view.disconnect();
