@@ -1,0 +1,198 @@
+export type SoundId = "none" | "purr" | "fireside" | "rain" | "waves" | "brown" | "chimes";
+
+export const sounds: Array<{ id: SoundId; label: string; about: string }> = [
+  { id: "none", label: "Quiet", about: "No sound" },
+  { id: "purr", label: "Cat purr", about: "Low and close" },
+  { id: "fireside", label: "Fireside", about: "Soft embers" },
+  { id: "rain", label: "Rain on leaves", about: "Steady, light" },
+  { id: "waves", label: "Slow waves", about: "In and out" },
+  { id: "brown", label: "Deep hush", about: "Brown noise that covers chatter" },
+  { id: "chimes", label: "Wandering chimes", about: "Sparse, never repeats" },
+];
+
+const FADE = 1.5;
+const SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25]; // C major pentatonic: no clashing notes
+
+let ctx: AudioContext | null = null;
+let master: GainNode;
+let volume = 0.5;
+let current: { id: SoundId; stop: () => void } | null = null;
+let request = 0;
+
+function audio(): AudioContext {
+  if (!ctx) {
+    ctx = new AudioContext();
+    master = ctx.createGain();
+    master.gain.value = volume;
+    const limiter = ctx.createDynamicsCompressor(); // nothing can jump out suddenly
+    limiter.threshold.value = -18;
+    limiter.ratio.value = 12;
+    master.connect(limiter).connect(ctx.destination);
+  }
+  void ctx.resume();
+  return ctx;
+}
+
+/** Blends the tail into the start so a loop has no click or gap. */
+function seamless(ac: AudioContext, input: Float32Array, rate: number, seconds: number): AudioBuffer {
+  const seam = Math.floor(rate * seconds);
+  const length = input.length - seam;
+  const buffer = ac.createBuffer(1, length, rate);
+  const out = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) {
+    const t = i / seam;
+    out[i] = t < 1 ? input[i] * Math.sqrt(t) + input[length + i] * Math.sqrt(1 - t) : input[i];
+  }
+  return buffer;
+}
+
+function noise(ac: AudioContext, brown: boolean): AudioBuffer {
+  const raw = new Float32Array(ac.sampleRate * 13);
+  let last = 0;
+  for (let i = 0; i < raw.length; i++) {
+    const white = Math.random() * 2 - 1;
+    last = brown ? (last + 0.02 * white) / 1.02 : white;
+    raw[i] = brown ? last * 1.5 : last * 0.5;
+  }
+  return seamless(ac, raw, ac.sampleRate, 1);
+}
+
+function loop(ac: AudioContext, buffer: AudioBuffer, out: AudioNode): () => void {
+  const src = ac.createBufferSource();
+  src.buffer = buffer;
+  src.loop = true;
+  src.connect(out);
+  src.start();
+  return () => src.stop();
+}
+
+function filter(ac: AudioContext, type: BiquadFilterType, frequency: number): BiquadFilterNode {
+  const f = ac.createBiquadFilter();
+  f.type = type;
+  f.frequency.value = frequency;
+  return f;
+}
+
+function note(ac: AudioContext, out: AudioNode, frequency: number, level: number, length: number, delay = 0): void {
+  const at = ac.currentTime + delay;
+  [1, 2.01].forEach((ratio, i) => {
+    const osc = ac.createOscillator();
+    const env = ac.createGain();
+    osc.frequency.value = frequency * ratio;
+    env.gain.setValueAtTime(0, at);
+    env.gain.linearRampToValueAtTime(level / (i * 4 + 1), at + 0.04);
+    env.gain.exponentialRampToValueAtTime(0.0001, at + length / (i + 1));
+    osc.connect(env).connect(out);
+    osc.start(at);
+    osc.stop(at + length + 0.1);
+  });
+}
+
+function repeatedly(minMs: number, maxMs: number, fn: () => void): () => void {
+  let timer = 0;
+  const next = () => {
+    timer = window.setTimeout(() => {
+      fn();
+      next();
+    }, minMs + Math.random() * (maxMs - minMs));
+  };
+  next();
+  return () => clearTimeout(timer);
+}
+
+async function build(id: SoundId, ac: AudioContext, out: AudioNode): Promise<() => void> {
+  switch (id) {
+    case "purr":
+    case "fireside": {
+      const res = await fetch(`./sounds/${id}.mp3`);
+      if (!res.ok) throw new Error(`Sound ${id} is unavailable`);
+      const file = await ac.decodeAudioData(await res.arrayBuffer());
+      return loop(ac, seamless(ac, file.getChannelData(0), file.sampleRate, 2), out);
+    }
+    case "brown":
+      return loop(ac, noise(ac, true), out);
+    case "waves": {
+      const tone = filter(ac, "lowpass", 700);
+      const swell = ac.createGain();
+      const lfo = ac.createOscillator();
+      const depth = ac.createGain();
+      swell.gain.value = 0.55;
+      depth.gain.value = 0.4;
+      lfo.frequency.value = 0.1; // one wave every ten seconds, the pace of a slow breath
+      lfo.connect(depth).connect(swell.gain);
+      lfo.start();
+      tone.connect(swell).connect(out);
+      const stop = loop(ac, noise(ac, true), tone);
+      return () => {
+        stop();
+        lfo.stop();
+      };
+    }
+    case "rain": {
+      const high = filter(ac, "highpass", 900);
+      const low = filter(ac, "lowpass", 5200);
+      const level = ac.createGain();
+      level.gain.value = 0.22;
+      high.connect(low).connect(level).connect(out);
+      const stop = loop(ac, noise(ac, false), high);
+      const drops = repeatedly(500, 2200, () => note(ac, out, 700 + Math.random() * 500, 0.03, 0.25));
+      return () => {
+        stop();
+        drops();
+      };
+    }
+    case "chimes": {
+      let step = 2;
+      const play = () => {
+        step = Math.min(SCALE.length - 1, Math.max(0, step + Math.floor(Math.random() * 3) - 1));
+        note(ac, out, SCALE[step], 0.22, 4);
+      };
+      play();
+      return repeatedly(2200, 4800, play);
+    }
+    default:
+      return () => {};
+  }
+}
+
+/** Must first be called from a tap: browsers only allow sound after one. */
+export async function playSound(id: SoundId): Promise<void> {
+  if (current?.id === id) {
+    void ctx?.resume();
+    return;
+  }
+  const mine = ++request;
+  current?.stop();
+  current = null;
+  if (id === "none") return;
+  const ac = audio();
+  const fade = ac.createGain();
+  fade.gain.value = 0;
+  fade.connect(master);
+  const stopSource = await build(id, ac, fade);
+  if (mine !== request) return stopSource();
+  fade.gain.setValueAtTime(0, ac.currentTime);
+  fade.gain.linearRampToValueAtTime(1, ac.currentTime + FADE);
+  current = {
+    id,
+    stop: () => {
+      fade.gain.cancelScheduledValues(ac.currentTime);
+      fade.gain.setTargetAtTime(0, ac.currentTime, FADE / 4);
+      setTimeout(() => {
+        stopSource();
+        fade.disconnect();
+      }, FADE * 1500);
+    },
+  };
+}
+
+export function setVolume(v: number): void {
+  volume = v;
+  if (ctx) master.gain.setTargetAtTime(v, ctx.currentTime, 0.1);
+}
+
+export function chime(kind: "begin" | "finish"): void {
+  const ac = audio();
+  const notes = kind === "begin" ? [SCALE[0], SCALE[3]] : [SCALE[3], SCALE[2], SCALE[0]];
+  notes.forEach((f, i) => note(ac, master, f, 0.2, 3.5, i * 0.45));
+}

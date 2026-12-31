@@ -1,0 +1,440 @@
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Scene, Vine, type SceneId } from "./Scene";
+import { pickQuote, type Quote } from "./quotes";
+import { chime, playSound, setVolume, sounds, type SoundId } from "./sound";
+import { elapsed, startingPoints, useHaven, type Theme } from "./store";
+import { blockers, feelings, reasons, type Reply } from "./words";
+
+type View = "home" | "session" | "finish" | "stuck" | "slipped" | "pile" | "breathe" | "yours";
+
+const VIEWS: View[] = ["home", "session", "finish", "stuck", "slipped", "pile", "breathe", "yours"];
+const SCENES: Record<View, SceneId> = {
+  home: "rest", session: "focus", finish: "happy", stuck: "comfort", slipped: "comfort", pile: "coffee", breathe: "rest", yours: "coffee",
+};
+
+const go = (view: View) => {
+  location.hash = view === "home" ? "" : view;
+};
+
+function useView(): View {
+  const hash = useSyncExternalStore(
+    (fn) => {
+      addEventListener("hashchange", fn);
+      return () => removeEventListener("hashchange", fn);
+    },
+    () => location.hash.slice(1)
+  );
+  return VIEWS.find((v) => v === hash) ?? "home";
+}
+
+function useVoice() {
+  const plain = useHaven((s) => s.settings.plainWords);
+  return (rich: string, plainText: string) => (plain ? plainText : rich);
+}
+
+function useSound() {
+  const [problem, setProblem] = useState(false);
+  const play = (id: SoundId) => {
+    setProblem(false);
+    playSound(id).catch(() => setProblem(true));
+  };
+  return { play, problem };
+}
+
+function Page({ title, children, back = true }: { title: string; children: ReactNode; back?: boolean }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    scrollTo(0, 0);
+  }, []);
+  return (
+    <main className="page">
+      {back && <button className="link back" onClick={() => go("home")}>Back home</button>}
+      <h1 ref={heading} tabIndex={-1}>{title}</h1>
+      {children}
+    </main>
+  );
+}
+
+function QuoteBlock({ quote }: { quote: Quote | null }) {
+  if (!quote) return null;
+  return (
+    <figure className="quote">
+      <blockquote>{quote.text}</blockquote>
+      {quote.attribution && <figcaption>{quote.attribution}</figcaption>}
+    </figure>
+  );
+}
+
+function Home() {
+  const { settings, session, begin, pile } = useHaven();
+  const [task, setTask] = useState("");
+  const [minutes, setMinutes] = useState(settings.minutes);
+  const { play } = useSound();
+  const say = useVoice();
+
+  if (session) {
+    return (
+      <Page title="Your session is still here" back={false}>
+        <p className="lead">{session.task}</p>
+        <button className="primary" onClick={() => go("session")}>Go back to it</button>
+      </Page>
+    );
+  }
+
+  const start = () => {
+    begin(task.trim() || "Just showing up", minutes);
+    if (settings.chimes) chime("begin");
+    play(settings.sound);
+    go("session");
+  };
+
+  return (
+    <Page title="What's your one thing?" back={false}>
+      <p className="lead">
+        {say("Even an incipient plan, one that's only just forming, is a plan.", "Pick one thing. Small is fine.")}
+      </p>
+      {settings.bodyCheckIn && (
+        <p className="note">
+          First, how does your body feel? <button className="link" onClick={() => go("breathe")}>Take a slow breath</button>
+        </p>
+      )}
+      <form onSubmit={(e) => { e.preventDefault(); start(); }}>
+        <label className="field">
+          <span>One thing, or leave it blank</span>
+          <input value={task} maxLength={120} onChange={(e) => setTask(e.target.value)} placeholder="Reply to one email" />
+        </label>
+        <Choices
+          legend="For how long?"
+          value={minutes}
+          options={[5, 15, 25, 45, 0].map((m) => ({ value: m, label: m ? `${m} min` : "Open" }))}
+          onChange={setMinutes}
+        />
+        <button className="primary">Begin gently</button>
+      </form>
+      <nav className="doors" aria-label="Other ways Haven can help">
+        <button onClick={() => go("stuck")}>I'm stuck</button>
+        <button onClick={() => go("slipped")}>A plan slipped</button>
+        <button onClick={() => go("pile")}>{pile.length ? `My pile (${pile.length})` : "Too many things"}</button>
+        <button onClick={() => go("breathe")}>Breathe</button>
+      </nav>
+    </Page>
+  );
+}
+
+function Choices<T extends string | number>({ legend, value, options, onChange }: {
+  legend: string; value: T; options: Array<{ value: T; label: string; about?: string }>; onChange: (v: T) => void;
+}) {
+  return (
+    <fieldset className="choices">
+      <legend>{legend}</legend>
+      <div>
+        {options.map((o) => (
+          <label key={o.value}>
+            <input type="radio" name={legend} checked={o.value === value} onChange={() => onChange(o.value)} />
+            <span>{o.label}{o.about && <small>{o.about}</small>}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function SoundPicker() {
+  const { settings, set } = useHaven();
+  const { play, problem } = useSound();
+  return (
+    <>
+      <Choices
+        legend="Sound"
+        value={settings.sound}
+        options={sounds.map((s) => ({ value: s.id, label: s.label, about: s.about }))}
+        onChange={(sound) => { set({ sound }); play(sound); }}
+      />
+      <label className="field range">
+        <span>Volume</span>
+        <input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(e) => set({ volume: +e.target.value })} />
+      </label>
+      {problem && <p className="note" role="status">That sound isn't available just now. The others still work.</p>}
+    </>
+  );
+}
+
+function SessionView() {
+  const { session, settings, pause, resume, keepGoing, end } = useHaven();
+  const [now, setNow] = useState(Date.now());
+  const chimed = useRef(false);
+  const { play } = useSound();
+  const say = useVoice();
+  const running = session?.since != null;
+
+  useEffect(() => {
+    if (!running) return;
+    setNow(Date.now());
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [running]);
+
+  const total = (session?.minutes ?? 0) * 60_000;
+  const spent = session ? elapsed(session, now) : 0;
+  const complete = total > 0 && spent >= total;
+
+  useEffect(() => {
+    if (!complete || chimed.current) return;
+    chimed.current = true;
+    if (settings.chimes) chime("finish");
+  }, [complete, settings.chimes]);
+
+  if (!session) {
+    return <Page title="No session right now"><p className="lead">That's okay. Begin one whenever you like.</p></Page>;
+  }
+
+  const left = Math.ceil((total - spent) / 60_000);
+  const status = complete
+    ? "That's the time you picked. Stopping and carrying on are both good."
+    : !running
+      ? "Paused. No rush."
+      : !settings.showTime
+        ? say("I'll be here, quiet and demure.", "I'll be here quietly.")
+        : total ? `About ${left} min left` : `${Math.floor(spent / 60_000)} min so far`;
+
+  return (
+    <Page title={session.task} back={false}>
+      <Vine progress={total ? Math.min(1, spent / total) : 1 - Math.exp(-spent / 1_500_000)} />
+      <p className="lead center" role="status">{status}</p>
+      <div className="row">
+        {complete ? (
+          <button onClick={keepGoing}>Keep going</button>
+        ) : running ? (
+          <button onClick={() => { pause(); play("none"); }}>Need a moment</button>
+        ) : (
+          <button onClick={() => { resume(); play(settings.sound); }}>Continue</button>
+        )}
+        <button className="primary" onClick={() => { end(); play("none"); go("finish"); }}>I'm done for now</button>
+      </div>
+      <details>
+        <summary>Sound</summary>
+        <SoundPicker />
+      </details>
+    </Page>
+  );
+}
+
+function Ask({ title, lead, options, after }: { title: string; lead: string; options: Reply[]; after: ReactNode }) {
+  const [answer, setAnswer] = useState<{ reply: Reply; quote: Quote | null } | null>(null);
+  const plain = useHaven((s) => s.settings.plainWords);
+  if (!answer) {
+    return (
+      <Page title={title}>
+        <p className="lead">{lead}</p>
+        <div className="answers">
+          {options.map((reply) => (
+            <button key={reply.id} onClick={() => setAnswer({ reply, quote: pickQuote(reply.mood) })}>{reply.label}</button>
+          ))}
+        </div>
+      </Page>
+    );
+  }
+  return (
+    <Page key="answer" title={answer.reply.label}>
+      <p className="lead">{answer.reply.say[+plain]}</p>
+      <p>{answer.reply.next[+plain]}</p>
+      <QuoteBlock quote={answer.quote} />
+      {after}
+    </Page>
+  );
+}
+
+function Pile() {
+  const { pile, setPile, begin, settings } = useHaven();
+  const [text, setText] = useState("");
+  const [cleared, setCleared] = useState<{ quote: Quote | null } | null>(null);
+  const { play } = useSound();
+  const say = useVoice();
+
+  if (cleared) {
+    return (
+      <Page key="clear" title="The pile is clear">
+        <p className="lead">{say("You've earned some craic: good company, good chat, a bit of fun.", "Go and do something fun.")}</p>
+        <QuoteBlock quote={cleared.quote} />
+      </Page>
+    );
+  }
+  if (pile.length === 0) {
+    return (
+      <Page key="empty" title="Put it all down here">
+        <p className="lead">{say("Big things, humdrum minutiae, all of it. I'll show you one at a time.", "List anything. I'll show you one at a time.")}</p>
+        <form onSubmit={(e) => { e.preventDefault(); setPile(text.split("\n").map((s) => s.trim()).filter(Boolean)); }}>
+          <label className="field">
+            <span>One on each line</span>
+            <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} />
+          </label>
+          <button className="primary" disabled={!text.trim()}>Show me one</button>
+        </form>
+      </Page>
+    );
+  }
+  const [first, ...rest] = pile;
+  const finish = () => {
+    setPile(rest);
+    if (rest.length === 0) setCleared({ quote: pickQuote("small-wins") });
+  };
+  return (
+    <Page key={first + pile.length} title={first}>
+      <p className="lead">{rest.length ? "Just this one. The others can wait." : "This is the last one."}</p>
+      <div className="answers">
+        <button className="primary" onClick={() => { begin(first, 5); play(settings.sound); go("session"); }}>Try it for 5 minutes</button>
+        <button onClick={finish}>It's done</button>
+        {rest.length > 0 && <button onClick={() => setPile([...rest, first])}>Not this one now</button>}
+        <button onClick={finish}>Let it go</button>
+      </div>
+    </Page>
+  );
+}
+
+function Breathe() {
+  const [out, setOut] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setOut(!out), out ? 6000 : 4000);
+    return () => clearTimeout(t);
+  }, [out]);
+  return (
+    <Page title="Breathe with me">
+      <div className={`breath ${out ? "out" : "in"}`}><span>{out ? "Out" : "In"}</span></div>
+      <p className="lead center">In for four, out for six. Stop whenever you like.</p>
+    </Page>
+  );
+}
+
+function Toggle({ label, about, on, onChange }: { label: string; about?: string; on: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="toggle">
+      <span>{label}{about && <small>{about}</small>}</span>
+      <input type="checkbox" role="switch" checked={on} onChange={(e) => onChange(e.target.checked)} />
+    </label>
+  );
+}
+
+function SettingsView() {
+  const { settings, set, forgetEverything } = useHaven();
+  const [love, setLove] = useState("");
+  const [asking, setAsking] = useState(false);
+  const add = () => {
+    const v = love.trim();
+    if (v && !settings.universe.includes(v)) set({ universe: [...settings.universe, v] });
+    setLove("");
+  };
+  return (
+    <Page title="Make it yours">
+      <section>
+        <h2>A starting point</h2>
+        <p>Each one changes a few settings below. Adjust anything after.</p>
+        <div className="answers">
+          {startingPoints.map((p) => (
+            <button key={p.label} onClick={() => set(p.settings)}>{p.label}<small>{p.about}</small></button>
+          ))}
+        </div>
+      </section>
+      <section>
+        <h2>Words</h2>
+        <Toggle label="Plain words" about="Short sentences, everyday language" on={settings.plainWords} onChange={(plainWords) => set({ plainWords })} />
+        <Toggle label="Quotes" about="From writers, filmmakers, cricketers and more" on={settings.quotes} onChange={(quotes) => set({ quotes })} />
+        <form className="field" onSubmit={(e) => { e.preventDefault(); add(); }}>
+          <label htmlFor="love">Whose words do you love?</label>
+          <div className="row">
+            <input id="love" value={love} maxLength={60} onChange={(e) => setLove(e.target.value)} placeholder="Rilke, Tendulkar, Miyazaki" />
+            <button>Add</button>
+          </div>
+        </form>
+        <div className="tags">
+          {settings.universe.map((u) => (
+            <button key={u} aria-label={`Remove ${u}`} onClick={() => set({ universe: settings.universe.filter((x) => x !== u) })}>{u} ×</button>
+          ))}
+        </div>
+      </section>
+      <section>
+        <h2>Look and movement</h2>
+        <Choices<Theme> legend="Theme" value={settings.theme} onChange={(theme) => set({ theme })}
+          options={[{ value: "cozy", label: "Cozy" }, { value: "minimal", label: "Minimal" }, { value: "warmDark", label: "Warm dark" }]} />
+        <Choices legend="Movement" value={settings.motion} onChange={(motion) => set({ motion })}
+          options={[{ value: "device", label: "Match my device" }, { value: "gentle", label: "Gentle" }, { value: "still", label: "Still" }]} />
+      </section>
+      <section>
+        <h2>Sound</h2>
+        <SoundPicker />
+        <Toggle label="Start and finish chimes" on={settings.chimes} onChange={(chimes) => { set({ chimes }); if (chimes) chime("begin"); }} />
+      </section>
+      <section>
+        <h2>Sessions</h2>
+        <Choices legend="Usual length" value={settings.minutes} onChange={(minutes) => set({ minutes })}
+          options={[5, 15, 25, 45, 0].map((m) => ({ value: m, label: m ? `${m} min` : "Open" }))} />
+        <Toggle label="Show the time" on={settings.showTime} onChange={(showTime) => set({ showTime })} />
+        <Toggle label="Offer a breath before I begin" on={settings.bodyCheckIn} onChange={(bodyCheckIn) => set({ bodyCheckIn })} />
+      </section>
+      <section>
+        <h2>Privacy</h2>
+        <p>Everything stays on this device. Haven has no account and sends nothing anywhere.</p>
+        {asking ? (
+          <div className="row">
+            <button onClick={() => setAsking(false)}>Keep it</button>
+            <button onClick={() => { playSound("none"); forgetEverything(); go("home"); }}>Yes, delete my data</button>
+          </div>
+        ) : (
+          <button onClick={() => setAsking(true)}>Delete my data</button>
+        )}
+      </section>
+    </Page>
+  );
+}
+
+export function App() {
+  const view = useView();
+  const { theme, motion, volume } = useHaven((s) => s.settings);
+  const deviceStill = useSyncExternalStore(
+    (fn) => {
+      const q = matchMedia("(prefers-reduced-motion: reduce)");
+      q.addEventListener("change", fn);
+      return () => q.removeEventListener("change", fn);
+    },
+    () => matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.look = theme;
+    document.documentElement.dataset.motion = motion === "still" || (motion === "device" && deviceStill) ? "still" : "gentle";
+  }, [theme, motion, deviceStill]);
+  useEffect(() => setVolume(volume), [volume]);
+  // A sound tried out in settings shouldn't follow you around.
+  useEffect(() => {
+    if (view !== "session" && view !== "yours") void playSound("none");
+  }, [view]);
+
+  return (
+    <div className="app">
+      <aside>
+        <header>
+          <button className="logo" onClick={() => go("home")}>Haven</button>
+          {view !== "yours" && <button className="link" onClick={() => go("yours")}>Make it yours</button>}
+        </header>
+        <Scene id={SCENES[view]} />
+      </aside>
+      {view === "home" && <Home />}
+      {view === "session" && <SessionView />}
+      {view === "finish" && (
+        <Ask key="finish" title="How did that feel?" lead="Every answer is a good answer." options={feelings}
+          after={<button className="primary" onClick={() => go("home")}>All done</button>} />
+      )}
+      {view === "stuck" && (
+        <Ask key="stuck" title="What's in the way?" lead="Being stuck is information. Pick the closest one." options={blockers}
+          after={<button className="primary" onClick={() => go("home")}>Try one small thing</button>} />
+      )}
+      {view === "slipped" && (
+        <Ask key="slipped" title="What got in the way?" lead="Some things didn't go to plan. That's okay." options={reasons}
+          after={<div className="row"><button onClick={() => go("breathe")}>Take a breath</button><button className="primary" onClick={() => go("home")}>One small piece</button></div>} />
+      )}
+      {view === "pile" && <Pile />}
+      {view === "breathe" && <Breathe />}
+      {view === "yours" && <SettingsView />}
+    </div>
+  );
+}
