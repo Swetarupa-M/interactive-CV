@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Flow, knot } from "./Flow";
 import { go, Page, QuoteBlock, useSound, useVoice } from "./parts";
 import { pickQuote, type Quote } from "./quotes";
+import { listen } from "./crisis";
 import { count, useHaven } from "./store";
 import { add, causes, ideasFor, opening, ranked, tracks, usual, type CauseId, type Scores, type Track } from "./reasons";
 
@@ -119,7 +120,7 @@ export function Together({ track }: { track: Track }) {
       <Page key="own" title="Help me get it right">
         {thread("own")}
         <p className="lead">You know yourself better than I do. How would you put it? You can leave this empty.</p>
-        <form onSubmit={(e) => { e.preventDefault(); keepWords(); }}>
+        <form onSubmit={(e) => { e.preventDefault(); listen(text, () => { keepWords(); go(track); }); }}>
           <label className="field">
             <span>In my words, it's more like</span>
             <input value={text} maxLength={120} onChange={(e) => setText(e.target.value)} placeholder="I don't want to phone them" />

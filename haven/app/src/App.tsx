@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { About } from "./About";
 import { Flow } from "./Flow";
 import { Guide } from "./Guide";
 import { go, Page, QuoteBlock, useSound, useVoice, VIEWS, type View } from "./parts";
 import { Scene, Vine, type SceneId } from "./Scene";
+import { Help } from "./Help";
+import { listen, openHelp } from "./crisis";
 import { useHold } from "./hold";
 import { pickQuote, type Quote } from "./quotes";
 import { chime, playSound, setVolume, sleepAfter, sounds, type SoundId } from "./sound";
@@ -12,7 +15,7 @@ import { Together } from "./Together";
 import { feelings, type Reply } from "./words";
 
 const SCENES: Record<View, SceneId> = {
-  home: "rest", session: "focus", finish: "happy", stuck: "comfort", slipped: "comfort", pile: "coffee", breathe: "rest", rest: "sleep", yours: "coffee", learned: "happy", guide: "rest",
+  home: "rest", session: "focus", finish: "happy", stuck: "comfort", slipped: "comfort", pile: "coffee", breathe: "rest", rest: "sleep", yours: "coffee", learned: "happy", guide: "rest", help: "comfort", about: "coffee",
 };
 
 function useView(): View {
@@ -42,12 +45,13 @@ function Home() {
     );
   }
 
-  const start = () => {
+  const leave = (view: View) => listen(task, () => go(view), () => setTask(""));
+  const start = () => listen(task, () => {
     begin(task.trim() || "One small thing", minutes);
     if (settings.chimes) chime("begin");
     play(settings.sound);
     go("session");
-  };
+  }, () => setTask(""));
 
   return (
     <Page title="What do you want to do first?" back={false}>
@@ -77,13 +81,13 @@ function Home() {
       </form>
       <GettingToKnow />
       <nav className="doors" aria-label="Other ways Haven can help">
-        <button onClick={() => go("stuck")}>Help me get started</button>
-        <button onClick={() => go("slipped")}>I missed a plan</button>
-        <button onClick={() => go("pile")}>{pile.length ? `My list (${pile.length})` : "I have too much to do"}</button>
-        <button onClick={() => go("breathe")}>Help me breathe slowly</button>
-        <button className="wide" onClick={() => go("rest")}>Play sounds to help me sleep</button>
-        <button className="wide" onClick={() => go("learned")}>What Haven has learned about me{known > 0 && ` (${known})`}</button>
-        <button className="wide" onClick={() => go("guide")}>How to use Haven</button>
+        <button onClick={() => leave("stuck")}>Help me get started</button>
+        <button onClick={() => leave("slipped")}>I missed a plan</button>
+        <button onClick={() => leave("pile")}>{pile.length ? `My list (${pile.length})` : "I have too much to do"}</button>
+        <button onClick={() => leave("breathe")}>Help me breathe slowly</button>
+        <button className="wide" onClick={() => leave("rest")}>Play sounds to help me sleep</button>
+        <button className="wide" onClick={() => leave("learned")}>What Haven has learned about me{known > 0 && ` (${known})`}</button>
+        <button className="wide" onClick={() => leave("guide")}>How to use Haven</button>
       </nav>
     </Page>
   );
@@ -152,7 +156,7 @@ function GettingToKnow() {
           ))}
         </div>
       ) : (
-        <form className="row" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { set({ universe: [text.trim()] }); answered(); } }}>
+        <form className="row" onSubmit={(e) => { e.preventDefault(); const v = text.trim(); if (v) listen(v, () => { set({ universe: [v] }); answered(); go("home"); }); }}>
           <input aria-label={question.ask} value={text} maxLength={60} onChange={(e) => setText(e.target.value)} placeholder="Miyazaki" />
           <button>Save</button>
         </form>
@@ -326,7 +330,7 @@ function Pile() {
     return (
       <Page key="empty" title="Write down everything you need to do">
         <p className="lead">{say("Big things, humdrum minutiae, all of it. I'll show you one at a time.", "List anything. I'll show you one at a time.")}</p>
-        <form onSubmit={(e) => { e.preventDefault(); setPile(text.split("\n").map((s) => s.trim()).filter(Boolean)); }}>
+        <form onSubmit={(e) => { e.preventDefault(); listen(text, () => { setPile(text.split("\n").map((s) => s.trim()).filter(Boolean)); go("pile"); }); }}>
           <label className="field">
             <span>Put each task on its own line</span>
             <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} />
@@ -443,8 +447,8 @@ function SettingsView() {
   const [asking, setAsking] = useState(false);
   const add = () => {
     const v = love.trim();
-    if (v && !settings.universe.includes(v)) set({ universe: [...settings.universe, v] });
     setLove("");
+    if (v && !settings.universe.includes(v)) listen(v, () => { set({ universe: [...settings.universe, v] }); go("yours"); });
   };
   return (
     <Page title="How would it look if it was your app?">
@@ -566,6 +570,12 @@ export function App() {
       {view === "breathe" && <Breathe />}
       {view === "rest" && <Rest />}
       {view === "yours" && <SettingsView />}
+      {view === "about" && <About />}
+      {view === "help" && <Help />}
+      <footer>
+        {view !== "help" && <button className="link" onClick={openHelp}>In crisis? Talk to a person now</button>}
+        {view === "home" && <button className="link" onClick={() => go("about")}>Why Haven exists</button>}
+      </footer>
     </div>
   );
 }

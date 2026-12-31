@@ -3,9 +3,9 @@ import { kindOf, type Quote } from "./quotes";
 import { playSound, type SoundId } from "./sound";
 import { useHaven } from "./store";
 
-export type View = "home" | "session" | "finish" | "stuck" | "slipped" | "pile" | "breathe" | "rest" | "yours" | "learned" | "guide";
+export type View = "home" | "session" | "finish" | "stuck" | "slipped" | "pile" | "breathe" | "rest" | "yours" | "learned" | "guide" | "help" | "about";
 
-export const VIEWS: View[] = ["home", "session", "finish", "stuck", "slipped", "pile", "breathe", "rest", "yours", "learned", "guide"];
+export const VIEWS: View[] = ["home", "session", "finish", "stuck", "slipped", "pile", "breathe", "rest", "yours", "learned", "guide", "help", "about"];
 export const go = (view: View) => {
   location.hash = view === "home" ? "" : view;
 };

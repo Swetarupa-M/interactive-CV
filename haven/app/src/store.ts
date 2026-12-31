@@ -24,6 +24,8 @@ export interface Settings {
   catVariety: boolean;
   /** Hides the "press and hold" hint once it has been tried. */
   foundBass: boolean;
+  /** Whose helpline numbers to show. Empty means the country this device's clock is set to. */
+  country: string;
 }
 
 export interface Tally { yes: number; no: number }
@@ -85,6 +87,7 @@ const initial = {
     holdBass: true,
     catVariety: true,
     foundBass: false,
+    country: "",
   } as Settings,
   session: null as Session | null,
   pile: [] as string[],

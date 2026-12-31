@@ -1,0 +1,3345 @@
+{
+ "checked": "2026-12-31",
+ "countries": [
+  {
+   "code": "AF",
+   "name": "Afghanistan",
+   "emergency": {
+    "number": "112"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "AL",
+   "name": "Albania",
+   "emergency": {
+    "number": "127"
+   },
+   "line": {
+    "name": null,
+    "number": "0800 12345"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "DZ",
+   "name": "Algeria",
+   "emergency": {
+    "number": "14"
+   },
+   "line": {
+    "name": null,
+    "number": "0560 00 13 38"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "AS",
+   "name": "American Samoa",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "988"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "AD",
+   "name": "Andorra",
+   "emergency": {
+    "number": "116"
+   },
+   "line": {
+    "name": null,
+    "number": "177"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "AO",
+   "name": "Angola",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 116"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "AI",
+   "name": "Anguilla",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "(264) 772-7233"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "AQ",
+   "name": "Antarctica",
+   "emergency": {
+    "number": "911 ("
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "AG",
+   "name": "Antigua & Barbuda",
+   "emergency": {
+    "number": "911",
+    "note": "You can also call 999"
+   },
+   "line": {
+    "name": null,
+    "number": "(268) 463-5555"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "AR",
+   "name": "Argentina",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": "the national mental health line",
+    "number": "0800 999 0091",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.argentina.gob.ar/node/513585"
+   ]
+  },
+  {
+   "code": "AM",
+   "name": "Armenia",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 911"
+   },
+   "line": {
+    "name": null,
+    "number": "0800 00 900"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "AW",
+   "name": "Aruba",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "131"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "AC",
+   "name": "Ascension Island",
+   "emergency": {
+    "number": "999"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "AU",
+   "name": "Australia",
+   "emergency": {
+    "number": "000"
+   },
+   "line": {
+    "name": "Lifeline Australia",
+    "number": "13 11 14",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.healthdirect.gov.au/mental-health-helplines"
+   ]
+  },
+  {
+   "code": "AT",
+   "name": "Austria",
+   "emergency": {
+    "number": "144"
+   },
+   "line": {
+    "name": "TelefonSeelsorge",
+    "number": "142",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.gesundheit.gv.at/leben/suizidpraevention/anlaufstellen/notrufnummern.html"
+   ]
+  },
+  {
+   "code": "AZ",
+   "name": "Azerbaijan",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 103"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "BS",
+   "name": "Bahamas",
+   "emergency": {
+    "number": "911",
+    "note": "You can also call 919"
+   },
+   "line": {
+    "name": null,
+    "number": "(242) 328-0922"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BH",
+   "name": "Bahrain",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": null,
+    "number": "3844 7588",
+    "note": "In Arabic, call 6671 0901"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BD",
+   "name": "Bangladesh",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": "Kaan Pete Roi",
+    "number": "09612 119911",
+    "hours": "Open 15:00 to 3:00"
+   },
+   "from": [
+    "https://kaanpeteroi.org/helpline-service/",
+    "https://en.wikipedia.org/wiki/Kaan_Pete_Roi"
+   ]
+  },
+  {
+   "code": "BB",
+   "name": "Barbados",
+   "emergency": {
+    "number": "511"
+   },
+   "line": {
+    "name": null,
+    "number": "(246) 536-4500"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BY",
+   "name": "Belarus",
+   "emergency": {
+    "number": "103"
+   },
+   "line": {
+    "name": null,
+    "number": "8 (017) 311-00-99"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BE",
+   "name": "Belgium",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "Zelfmoordlijn (Dutch)",
+    "number": "1813",
+    "note": "In French, call 0800 32 123"
+   },
+   "from": [
+    "https://www.zelfmoord1813.be"
+   ]
+  },
+  {
+   "code": "BZ",
+   "name": "Belize",
+   "emergency": {
+    "number": "911"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "BJ",
+   "name": "Benin",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "7344"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BM",
+   "name": "Bermuda",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "(441) 239-1111"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BT",
+   "name": "Bhutan",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "1010"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BO",
+   "name": "Bolivia",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "800 11 3040"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BA",
+   "name": "Bosnia & Herzegovina",
+   "emergency": {
+    "number": "124"
+   },
+   "line": {
+    "name": null,
+    "number": "080 05 03 05"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BW",
+   "name": "Botswana",
+   "emergency": {
+    "number": "997"
+   },
+   "line": {
+    "name": null,
+    "number": "75 527 590"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BR",
+   "name": "Brazil",
+   "emergency": {
+    "number": "192"
+   },
+   "line": {
+    "name": "CVV",
+    "number": "188",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/suicidio"
+   ]
+  },
+  {
+   "code": "IO",
+   "name": "British Indian Ocean Territory",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 999"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "VG",
+   "name": "British Virgin Islands",
+   "emergency": {
+    "number": "911",
+    "note": "You can also call 999"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "BN",
+   "name": "Brunei",
+   "emergency": {
+    "number": "991"
+   },
+   "line": {
+    "name": null,
+    "number": "145"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BG",
+   "name": "Bulgaria",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 150"
+   },
+   "line": {
+    "name": null,
+    "number": "0 8001 1466"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "BF",
+   "name": "Burkina Faso",
+   "emergency": {
+    "number": "112"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "BI",
+   "name": "Burundi",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "69 77 63 67"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "KH",
+   "name": "Cambodia",
+   "emergency": {
+    "number": "119"
+   },
+   "line": {
+    "name": null,
+    "number": "017 222 372"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "CM",
+   "name": "Cameroon",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "242 136 136"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "CA",
+   "name": "Canada",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": "the 988 crisis line",
+    "number": "988",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.canada.ca/en/public-health/services/mental-health-services/mental-health-get-help.html"
+   ]
+  },
+  {
+   "code": "CV",
+   "name": "Cape Verde",
+   "emergency": {
+    "number": "130"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "BQ",
+   "name": "Caribbean Netherlands",
+   "emergency": {
+    "number": "911"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "KY",
+   "name": "Cayman Islands",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "1-800-534-6463"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "CF",
+   "name": "Central African Republic",
+   "emergency": {
+    "number": "1220"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "TD",
+   "name": "Chad",
+   "emergency": {
+    "number": "2251-4242"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "CL",
+   "name": "Chile",
+   "emergency": {
+    "number": "131"
+   },
+   "line": {
+    "name": null,
+    "number": "*4141"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "CN",
+   "name": "China",
+   "emergency": {
+    "number": "120"
+   },
+   "line": {
+    "name": "the national mental health line",
+    "number": "12356"
+   },
+   "from": [
+    "https://en.nhc.gov.cn/2025-02/14/c_86392.htm"
+   ]
+  },
+  {
+   "code": "CX",
+   "name": "Christmas Island",
+   "emergency": {
+    "number": "000"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "CP",
+   "name": "Clipperton Island",
+   "emergency": {
+    "number": "112"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "CC",
+   "name": "Cocos (Keeling) Islands",
+   "emergency": {
+    "number": "000"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "CO",
+   "name": "Colombia",
+   "emergency": {
+    "number": "125"
+   },
+   "line": {
+    "name": null,
+    "number": "106"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "KM",
+   "name": "Comoros",
+   "emergency": {
+    "number": "772-03-73"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "CG",
+   "name": "Congo - Brazzaville",
+   "emergency": {
+    "number": "117"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "CD",
+   "name": "Congo - Kinshasa",
+   "emergency": {
+    "number": "112"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "CK",
+   "name": "Cook Islands",
+   "emergency": {
+    "number": "999"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "CR",
+   "name": "Costa Rica",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "800 273 7869"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "HR",
+   "name": "Croatia",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 194"
+   },
+   "line": {
+    "name": "Centar TESA",
+    "number": "01 4828 888",
+    "hours": "Open weekdays, 10:00 to 22:00"
+   },
+   "from": [
+    "https://findahelpline.com/organizations/psiholoski-centar-tesa-the-psychological-center-tesa-helpline"
+   ]
+  },
+  {
+   "code": "CU",
+   "name": "Cuba",
+   "emergency": {
+    "number": "104"
+   },
+   "line": {
+    "name": null,
+    "number": "103"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "CW",
+   "name": "Curaçao",
+   "emergency": {
+    "number": "910",
+    "note": "You can also call 912"
+   },
+   "line": {
+    "name": null,
+    "number": "918"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "CY",
+   "name": "Cyprus",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 199"
+   },
+   "line": {
+    "name": "Cyprus Samaritans",
+    "number": "8000 7773",
+    "hours": "Open 16:00 to midnight"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://gayther.care/support/samaritans-cyprus"
+   ]
+  },
+  {
+   "code": "CZ",
+   "name": "Czechia",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 155"
+   },
+   "line": {
+    "name": "Linka první psychické pomoci",
+    "number": "116 123",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.72h.gov.cz/en/important-contacts"
+   ]
+  },
+  {
+   "code": "CI",
+   "name": "Côte d’Ivoire",
+   "emergency": {
+    "number": "185"
+   },
+   "line": {
+    "name": null,
+    "number": "143"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "DK",
+   "name": "Denmark",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "Livslinien",
+    "number": "70 201 201"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.sst.dk/en-af-os/akut-hjaelp"
+   ]
+  },
+  {
+   "code": "DJ",
+   "name": "Djibouti",
+   "emergency": {
+    "number": "19"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "DM",
+   "name": "Dominica",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": null,
+    "number": "767-317-3030"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "DO",
+   "name": "Dominican Republic",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "809-200-1400"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "EC",
+   "name": "Ecuador",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "171",
+    "note": "Then choose option 6"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "EG",
+   "name": "Egypt",
+   "emergency": {
+    "number": "123"
+   },
+   "line": {
+    "name": null,
+    "number": "16328"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SV",
+   "name": "El Salvador",
+   "emergency": {
+    "number": "132"
+   },
+   "line": {
+    "name": null,
+    "number": "126"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "GQ",
+   "name": "Equatorial Guinea",
+   "emergency": {
+    "number": "115"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "ER",
+   "name": "Eritrea",
+   "emergency": {
+    "number": "114"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "EE",
+   "name": "Estonia",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "Hingehoiu telefon",
+    "number": "116 123",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://kriis.ee/en/covid-sickness-health-vaccinations/coronavirus-and-preventing-its-spread/mental-health"
+   ]
+  },
+  {
+   "code": "SZ",
+   "name": "Eswatini",
+   "emergency": {
+    "number": "977"
+   },
+   "line": {
+    "name": null,
+    "number": "2404 3160"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "ET",
+   "name": "Ethiopia",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "8335"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "FK",
+   "name": "Falkland Islands",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 999"
+   },
+   "line": {
+    "name": null,
+    "number": "51515"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "FO",
+   "name": "Faroe Islands",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "00 45 70 201 201"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "FJ",
+   "name": "Fiji",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "1543"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "FI",
+   "name": "Finland",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "the MIELI crisis line",
+    "number": "09 2525 0111",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.suomi.fi/services/phoneservice/mieli-crisis-helpline-09-2525-0116-mieli-mental-health-finland/3400a18e-dd54-4dfb-9bc5-654b7c0a8051"
+   ]
+  },
+  {
+   "code": "FR",
+   "name": "France",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 15"
+   },
+   "line": {
+    "name": "3114",
+    "number": "3114",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://3114.fr"
+   ]
+  },
+  {
+   "code": "GF",
+   "name": "French Guiana",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "3114"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "PF",
+   "name": "French Polynesia",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "444 767"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "GA",
+   "name": "Gabon",
+   "emergency": {
+    "number": "1300"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "GM",
+   "name": "Gambia",
+   "emergency": {
+    "number": "116"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "GE",
+   "name": "Georgia",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "116 123"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "DE",
+   "name": "Germany",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "TelefonSeelsorge",
+    "number": "116 123",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.telekom.com/en/responsibility/social-responsibility/social-engagement/the-right-help-in-times-of-crisis"
+   ]
+  },
+  {
+   "code": "GH",
+   "name": "Ghana",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "024 447 1279"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "GI",
+   "name": "Gibraltar",
+   "emergency": {
+    "number": "190",
+    "note": "You can also call 112 or 999"
+   },
+   "line": {
+    "name": null,
+    "number": "116 123"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "GR",
+   "name": "Greece",
+   "emergency": {
+    "number": "166",
+    "note": "You can also call 112"
+   },
+   "line": {
+    "name": "Klimaka",
+    "number": "1018",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.moh.gov.gr/articles/health/domes-kai-draseis-gia-thn-ygeia/c312-psyxikh-ygeia/thlefwnikes-grammes-yposthrikshs/9759-10306-thlefwnikh-grammh-gia-psyxokoinwnikh-yposthriksh-gia-toy-genikoy-plhthysmoy-kata-th-diarkeia-ths-pandhmias"
+   ]
+  },
+  {
+   "code": "GL",
+   "name": "Greenland",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "801180"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "GD",
+   "name": "Grenada",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "(473) 440-6849"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "GP",
+   "name": "Guadeloupe",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "3114"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "GU",
+   "name": "Guam",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "988"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "GT",
+   "name": "Guatemala",
+   "emergency": {
+    "number": "122"
+   },
+   "line": {
+    "name": null,
+    "number": "1503"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "GG",
+   "name": "Guernsey",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 999"
+   },
+   "line": {
+    "name": null,
+    "number": "116 123"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "GN",
+   "name": "Guinea",
+   "emergency": {
+    "number": "18"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "GW",
+   "name": "Guinea-Bissau",
+   "emergency": {
+    "number": "112"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "GY",
+   "name": "Guyana",
+   "emergency": {
+    "number": "913"
+   },
+   "line": {
+    "name": null,
+    "number": "915"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "HT",
+   "name": "Haiti",
+   "emergency": {
+    "number": "116"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "HN",
+   "name": "Honduras",
+   "emergency": {
+    "number": "195"
+   },
+   "line": {
+    "name": null,
+    "number": "150"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "HK",
+   "name": "Hong Kong SAR China",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": "The Samaritan Befrienders",
+    "number": "2389 2222",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.chp.gov.hk/en/features/48085.html"
+   ]
+  },
+  {
+   "code": "HU",
+   "name": "Hungary",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 104"
+   },
+   "line": {
+    "name": "the emotional support line",
+    "number": "116123",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://egeszsegvonal.gov.hu/maradj-egeszseges/lelki-egeszseg/lelkisegely/lelkisegely-szolgalatok.html"
+   ]
+  },
+  {
+   "code": "IS",
+   "name": "Iceland",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "the Red Cross helpline",
+    "number": "1717",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.112.is/en/resources/heilsuvera"
+   ]
+  },
+  {
+   "code": "IN",
+   "name": "India",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "Tele-MANAS",
+    "number": "14416"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://telemanas.mohfw.gov.in/"
+   ]
+  },
+  {
+   "code": "ID",
+   "name": "Indonesia",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "Healing119",
+    "number": "119",
+    "note": "Then press 8",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://kesprimkom.kemkes.go.id/konten/158/151/0/cegah-bunuh-diri-dukung-kesehatan-jiwa-kenali-layanan-healing119-id"
+   ]
+  },
+  {
+   "code": "IR",
+   "name": "Iran",
+   "emergency": {
+    "number": "115"
+   },
+   "line": {
+    "name": null,
+    "number": "1480"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "IQ",
+   "name": "Iraq",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 911"
+   },
+   "line": {
+    "name": null,
+    "number": "0750 309 6649",
+    "note": "Or call 053 339 0840"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "IE",
+   "name": "Ireland",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 999"
+   },
+   "line": {
+    "name": "Samaritans",
+    "number": "116 123",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www2.hse.ie/mental-health/services-support/"
+   ]
+  },
+  {
+   "code": "IM",
+   "name": "Isle of Man",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 999"
+   },
+   "line": {
+    "name": null,
+    "number": "0808 802 1221"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "IL",
+   "name": "Israel",
+   "emergency": {
+    "number": "101"
+   },
+   "line": {
+    "name": null,
+    "number": "1201"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "IT",
+   "name": "Italy",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "Telefono Amico Italia",
+    "number": "02 2327 2327",
+    "hours": "Open 9:00 to midnight"
+   },
+   "from": [
+    "https://findahelpline.com/organizations/telefono-amico-italia"
+   ]
+  },
+  {
+   "code": "JM",
+   "name": "Jamaica",
+   "emergency": {
+    "number": "110"
+   },
+   "line": {
+    "name": null,
+    "number": "(888) 639-5433"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "JP",
+   "name": "Japan",
+   "emergency": {
+    "number": "119"
+   },
+   "line": {
+    "name": "#いのちSOS (Inochi SOS)",
+    "number": "0120-061-338",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html"
+   ]
+  },
+  {
+   "code": "JE",
+   "name": "Jersey",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 999"
+   },
+   "line": {
+    "name": null,
+    "number": "116 123"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "JO",
+   "name": "Jordan",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "079 544 0416"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "KZ",
+   "name": "Kazakhstan",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "150"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "KE",
+   "name": "Kenya",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 999 or 911"
+   },
+   "line": {
+    "name": "Befrienders Kenya",
+    "number": "0722 178 177",
+    "hours": "Open 7:00 to 21:00"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.messenger.com/help/103883219702654"
+   ]
+  },
+  {
+   "code": "KI",
+   "name": "Kiribati",
+   "emergency": {
+    "number": "100",
+    "note": "You can also call 999"
+   },
+   "line": {
+    "name": null,
+    "number": "189"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "XK",
+   "name": "Kosovo",
+   "emergency": {
+    "number": "194"
+   },
+   "line": {
+    "name": null,
+    "number": "0800 12345"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "KW",
+   "name": "Kuwait",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "147"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "KG",
+   "name": "Kyrgyzstan",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "111"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "LA",
+   "name": "Laos",
+   "emergency": {
+    "number": "195"
+   },
+   "line": {
+    "name": null,
+    "number": "1362"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "LV",
+   "name": "Latvia",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "the crisis line",
+    "number": "116123",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.vmnvd.gov.lv/en/toll-free-unified-crisis-line-116123"
+   ]
+  },
+  {
+   "code": "LB",
+   "name": "Lebanon",
+   "emergency": {
+    "number": "140"
+   },
+   "line": {
+    "name": null,
+    "number": "1564"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "LS",
+   "name": "Lesotho",
+   "emergency": {
+    "number": "121"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "LR",
+   "name": "Liberia",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "6534308"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "LY",
+   "name": "Libya",
+   "emergency": {
+    "number": "1515"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "LI",
+   "name": "Liechtenstein",
+   "emergency": {
+    "number": "144"
+   },
+   "line": {
+    "name": null,
+    "number": "147"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "LT",
+   "name": "Lithuania",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "Vilties linija",
+    "number": "116 123",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://pagalbasau.lt/pagalbos-linijos/"
+   ]
+  },
+  {
+   "code": "LU",
+   "name": "Luxembourg",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "SOS Détresse",
+    "number": "45-45-45"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://santesecu.public.lu/fr/sujets/maladies-soins/sante-mentale/prevention-suicide.html"
+   ]
+  },
+  {
+   "code": "MO",
+   "name": "Macao SAR China",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": "Caritas Lifehope",
+    "number": "2852 5222",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.gov.mo/zh-hant/news/1197670/"
+   ]
+  },
+  {
+   "code": "MG",
+   "name": "Madagascar",
+   "emergency": {
+    "number": "124"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "MW",
+   "name": "Malawi",
+   "emergency": {
+    "number": "998"
+   },
+   "line": {
+    "name": null,
+    "number": "0999 399 765",
+    "note": "On TNM, call 885 400 502"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "MY",
+   "name": "Malaysia",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": "Talian HEAL",
+    "number": "15555"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://sites.google.com/moh.gov.my/ncemh/talian-sokongan-psikososial"
+   ]
+  },
+  {
+   "code": "MV",
+   "name": "Maldives",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "1677"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "ML",
+   "name": "Mali",
+   "emergency": {
+    "number": "15"
+   },
+   "line": {
+    "name": null,
+    "number": "8000 1115"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "MT",
+   "name": "Malta",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "Supportline 179",
+    "number": "179",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://health.gov.mt/mental-health-helpline1579/"
+   ]
+  },
+  {
+   "code": "MH",
+   "name": "Marshall Islands",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "988"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "MQ",
+   "name": "Martinique",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "3114"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "MR",
+   "name": "Mauritania",
+   "emergency": {
+    "number": "101"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "MU",
+   "name": "Mauritius",
+   "emergency": {
+    "number": "114"
+   },
+   "line": {
+    "name": null,
+    "number": "800 93 93"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "YT",
+   "name": "Mayotte",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "3114"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "MX",
+   "name": "Mexico",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": "SAPTEL",
+    "number": "55-5259-8121",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.gob.mx/salud/conadic/acciones-y-programas/linea-de-la-vida"
+   ]
+  },
+  {
+   "code": "FM",
+   "name": "Micronesia",
+   "emergency": {
+    "number": "911"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "MD",
+   "name": "Moldova",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "022 593 593"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "MC",
+   "name": "Monaco",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 18"
+   },
+   "line": {
+    "name": null,
+    "number": "0800 91 90 10"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "MN",
+   "name": "Mongolia",
+   "emergency": {
+    "number": "105"
+   },
+   "line": {
+    "name": null,
+    "number": "1800-2000"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "ME",
+   "name": "Montenegro",
+   "emergency": {
+    "number": "124",
+    "note": "You can also call 112"
+   },
+   "line": {
+    "name": null,
+    "number": "116 111"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "MS",
+   "name": "Montserrat",
+   "emergency": {
+    "number": "911",
+    "note": "You can also call 999"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "MA",
+   "name": "Morocco",
+   "emergency": {
+    "number": "15"
+   },
+   "line": {
+    "name": null,
+    "number": "0522 25 25 25"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "MZ",
+   "name": "Mozambique",
+   "emergency": {
+    "number": "117"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "MM",
+   "name": "Myanmar (Burma)",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": null,
+    "number": "09 765 400 200"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "NR",
+   "name": "Nauru",
+   "emergency": {
+    "number": "111"
+   },
+   "line": {
+    "name": null,
+    "number": "249"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "NP",
+   "name": "Nepal",
+   "emergency": {
+    "number": "102"
+   },
+   "line": {
+    "name": "the national suicide prevention line",
+    "number": "1166",
+    "hours": "Open 8:00 to 20:00"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.therapyroute.com/article/helplines-suicide-hotlines-and-crisis-lines-from-around-the-world-by-therapyroute"
+   ]
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "113",
+    "number": "113",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.rijksoverheid.nl/onderwerpen/suicidepreventie"
+   ]
+  },
+  {
+   "code": "NC",
+   "name": "New Caledonia",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "05 30 30"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "NZ",
+   "name": "New Zealand",
+   "emergency": {
+    "number": "111"
+   },
+   "line": {
+    "name": "Need to Talk?",
+    "number": "1737",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.tewhatuora.govt.nz/health-services-and-programmes/mental-health"
+   ]
+  },
+  {
+   "code": "NI",
+   "name": "Nicaragua",
+   "emergency": {
+    "number": "128"
+   },
+   "line": {
+    "name": null,
+    "number": "2222 4830"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "NE",
+   "name": "Niger",
+   "emergency": {
+    "number": "15"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "NG",
+   "name": "Nigeria",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "0800 078 7746"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "NU",
+   "name": "Niue",
+   "emergency": {
+    "number": "4202"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "KP",
+   "name": "North Korea",
+   "emergency": {
+    "number": "110",
+    "note": "You can also call 8119"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "MK",
+   "name": "North Macedonia",
+   "emergency": {
+    "number": "194",
+    "note": "You can also call 112"
+   },
+   "line": {
+    "name": null,
+    "number": "070 390 632"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "MP",
+   "name": "Northern Mariana Islands",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "988"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "NO",
+   "name": "Norway",
+   "emergency": {
+    "number": "113"
+   },
+   "line": {
+    "name": "Mental Helse",
+    "number": "116 123",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.helsenorge.no/en/psykisk-helse/help-if-you-are-struggling-with-mental-health/"
+   ]
+  },
+  {
+   "code": "OM",
+   "name": "Oman",
+   "emergency": {
+    "number": "9999"
+   },
+   "line": {
+    "name": null,
+    "number": "800-77788"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "PK",
+   "name": "Pakistan",
+   "emergency": {
+    "number": "115",
+    "note": "You can also call 1122"
+   },
+   "line": {
+    "name": null,
+    "number": "0304 111 1741"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "PW",
+   "name": "Palau",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "988"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "PS",
+   "name": "Palestinian Territories",
+   "emergency": {
+    "number": "101"
+   },
+   "line": {
+    "name": null,
+    "number": "164"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "PA",
+   "name": "Panama",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "147"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "PG",
+   "name": "Papua New Guinea",
+   "emergency": {
+    "number": "111"
+   },
+   "line": {
+    "name": null,
+    "number": "7147 1518"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "PY",
+   "name": "Paraguay",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "155"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "PE",
+   "name": "Peru",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "113",
+    "note": "Then choose option 5"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "PH",
+   "name": "Philippines",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": "the NCMH crisis line",
+    "number": "1553",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://doh.gov.ph/NCMH-Crisis-Hotline"
+   ]
+  },
+  {
+   "code": "PL",
+   "name": "Poland",
+   "emergency": {
+    "number": "999",
+    "note": "You can also call 112"
+   },
+   "line": {
+    "name": "the emotional crisis line",
+    "number": "116 123",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.gov.pl/web/zdrowie/gdzie-uzyskac-pomoc-psychologiczna-i-psychiatryczna"
+   ]
+  },
+  {
+   "code": "PT",
+   "name": "Portugal",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "the suicide prevention line",
+    "number": "1411",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.sns24.gov.pt/servico/linha-nacional-de-prevencao-do-suicidio/"
+   ]
+  },
+  {
+   "code": "PR",
+   "name": "Puerto Rico",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "988"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "QA",
+   "name": "Qatar",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": null,
+    "number": "16000",
+    "note": "Then choose option 4"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "RO",
+   "name": "Romania",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "0374 456 420"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "RU",
+   "name": "Russia",
+   "emergency": {
+    "number": "103",
+    "note": "You can also call 112"
+   },
+   "line": {
+    "name": null,
+    "number": "8 (495) 989-50-50"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "RW",
+   "name": "Rwanda",
+   "emergency": {
+    "number": "912"
+   },
+   "line": {
+    "name": null,
+    "number": "8015"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "RE",
+   "name": "Réunion",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "3114"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "WS",
+   "name": "Samoa",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": null,
+    "number": "800 7874"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SM",
+   "name": "San Marino",
+   "emergency": {
+    "number": "118"
+   },
+   "line": {
+    "name": null,
+    "number": "800 995 988"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SA",
+   "name": "Saudi Arabia",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "9200 33360"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SN",
+   "name": "Senegal",
+   "emergency": {
+    "number": "18"
+   },
+   "line": {
+    "name": null,
+    "number": "33 889 38 00"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "RS",
+   "name": "Serbia",
+   "emergency": {
+    "number": "194"
+   },
+   "line": {
+    "number": "0800 309 309",
+    "name": null
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SC",
+   "name": "Seychelles",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 999"
+   },
+   "line": {
+    "name": null,
+    "number": "432 3535"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SL",
+   "name": "Sierra Leone",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": null,
+    "number": "078 522 787"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SG",
+   "name": "Singapore",
+   "emergency": {
+    "number": "995"
+   },
+   "line": {
+    "name": "Samaritans of Singapore",
+    "number": "1767",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.moh.gov.sg/seeking-healthcare/find-a-facility-or-service/mental-health-services/"
+   ]
+  },
+  {
+   "code": "SX",
+   "name": "Sint Maarten",
+   "emergency": {
+    "number": "912"
+   },
+   "line": {
+    "name": null,
+    "number": "721 585-5556"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SK",
+   "name": "Slovakia",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 155"
+   },
+   "line": {
+    "name": "Nezábudka",
+    "number": "0800 800 566",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.nlpdz.sk/sk/kontakty-podpory/"
+   ]
+  },
+  {
+   "code": "SI",
+   "name": "Slovenia",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "Samarijan and Sopotnik",
+    "number": "116 123",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://nijz.si/zivljenjski-slog/dusevno-zdravje/pomoc-v-dusevni-stiski/"
+   ]
+  },
+  {
+   "code": "SB",
+   "name": "Solomon Islands",
+   "emergency": {
+    "number": "911",
+    "note": "You can also call 999"
+   },
+   "line": {
+    "name": null,
+    "number": "699"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SO",
+   "name": "Somalia",
+   "emergency": {
+    "number": "999"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "ZA",
+   "name": "South Africa",
+   "emergency": {
+    "number": "10 177"
+   },
+   "line": {
+    "name": "SADAG",
+    "number": "0800 567 567"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://sunsetinafrica.co.ke/a-practical-guide-to-suicide-prevention-and-helplines-in-africa/"
+   ]
+  },
+  {
+   "code": "GS",
+   "name": "South Georgia & South Sandwich Islands",
+   "emergency": {
+    "number": "999"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "emergency": {
+    "number": "119"
+   },
+   "line": {
+    "name": "the suicide prevention line",
+    "number": "109",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://findahelpline.com/organizations/109"
+   ]
+  },
+  {
+   "code": "SS",
+   "name": "South Sudan",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": null,
+    "number": "778"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "ES",
+   "name": "Spain",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "024",
+    "number": "024",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.sanidad.gob.es/linea024/home.htm"
+   ]
+  },
+  {
+   "code": "LK",
+   "name": "Sri Lanka",
+   "emergency": {
+    "number": "110"
+   },
+   "line": {
+    "name": "the national mental health line",
+    "number": "1926"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.therapyroute.com/article/helplines-suicide-hotlines-and-crisis-lines-from-around-the-world-by-therapyroute"
+   ]
+  },
+  {
+   "code": "BL",
+   "name": "St. Barthélemy",
+   "emergency": {
+    "number": "18"
+   },
+   "line": {
+    "name": null,
+    "number": "3114"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SH",
+   "name": "St. Helena",
+   "emergency": {
+    "number": "999"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "KN",
+   "name": "St. Kitts & Nevis",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "(869) 465-5000"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "LC",
+   "name": "St. Lucia",
+   "emergency": {
+    "number": "911",
+    "note": "You can also call 999"
+   },
+   "line": {
+    "name": null,
+    "number": "203"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "MF",
+   "name": "St. Martin",
+   "emergency": {
+    "number": "15"
+   },
+   "line": {
+    "name": null,
+    "number": "3114"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "PM",
+   "name": "St. Pierre & Miquelon",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "3114"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "VC",
+   "name": "St. Vincent & Grenadines",
+   "emergency": {
+    "number": "999",
+    "note": "You can also call 911 or 112"
+   },
+   "line": {
+    "name": null,
+    "number": "(784) 456-1044"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SD",
+   "name": "Sudan",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": null,
+    "number": "011 555 253"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SR",
+   "name": "Suriname",
+   "emergency": {
+    "number": "115"
+   },
+   "line": {
+    "name": null,
+    "number": "123"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "SE",
+   "name": "Sweden",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": "Mind Självmordslinjen",
+    "number": "90101",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.folkhalsomyndigheten.se/the-public-health-agency-of-sweden/living-conditions-and-lifestyle/mental-health/suicide-prevention/"
+   ]
+  },
+  {
+   "code": "CH",
+   "name": "Switzerland",
+   "emergency": {
+    "number": "144"
+   },
+   "line": {
+    "name": "Die Dargebotene Hand",
+    "number": "143",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.bag.admin.ch/en/action-plan-on-suicide-prevention"
+   ]
+  },
+  {
+   "code": "SY",
+   "name": "Syria",
+   "emergency": {
+    "number": "110"
+   },
+   "line": {
+    "name": null,
+    "number": "0944 868 444"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "ST",
+   "name": "São Tomé & Príncipe",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "222 2222"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "TW",
+   "name": "Taiwan",
+   "emergency": {
+    "number": "119"
+   },
+   "line": {
+    "name": "the 1925 line",
+    "number": "1925",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://dep.mohw.gov.tw/DOMHAOH/cp-4906-54077-107.html"
+   ]
+  },
+  {
+   "code": "TJ",
+   "name": "Tajikistan",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "935 50 50 50"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "TZ",
+   "name": "Tanzania",
+   "emergency": {
+    "number": "114"
+   },
+   "line": {
+    "name": null,
+    "number": "199"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "TH",
+   "name": "Thailand",
+   "emergency": {
+    "number": "1669"
+   },
+   "line": {
+    "name": "the mental health line",
+    "number": "1323",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.dmh.go.th"
+   ]
+  },
+  {
+   "code": "TL",
+   "name": "Timor-Leste",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "7725 4597"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "TG",
+   "name": "Togo",
+   "emergency": {
+    "number": "8200"
+   },
+   "line": {
+    "name": null,
+    "number": "2221 1234"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "TK",
+   "name": "Tokelau",
+   "emergency": {
+    "number": "2112"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "TO",
+   "name": "Tonga",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "22091"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "TT",
+   "name": "Trinidad & Tobago",
+   "emergency": {
+    "number": "811"
+   },
+   "line": {
+    "name": null,
+    "number": "800-5588"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "TA",
+   "name": "Tristan da Cunha",
+   "emergency": {
+    "number": "911"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "TN",
+   "name": "Tunisia",
+   "emergency": {
+    "number": "190"
+   },
+   "line": {
+    "name": null,
+    "number": "8010 3666"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "TM",
+   "name": "Turkmenistan",
+   "emergency": {
+    "number": "03"
+   },
+   "line": {
+    "name": null,
+    "number": "8 (12) 229 389"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "TC",
+   "name": "Turks & Caicos Islands",
+   "emergency": {
+    "number": "911"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "TV",
+   "name": "Tuvalu",
+   "emergency": {
+    "number": "911"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "TR",
+   "name": "Türkiye",
+   "emergency": {
+    "number": "112",
+    "note": "You can also call 911"
+   },
+   "line": {
+    "name": null,
+    "number": "183"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "VI",
+   "name": "U.S. Virgin Islands",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "988"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "UG",
+   "name": "Uganda",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "0800 21 21 21"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "UA",
+   "name": "Ukraine",
+   "emergency": {
+    "number": "103"
+   },
+   "line": {
+    "name": null,
+    "number": "0800100102"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "emergency": {
+    "number": "998"
+   },
+   "line": {
+    "name": null,
+    "number": "800 4673"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "GB",
+   "name": "United Kingdom",
+   "emergency": {
+    "number": "999",
+    "note": "You can also call 112"
+   },
+   "line": {
+    "name": "Samaritans",
+    "number": "116 123",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.nhs.uk/mental-health/advice-for-life-situations-and-events/where-to-get-urgent-help-for-mental-health/"
+   ]
+  },
+  {
+   "code": "US",
+   "name": "United States",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": "the 988 crisis line",
+    "number": "988",
+    "hours": "Open 24 hours"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines",
+    "https://www.samhsa.gov/find-help/988"
+   ]
+  },
+  {
+   "code": "UY",
+   "name": "Uruguay",
+   "emergency": {
+    "number": "911"
+   },
+   "line": {
+    "name": null,
+    "number": "0800 0767"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "UZ",
+   "name": "Uzbekistan",
+   "emergency": {
+    "number": "103"
+   },
+   "line": {
+    "name": null,
+    "number": "71 276 49 66"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "VU",
+   "name": "Vanuatu",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "7716156",
+    "note": "On Digicel, call 7716155"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "VA",
+   "name": "Vatican City",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "06 7720 8977"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "VE",
+   "name": "Venezuela",
+   "emergency": {
+    "number": "911",
+    "note": "You can also call 171"
+   },
+   "line": {
+    "name": null,
+    "number": "0424-290-7338"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "VN",
+   "name": "Vietnam",
+   "emergency": {
+    "number": "115"
+   },
+   "line": {
+    "name": "Ngày Mai",
+    "number": "096 306 1414",
+    "hours": "Open Wednesday to Sunday, 13:00 to 20:30"
+   },
+   "from": [
+    "https://befrienders.org/?p=7722",
+    "https://vietnamnews.vn/society/1717892/the-lifesaving-power-of-a-phone-call.html"
+   ]
+  },
+  {
+   "code": "WF",
+   "name": "Wallis & Futuna",
+   "emergency": {
+    "number": "15"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "EH",
+   "name": "Western Sahara",
+   "emergency": {
+    "number": "150"
+   },
+   "line": null,
+   "from": []
+  },
+  {
+   "code": "YE",
+   "name": "Yemen",
+   "emergency": {
+    "number": "191"
+   },
+   "line": {
+    "name": null,
+    "number": "8000202"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "ZM",
+   "name": "Zambia",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": null,
+    "number": "096 026 4040"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "ZW",
+   "name": "Zimbabwe",
+   "emergency": {
+    "number": "999"
+   },
+   "line": {
+    "name": null,
+    "number": "029 226 5000"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  },
+  {
+   "code": "AX",
+   "name": "Åland Islands",
+   "emergency": {
+    "number": "112"
+   },
+   "line": {
+    "name": null,
+    "number": "116 123"
+   },
+   "from": [
+    "https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+   ]
+  }
+ ]
+}
