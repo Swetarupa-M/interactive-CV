@@ -13,7 +13,7 @@ export function buildDoomPileInputCard() {
       },
       {
         type: "TextBlock",
-        text: "List anything that's been sitting there. No order needed — just dump it out.",
+        text: "List anything that's been sitting there. Big things, humdrum minutiae, all of it. No order needed.",
         subtle: true,
         wrap: true,
         spacing: "Small",

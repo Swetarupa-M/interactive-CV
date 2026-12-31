@@ -10,21 +10,21 @@ export interface DebriefReply {
 export const debriefReplies: Record<string, DebriefReply> = {
   life: {
     title: "Life happened",
-    empathy: "That makes sense. Plans are guesses, and life doesn't check the calendar first.",
+    empathy: "That makes sense. Life has its vicissitudes, its ups and downs, and they don't check the calendar first.",
     planning:
-      "For next time: which part still matters now? Keep that piece, leave some empty space around it, and let the rest go or move.",
+      "For next time: which part still matters now? Keep that piece, leave some empty space around it, and let any superfluity go.",
     mood: "small-wins",
   },
   overwhelmed: {
     title: "It was too much",
-    empathy: "That makes complete sense. Overwhelm is a signal about the load, not about you.",
+    empathy: "That makes complete sense. Being inundated says something about the load, not about you.",
     planning:
-      "For next time: was it the size, the number of things, or not knowing where to begin? Try planning only the first 10 minutes. If someone is waiting on you, asking for more time is a fair next step.",
+      "For next time: was it the size, the number of things, or not knowing where to begin? Try whittling the plan down to just the first 10 minutes. If someone is waiting on you, asking for more time is a fair next step.",
     mood: "overwhelm",
   },
   unwell: {
     title: "I wasn't feeling well",
-    empathy: "I'm sorry it's been rough. Your body and mind come before the task.",
+    empathy: "I'm sorry it's been rough. Your body and mind come before the task, and you're allowed to be a little cosseted today.",
     planning:
       "For next time: rest first, then choose a new date based on the energy you have now, not the energy you had when you made the plan.",
     mood: "rest",

@@ -18,7 +18,7 @@ const adapter = new CloudAdapter(auth);
 
 adapter.onTurnError = async (ctx, error) => {
   console.error("Bot turn error:", error);
-  await ctx.sendActivity("Something went wrong on my end. Try again in a moment 🌿");
+  await ctx.sendActivity("I'm a little discomfited: something went wrong on my end, not yours. Try again in a moment 🌿");
 };
 
 const bot = new HavenBot();

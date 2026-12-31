@@ -134,7 +134,7 @@ export class HavenBot extends TeamsActivityHandler {
       case "submitMorningTask":
       case "quickTask": {
         const task = (data.task ?? data.userTask ?? "something") as string;
-        await ctx.sendActivity(sanitise(`Got it — '${task}' is your one thing today. Ready when you are.\n\nType /start whenever you'd like to begin. 🌿`));
+        await ctx.sendActivity(sanitise(`Got it — '${task}' is your one thing today. Even an incipient plan, one that's only just forming, is a plan. Ready when you are.\n\nType /start whenever you'd like to begin. 🌿`));
         break;
       }
 
@@ -156,7 +156,7 @@ export class HavenBot extends TeamsActivityHandler {
         const sessionId = startSession(userId, task);
         const durationText = minutes > 0 ? ` for ${minutes} minutes` : "";
         await ctx.sendActivity(
-          sanitise(`Session started${durationText}. I'll be here quietly.${questText}\n\nJust begin whenever you open that task — no pressure. Type /done when you're ready to close.`)
+          sanitise(`Session started${durationText}. I'll be here, quiet and demure.${questText}\n\nJust begin whenever you open that task — no pressure. Type /done when you're ready to close.`)
         );
         void sessionId;
         break;
@@ -173,10 +173,10 @@ export class HavenBot extends TeamsActivityHandler {
 
         const mood = moodFromContext({ feelResponse: feel });
         const feelResponses: Record<string, string> = {
-          good: "That's wonderful. You did something today. 🎉",
-          okay: "Okay is more than enough. You showed up.",
-          hard: "Hard days count too. Whatever you managed — even just opening the file — that's something.",
-          unknown: "Not knowing how it felt is a valid answer. You were there.",
+          good: "That's wonderful. You handled that adroitly. 🎉",
+          okay: "Okay is more than enough. Even if your mind flitted about, you showed up.",
+          hard: "Hard days count too. Whatever you managed — even just opening the file — that's something. Some progress is imperceptible while you're in it.",
+          unknown: "That's a valid answer. Some days are inscrutable, even to the person living them. You were there.",
         };
 
         const response = feelResponses[feel] ?? feelResponses.unknown;
@@ -248,7 +248,7 @@ export class HavenBot extends TeamsActivityHandler {
           const card = buildPileItemCard(next.label, next.id, 1);
           await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(card)));
         } else {
-          await ctx.sendActivity(sanitise("Pile cleared. 🌿") + quoteBlock(userId, "small-wins"));
+          await ctx.sendActivity(sanitise("Pile cleared. You've earned some craic: good company, good chat, a bit of fun. 🌿") + quoteBlock(userId, "small-wins"));
         }
         break;
       }
@@ -258,7 +258,7 @@ export class HavenBot extends TeamsActivityHandler {
         skipPileItem(itemId);
         const next = getNextPileItem(userId);
         if (next) {
-          await ctx.sendActivity("Skipped — no judgement. Here's the next one:");
+          await ctx.sendActivity("Skipped, and I'm entirely unperturbed. Here's the next one:");
           const card = buildPileItemCard(next.label, next.id, 1);
           await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(card)));
         } else {
@@ -269,7 +269,7 @@ export class HavenBot extends TeamsActivityHandler {
 
       case "pileItemScary": {
         await ctx.sendActivity(
-          sanitise("Scary ones are the pile's hardest bit. Want to try breaking just this one into 3 tiny steps? Type /stuck and I'll help.")
+          sanitise("Scary ones tend to lurk in the pile's shadowy recesses. Want to bring just this one into the light and break it into 3 tiny steps? Type /stuck and I'll help.")
         );
         break;
       }

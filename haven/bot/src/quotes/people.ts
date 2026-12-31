@@ -119,4 +119,19 @@ export const builtinQuotes: PersonQuote[] = [
     text: "…be patient toward all that is unsolved in your heart and … try to love the questions themselves…",
     attribution: "Rainer Maria Rilke, poet (Letters to a Young Poet, 1903, tr. M. D. Herter Norton)",
   },
+  {
+    category: "rest",
+    text: "Those who hasten to live are in a hurry to miss.",
+    attribution: "Fredrik Backman, author (And Every Morning the Way Home Gets Longer and Longer)",
+  },
+  {
+    category: "small-wins",
+    text: "“Our teacher made us write a story about what we want to be when we're big,” Noah tells him. “What did you write?” “I wrote that I wanted to concentrate on being little first.”",
+    attribution: "Fredrik Backman, author (And Every Morning the Way Home Gets Longer and Longer)",
+  },
+  {
+    category: "neurodivergent-affirming",
+    text: "Noah's feet don't touch the ground when his legs dangle over the edge of the bench, but his head reaches all the way to space, because he hasn't been alive long enough to allow anyone to keep his thoughts on Earth.",
+    attribution: "Fredrik Backman, author (And Every Morning the Way Home Gets Longer and Longer)",
+  },
 ];

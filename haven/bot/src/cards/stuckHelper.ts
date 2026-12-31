@@ -69,11 +69,11 @@ export function buildStuckHelperCard() {
 
 export const stuckReframes: Record<string, string> = {
   "no-start":
-    "When there's no clear start, the brain treats the whole task as one giant blob. Let's find the smallest possible first action — not the first step, but the *first physical movement*.",
+    "When there's no clear start, the brain treats the whole task as one giant blob. It doesn't have to coalesce yet. Let's find the smallest possible first action — not the first step, but the *first physical movement*.",
   "too-big":
-    "Big things feel paralyzing because the brain can't see the end from the beginning. That's not a you problem, it's a task size problem. Want to break off just one tiny piece?",
+    "Big things feel paralyzing because the brain can't see the end from the beginning. That's not a you problem, it's a task size problem. Want to whittle off just one tiny piece?",
   perfectionism:
-    "That worry makes complete sense. Perfectionism is often protection — it's safer not to start than to start and 'fail.' What would an imperfect first attempt look like? That's all this needs to be.",
+    "That worry makes complete sense. Perfectionism is often protection — it's safer not to start than to start and 'fail.' What would an imperfect first attempt look like? Let it be dishevelled for now. You can titivate it later.",
   "brain-fog":
-    "Some days the brain is on go-slow and that's real. You might just need a different kind of starting point. Want to try something very small, or take a proper break first?",
+    "Some days the brain is recalcitrant and everything is a bit of a cacophony. That's real. You might just need a different kind of starting point. Want to try something very small, or take a proper break first?",
 };
