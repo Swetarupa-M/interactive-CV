@@ -26,3 +26,12 @@ The scripts in `tools/` have temporary paths from the session they were written 
   - And when you tap the water, it ripples, to help you slow down.
 - "Why Haven exists" page: read swetarupa.com (needs network permission) and update it.
 - Put the new version of the app online.
+
+## Decided for Sunday
+- The three touch lines above are approved. Record them as written.
+- The film will be posted on LinkedIn, with a link to the web app and a note that it is being tested.
+  - So the first thing people see must say what Haven is, and it must make sense with the sound off (captions on every line).
+  - Finish the helpline list and put the new app version online before the post.
+  - The app link is private now. The owner has to share it, then open it in a signed-out window to check.
+  - The voice was made on ElevenLabs' free plan: check its terms for public posts first.
+  - Draft a short LinkedIn post, and agree how testers can send feedback.
