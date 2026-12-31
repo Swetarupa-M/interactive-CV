@@ -35,3 +35,4 @@ The scripts in `tools/` have temporary paths from the session they were written 
   - The app link is private now. The owner has to share it, then open it in a signed-out window to check.
   - The voice was made on ElevenLabs' free plan: check its terms for public posts first.
   - Draft a short LinkedIn post, and agree how testers can send feedback.
+- Feedback: the owner wants a link in the app to a short feedback form. Keep it optional, ask for no names, and say on the form that it isn't a crisis service, with a link to the help screen. Draft the questions and agree where the form lives before adding it.
