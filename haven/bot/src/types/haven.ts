@@ -11,6 +11,7 @@ export interface HavenUser {
   default_session_minutes: number;
   timezone: string;
   conversation_reference: string | null;
+  quotes_enabled: number;
   created_at: string;
 }
 
@@ -51,6 +52,7 @@ export interface Affirmation {
   teams_user_id: string | null;
   category: AffirmationCategory;
   text: string;
+  attribution: string | null;
   times_shown: number;
   rating: number | null;
 }

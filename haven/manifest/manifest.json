@@ -46,6 +46,10 @@
               "description": "Get unstuck gently, one step at a time"
             },
             {
+              "title": "talk",
+              "description": "Talk through a plan that slipped, without judgement"
+            },
+            {
               "title": "pile",
               "description": "Work through your backlog, one thing at a time"
             },

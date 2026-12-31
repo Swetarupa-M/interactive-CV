@@ -1,12 +1,12 @@
-import { getAffirmation } from "../db/userStore";
+import { getAffirmation, getUser } from "../db/userStore";
 import type { AffirmationCategory } from "../types/haven";
 
-export function pickAffirmation(
-  userId: string,
-  mood: AffirmationCategory
-): string {
+// Append after sanitise(), never inside it: the filter would reword what someone actually said.
+export function quoteBlock(userId: string, mood: AffirmationCategory): string {
+  if (getUser(userId)?.quotes_enabled === 0) return "";
   const row = getAffirmation(userId, mood);
-  return row?.text ?? "You're doing the best you can. That matters.";
+  if (!row) return "";
+  return `\n\n*"${row.text}"*` + (row.attribution ? `\n\n— ${row.attribution}` : "");
 }
 
 export function moodFromContext(context: {

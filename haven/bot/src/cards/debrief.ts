@@ -1,0 +1,56 @@
+import type { AffirmationCategory } from "../types/haven";
+
+export interface DebriefReply {
+  title: string;
+  empathy: string;
+  planning: string;
+  mood: AffirmationCategory;
+}
+
+export const debriefReplies: Record<string, DebriefReply> = {
+  life: {
+    title: "Life happened",
+    empathy: "That makes sense. Plans are guesses, and life doesn't check the calendar first.",
+    planning:
+      "For next time: which part still matters now? Keep that piece, leave some empty space around it, and let the rest go or move.",
+    mood: "small-wins",
+  },
+  overwhelmed: {
+    title: "It was too much",
+    empathy: "That makes complete sense. Overwhelm is a signal about the load, not about you.",
+    planning:
+      "For next time: was it the size, the number of things, or not knowing where to begin? Try planning only the first 10 minutes. If someone is waiting on you, asking for more time is a fair next step.",
+    mood: "overwhelm",
+  },
+  unwell: {
+    title: "I wasn't feeling well",
+    empathy: "I'm sorry it's been rough. Your body and mind come before the task.",
+    planning:
+      "For next time: rest first, then choose a new date based on the energy you have now, not the energy you had when you made the plan.",
+    mood: "rest",
+  },
+};
+
+export function buildDebriefCard() {
+  return {
+    $schema: "http://adaptivecards.io/schemas/adaptive-card.json",
+    type: "AdaptiveCard",
+    version: "1.5",
+    body: [
+      {
+        type: "TextBlock",
+        text: "Some things didn't go to plan. That's okay. 🌿",
+        size: "Medium",
+        weight: "Bolder",
+        wrap: true,
+      },
+      { type: "TextBlock", text: "What got in the way?", wrap: true, spacing: "Medium" },
+    ],
+    actions: Object.entries(debriefReplies).map(([reason, reply]) => ({
+      type: "Action.Submit",
+      title: reply.title,
+      data: { action: "debriefReason", reason },
+      style: "default",
+    })),
+  };
+}

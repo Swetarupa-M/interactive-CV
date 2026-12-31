@@ -1,0 +1,97 @@
+import type { AffirmationCategory } from "../types/haven";
+
+export interface PersonQuote {
+  category: AffirmationCategory;
+  text: string;
+  attribution: string | null;
+}
+
+// Only add quotes whose wording has been checked against a named source.
+export const builtinQuotes: PersonQuote[] = [
+  {
+    category: "overwhelm",
+    text: "I'm not shy to admit that I was feeling mentally down. This is a very normal thing to feel.",
+    attribution: "Virat Kohli, cricketer (Star Sports, 2022)",
+  },
+  {
+    category: "overwhelm",
+    text: "I felt the anxiety for 10-12 years, had many sleepless nights before a game.",
+    attribution: "Sachin Tendulkar, cricketer (Unacademy session, 2021)",
+  },
+  {
+    category: "overwhelm",
+    text: "I also feel angry at times, disappointed.",
+    attribution: "MS Dhoni, cricketer (2019)",
+  },
+  {
+    category: "overwhelm",
+    text: "I was almost putting emotions and feelings into a glass bottle.",
+    attribution: "Ben Stokes, cricketer, on why he started talking about it (2022)",
+  },
+  {
+    category: "overwhelm",
+    text: "Caring for myself is not self-indulgence, it is self-preservation, and that is an act of political warfare.",
+    attribution: "Audre Lorde, poet (A Burst of Light, 1988)",
+  },
+  { category: "rest", text: "Mountains can only be climbed after a restful day.", attribution: null },
+  {
+    category: "rest",
+    text: "Rest belongs to the work as the eyelids to the eyes.",
+    attribution: "Rabindranath Tagore, poet (Stray Birds, 1916)",
+  },
+  {
+    category: "rest",
+    text: "If you just have non-stop action with no breathing space at all, it's just busyness.",
+    attribution: "Hayao Miyazaki, filmmaker (to Roger Ebert, 2002)",
+  },
+  {
+    category: "rest",
+    text: "Almost everything will work again if you unplug it for a few minutes, including you.",
+    attribution: "Anne Lamott, writer (2015)",
+  },
+  {
+    category: "rest",
+    text: "Rest is not idleness, and to lie sometimes on the grass under trees on a summer's day, listening to the murmur of the water, or watching the clouds float across the sky, is by no means a waste of time.",
+    attribution: "John Lubbock, writer (The Use of Life, 1894)",
+  },
+  {
+    category: "small-wins",
+    text: "You may encounter many defeats, but you must not be defeated.",
+    attribution: "Maya Angelou, writer (Black Women Writers at Work, 1983)",
+  },
+  {
+    category: "small-wins",
+    text: "Isn't it nice to think that tomorrow is a new day with no mistakes in it yet?",
+    attribution: "L. M. Montgomery, author (Anne of Green Gables, 1908)",
+  },
+  {
+    category: "gentle-start",
+    text: "It's okay to ask for help.",
+    attribution: "Jemimah Rodrigues, cricketer (after the World Cup semi-final, 2025)",
+  },
+  {
+    category: "gentle-start",
+    text: "Films start with a fragment, a piece of the puzzle.",
+    attribution: "David Lynch, filmmaker (Wallpaper*, 2010)",
+  },
+  {
+    category: "neurodivergent-affirming",
+    text: "I've always had a tremendous amount of enthusiasm.",
+    attribution: "Greta Gerwig, filmmaker, on her ADHD diagnosis as an adult (2023)",
+  },
+  {
+    category: "neurodivergent-affirming",
+    text: "No need to hurry. No need to sparkle. No need to be anybody but oneself.",
+    attribution: "Virginia Woolf, author (A Room of One's Own, 1929)",
+  },
+  {
+    category: "gentle-start",
+    text: "Follow your bliss and don't be afraid, and doors will open where you didn't know they were going to be.",
+    attribution: "Joseph Campbell, mythologist and writer (The Power of Myth, 1988)",
+  },
+  {
+    category: "small-wins",
+    text: "Where you stumble, there lies your treasure.",
+    attribution: "Joseph Campbell, mythologist and writer (A Joseph Campbell Companion, 1991)",
+  },
+];

@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS affirmations (
   teams_user_id TEXT,
   category TEXT NOT NULL,
   text TEXT NOT NULL,
+  attribution TEXT,
   times_shown INTEGER NOT NULL DEFAULT 0,
   rating INTEGER,
   FOREIGN KEY (teams_user_id) REFERENCES users(teams_user_id)

@@ -1,6 +1,7 @@
 import Database from "better-sqlite3";
 import fs from "fs";
 import path from "path";
+import { builtinQuotes } from "../quotes/people";
 
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, "../../haven.db");
 
@@ -24,37 +25,25 @@ function runMigrations(database: Database.Database): void {
 }
 
 function seedBuiltinAffirmations(database: Database.Database): void {
+  const columns = database.pragma("table_info(affirmations)") as Array<{ name: string }>;
+  if (!columns.some((c) => c.name === "attribution")) {
+    database.exec("ALTER TABLE affirmations ADD COLUMN attribution TEXT");
+  }
+
   const existing = database
-    .prepare("SELECT COUNT(*) as count FROM affirmations WHERE teams_user_id IS NULL")
-    .get() as { count: number };
+    .prepare("SELECT id, text FROM affirmations WHERE teams_user_id IS NULL")
+    .all() as Array<{ id: number; text: string }>;
+  const wanted = new Set(builtinQuotes.map((q) => q.text));
+  const present = new Set(existing.map((row) => row.text));
 
-  if (existing.count > 0) return;
-
-  const builtins: Array<{ category: string; text: string }> = [
-    { category: "overwhelm", text: "You are not behind. You are exactly where you are." },
-    { category: "overwhelm", text: "Burnout is not a character flaw. It's information." },
-    { category: "overwhelm", text: "Being overwhelmed is your nervous system trying to protect you." },
-    { category: "rest", text: "Mountains can only be climbed after a restful day." },
-    { category: "rest", text: "Rest is not a reward for finishing. It's part of the work." },
-    { category: "rest", text: "Doing nothing is also a choice. A valid one." },
-    { category: "small-wins", text: "You opened the file. That counts." },
-    { category: "small-wins", text: "Starting is the whole battle. You started." },
-    { category: "small-wins", text: "One sentence. One email. One breath. That's enough." },
-    { category: "neurodivergent-affirming", text: "Your brain is not broken. It just runs different software." },
-    { category: "neurodivergent-affirming", text: "Masking is exhausting. You don't have to perform productivity here." },
-    { category: "neurodivergent-affirming", text: "Interest-based motivation is real. Working with your brain, not against it." },
-    { category: "gentle-start", text: "You don't have to feel ready. You just have to begin." },
-    { category: "gentle-start", text: "The first step doesn't need to be impressive. It just needs to happen." },
-    { category: "gentle-start", text: "What's the tiniest version of this that would still count?" },
-  ];
-
+  const remove = database.prepare("DELETE FROM affirmations WHERE id = ?");
   const insert = database.prepare(
-    "INSERT INTO affirmations (teams_user_id, category, text) VALUES (NULL, ?, ?)"
+    "INSERT INTO affirmations (teams_user_id, category, text, attribution) VALUES (NULL, ?, ?, ?)"
   );
-  const insertMany = database.transaction(
-    (items: Array<{ category: string; text: string }>) => {
-      for (const item of items) insert.run(item.category, item.text);
+  database.transaction(() => {
+    for (const row of existing) if (!wanted.has(row.text)) remove.run(row.id);
+    for (const q of builtinQuotes) {
+      if (!present.has(q.text)) insert.run(q.category, q.text, q.attribution);
     }
-  );
-  insertMany(builtins);
+  })();
 }

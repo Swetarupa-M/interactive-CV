@@ -21,7 +21,8 @@ import { buildSessionStartCard } from "./cards/sessionStart";
 import { buildSessionEndCard } from "./cards/sessionEnd";
 import { buildStuckHelperCard, stuckReframes } from "./cards/stuckHelper";
 import { buildDoomPileInputCard, buildPileItemCard } from "./cards/doomPile";
-import { pickAffirmation, moodFromContext } from "./quotes";
+import { buildDebriefCard, debriefReplies } from "./cards/debrief";
+import { quoteBlock, moodFromContext } from "./quotes";
 import { sanitise } from "./middleware/languageFilter";
 import { personaliseDebriefResponse, generateQuestName } from "./evolve/claudeClient";
 
@@ -52,12 +53,21 @@ export class HavenBot extends TeamsActivityHandler {
     upsertUser(userId, displayName);
     saveConversationReference(userId, TurnContext.getConversationReference(ctx.activity));
 
+    // Teams delivers Action.Submit clicks as messages with a value, not as card invokes.
+    const cardData = ctx.activity.value as Record<string, unknown> | undefined;
+    if (typeof cardData?.action === "string") {
+      await this.dispatchCardAction(ctx, userId, cardData.action, cardData);
+      return;
+    }
+
     if (text.startsWith("/start") || text === "start") {
       await this.handleStart(ctx, userId);
     } else if (text.startsWith("/done") || text === "done") {
       await this.handleDone(ctx, userId);
     } else if (text.startsWith("/stuck") || text === "stuck") {
       await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(buildStuckHelperCard())));
+    } else if (text.startsWith("/talk") || text === "talk") {
+      await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(buildDebriefCard())));
     } else if (text.startsWith("/pile") || text === "pile") {
       await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(buildDoomPileInputCard())));
     } else if (text.startsWith("/feedback")) {
@@ -94,7 +104,7 @@ export class HavenBot extends TeamsActivityHandler {
     } else {
       await ctx.sendActivity(
         sanitise(
-          "I'm here 🌿 Type /start to begin a session, /done to close one, /stuck if you need help, or /pile to work through a backlog."
+          "I'm here 🌿 Type /start to begin a session, /done to close one, /stuck if you need help, /talk if a plan slipped, or /pile to work through a backlog."
         )
       );
     }
@@ -162,7 +172,6 @@ export class HavenBot extends TeamsActivityHandler {
         }
 
         const mood = moodFromContext({ feelResponse: feel });
-        const affirmation = pickAffirmation(userId, mood);
         const feelResponses: Record<string, string> = {
           good: "That's wonderful. You did something today. 🎉",
           okay: "Okay is more than enough. You showed up.",
@@ -171,7 +180,7 @@ export class HavenBot extends TeamsActivityHandler {
         };
 
         const response = feelResponses[feel] ?? feelResponses.unknown;
-        await ctx.sendActivity(sanitise(`${response}\n\n*"${affirmation}"*`));
+        await ctx.sendActivity(sanitise(response) + quoteBlock(userId, mood));
         break;
       }
 
@@ -195,7 +204,22 @@ export class HavenBot extends TeamsActivityHandler {
           // fall back to static reframe
         }
 
-        await ctx.sendActivity(sanitise(`${message}\n\nType /start when you're ready to try a small piece, or /pile to break it all down.`));
+        const mood = reason === "brain-fog" ? "neurodivergent-affirming" : moodFromContext({ isStuck: true });
+        await ctx.sendActivity(
+          sanitise(`${message}\n\nType /start when you're ready to try a small piece, or /pile to break it all down.`) +
+            quoteBlock(userId, mood)
+        );
+        break;
+      }
+
+      case "debriefReason": {
+        const reply = debriefReplies[data.reason as string];
+        if (!reply) break;
+        await ctx.sendActivity(
+          sanitise(`${reply.empathy}\n\n${reply.planning}`) +
+            quoteBlock(userId, reply.mood) +
+            "\n\nType /start for one small piece, or leave it for today. Both are fine."
+        );
         break;
       }
 
@@ -224,8 +248,7 @@ export class HavenBot extends TeamsActivityHandler {
           const card = buildPileItemCard(next.label, next.id, 1);
           await ctx.sendActivity(MessageFactory.attachment(CardFactory.adaptiveCard(card)));
         } else {
-          const affirmation = pickAffirmation(userId, "small-wins");
-          await ctx.sendActivity(sanitise(`Pile cleared. *"${affirmation}"* 🌿`));
+          await ctx.sendActivity(sanitise("Pile cleared. 🌿") + quoteBlock(userId, "small-wins"));
         }
         break;
       }
@@ -264,6 +287,7 @@ export class HavenBot extends TeamsActivityHandler {
           `• **/start** — begin a focus session\n` +
           `• **/done** — close a session when you're ready\n` +
           `• **/stuck** — get unstuck gently\n` +
+          `• **/talk** — talk through a plan that slipped, and plan kinder next time\n` +
           `• **/pile** — work through a backlog one thing at a time\n\n` +
           `I'll also check in with you in the morning — just a quiet "what's your one thing today?"\n\n` +
           `No streaks. No grades. Just you, showing up.`

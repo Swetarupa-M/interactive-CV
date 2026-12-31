@@ -75,5 +75,5 @@ export const stuckReframes: Record<string, string> = {
   perfectionism:
     "That worry makes complete sense. Perfectionism is often protection — it's safer not to start than to start and 'fail.' What would an imperfect first attempt look like? That's all this needs to be.",
   "brain-fog":
-    "Some days the brain is on go-slow and that's real. You're not lazy — you might just need a different kind of starting point. Want to try something very small, or take a proper break first?",
+    "Some days the brain is on go-slow and that's real. You might just need a different kind of starting point. Want to try something very small, or take a proper break first?",
 };
